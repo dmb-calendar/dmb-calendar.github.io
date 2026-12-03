@@ -19,7 +19,7 @@ h1,h2,h3{font-family:var(--f);margin:0;line-height:1.08}
 a{color:inherit}
 button{font:600 15px var(--b);cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,5vw);background:rgba(145, 11, 31, 0.94);backdrop-filter:blur(8px);color:#fff}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,5vw);background:rgba(145,11,31,.94);backdrop-filter:blur(8px);color:#fff}
 .logo{font:800 17px var(--f);text-decoration:none;letter-spacing:.5px}
 .logo b{color:var(--gold)}
 .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -31,93 +31,34 @@ button{font:600 15px var(--b);cursor:pointer}
 .btn:hover{background:var(--gold);color:var(--ink)}
 
 /* ===== ГЕРОЙ: глаза ===== */
-.hero-eyes{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-  min-height:clamp(260px,36vw,440px);
-  isolation:isolate;
-  transform:translateY(calc(var(--scroll,0) * -0.06px));
-  will-change:transform;
-}
-.eyes{
-  position:relative;
-  z-index:2;
-  display:flex;
-  gap:clamp(16px,4vw,42px);
-  transform:translate3d(calc(var(--mx,0) * 12px),calc(var(--my,0) * 12px),0);
-  transition:transform .25s ease-out;
-}
-.eye{
-  position:relative;
-  width:clamp(80px,12vw,140px);
-  height:clamp(90px,13.5vw,155px);
-  border-radius:50% 50% 48% 48% / 60% 60% 42% 42%;
-  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fcebeb 55%, #f3c8c8 100%);
-  box-shadow:
-    0 0 0 3px rgba(245,196,81,.65),
-    0 0 30px rgba(245,196,81,.35),
-    inset 0 -6px 18px rgba(111,10,25,.18);
-  overflow:hidden;
-  animation:blink 5s infinite;
-}
-.eye::before{ /* блик */
-  content:"";
-  position:absolute;
-  top:12%;left:18%;
-  width:26%;height:20%;
-  border-radius:50%;
-  background:rgba(255,255,255,.9);
-  filter:blur(1px);
-  pointer-events:none;
-}
-.pupil{
-  position:absolute;
-  left:50%;top:50%;
-  width:46%;height:46%;
-  margin:-23% 0 0 -23%;
-  border-radius:50%;
-  background:radial-gradient(circle at 40% 35%, #3a0a12 0%, #180004 70%);
-  box-shadow:inset 0 3px 6px rgba(255,255,255,.18);
-  transition:transform .08s linear;
-  display:flex;align-items:center;justify-content:center;
-}
-.pupil::after{
-  content:"";
-  width:32%;height:32%;
-  border-radius:50%;
-  background:var(--gold);
-  opacity:.9;
-  box-shadow:0 0 8px rgba(245,196,81,.8);
-}
+.hero-eyes{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(260px,36vw,440px);isolation:isolate;transform:translateY(calc(var(--scroll,0) * -0.06px));will-change:transform}
+.eyes{position:relative;z-index:2;display:flex;gap:clamp(16px,4vw,42px);transform:translate3d(calc(var(--mx,0) * 12px),calc(var(--my,0) * 12px),0);transition:transform .25s ease-out}
+.eye{position:relative;width:clamp(80px,12vw,140px);height:clamp(90px,13.5vw,155px);border-radius:50% 50% 48% 48% / 60% 60% 42% 42%;background:radial-gradient(circle at 35% 30%,#fff 0%,#fcebeb 55%,#f3c8c8 100%);box-shadow:0 0 0 3px rgba(245,196,81,.65),0 0 30px rgba(245,196,81,.35),inset 0 -6px 18px rgba(111,10,25,.18);overflow:hidden;animation:blink 5s infinite}
+.eye::before{content:"";position:absolute;top:12%;left:18%;width:26%;height:20%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(1px);pointer-events:none}
+.pupil{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a0a12 0%,#180004 70%);box-shadow:inset 0 3px 6px rgba(255,255,255,.18);transition:transform .08s linear;display:flex;align-items:center;justify-content:center}
+.pupil::after{content:"";width:32%;height:32%;border-radius:50%;background:var(--gold);opacity:.9;box-shadow:0 0 8px rgba(245,196,81,.8)}
 .eye.blink{animation:blink .28s ease}
-@keyframes blink{
-  0%, 44%, 48%, 100% { transform:scaleY(1) }
-  46% { transform:scaleY(.08) }
-}
-@media(max-width:860px){
-  .hero-eyes{min-height:clamp(200px,38vw,300px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .eye,.eye.blink{animation:none!important}
-  .eyes{transition:none!important}
-}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@media(max-width:860px){.hero-eyes{min-height:clamp(200px,38vw,300px)}}
+@media(prefers-reduced-motion:reduce){.eye,.eye.blink{animation:none!important}.eyes{transition:none!important}}
 
 section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
 .s h2{font-weight:800;font-size:clamp(26px,3.6vw,42px)}
 .lead{max-width:56ch;margin:12px 0 36px;opacity:.75}
 
 /* ===== КАРТОЧКИ ШАБЛОНОВ ===== */
-.cards{display:flex;flex-wrap:wrap;gap:26px;align-items:stretch}
-.card{flex:1 1 340px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
-.card.v{flex:0 1 290px}
-.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;align-items:stretch}
+.card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.card.v{flex:0 1 250px}
+.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px}
-.card h3{font-size:18px;padding:0 4px}
-.card p{margin:-6px 4px 0;font-size:14.5px;opacity:.72;flex:1}
-.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0}
+.card.eq .card-img-wrap img{height:100%;object-fit:contain;border-radius:0}
+.card h3{font-size:16px;padding:0 4px}
+.card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
+.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:13px 18px;font-size:14px}
 .card .btn:hover{background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
-@media(max-width:700px){.card.v{flex:1 1 100%}}
+@media(max-width:700px){.card,.card.v{flex:1 1 100%}}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:8px;counter-reset:n}
 .steps div{border-top:3px solid var(--red);padding-top:16px}
@@ -132,87 +73,67 @@ footer{background:linear-gradient(160deg,var(--deep),#3B0810);color:#fff;padding
 .f-brand b{color:var(--gold)}
 .f-desc{opacity:.65;font-size:13.5px;line-height:1.55;max-width:34ch;margin:0}
 .f-col h4{font:800 13px var(--f);letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin:0 0 12px;opacity:.9}
-.f-contact-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.f-right-column{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
-.f-store-column{display:flex;justify-content:flex-start;align-items:flex-start;padding-top:0}
-.f-store{max-width:100%}
-.f-contact-head h4{margin:0}
-/* Двигаем только сами колонки; внутреннее выравнивание текста не меняем */
-.f-inner>div:first-child{padding-top:0}
+.f-right-column{display:flex;flex-direction:column;align-items:flex-start;min-width:0;justify-self:end;text-align:left}
 .f-inner>.f-col:nth-child(2){justify-self:center;text-align:left}
-.f-inner>.f-col:nth-child(2) ul{justify-items:start}
-.f-right-column{justify-self:end;align-items:flex-start;text-align:left}
-.f-right-column ul{justify-items:start}
-.f-right-column .f-copy{flex-direction:row;justify-content:flex-start;text-align:left}
-.f-right-column>.f-store{align-self:flex-start}
-.f-right-column>h4{margin:0 0 12px}
-.f-right-column>ul{margin:0}
-.f-right-column>.f-store{margin-top:16px}
-.f-store{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(245,196,81,.45);border-radius:11px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.f-store{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;margin-top:16px;border:1px solid rgba(245,196,81,.45);border-radius:11px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .f-store:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 .f-store:hover small,.f-store:hover b{color:#111}
 .f-store svg{width:27px;height:27px;flex:none}
 .f-store span{display:grid;line-height:1.2}
 .f-store small{font-size:10px;opacity:.75}
 .f-store b{font:800 12px var(--b)}
-.f-col h4.sp{margin-top:26px}
-.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.f-col a,.f-copy{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:rgba(255,255,255,.82);font-size:14px;font-weight:600;letter-spacing:0;transition:color .15s}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;justify-items:start}
+.f-col a,.f-copy{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:rgba(255,255,255,.82);font-size:14px;font-weight:600;transition:color .15s}
 .f-col a:hover,.f-copy:hover{color:var(--gold)}
-.f-copy{border:0;background:none;padding:0;font:600 14px var(--b);cursor:pointer;text-align:left;letter-spacing:0}
+.f-copy{border:0;background:none;padding:0;font:600 14px var(--b);cursor:pointer;text-align:left}
 .f-ic{width:18px;height:18px;flex:none;opacity:.9}
-.f-bottom{border-top:1px solid rgba(245,196,81,.2);margin-top:30px;padding-top:18px;max-width:1180px;margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.65}
+.f-bottom{border-top:1px solid rgba(245,196,81,.2);margin:30px auto 0;padding-top:18px;max-width:1180px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.65}
 .f-bottom a{text-decoration:none;color:rgba(255,255,255,.75)}
 .f-bottom a:hover{color:var(--gold)}
 @media(max-width:860px){.f-inner{grid-template-columns:1fr 1fr;gap:26px}.f-inner>div:first-child{grid-column:1/-1}}
-@media(max-width:520px){.f-inner{grid-template-columns:1fr;gap:24px}.f-inner>div:first-child{padding-top:0}.f-inner>.f-col:nth-child(2){justify-self:start;text-align:left}.f-inner>.f-col:nth-child(2) ul{justify-items:start}.f-right-column{justify-self:start;align-items:flex-start;text-align:left}.f-right-column ul{justify-items:start}.f-right-column .f-copy{flex-direction:row;justify-content:flex-start;text-align:left}.f-right-column>.f-store{align-self:flex-start}.f-contact-head{align-items:flex-start;flex-wrap:wrap}.f-bottom{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){.f-inner{grid-template-columns:1fr;gap:24px}.f-inner>.f-col:nth-child(2),.f-right-column{justify-self:start}.f-bottom{flex-direction:column;align-items:flex-start}}
 
-/* ===== СТРАНИЦЫ ПОЛИТИКИ И ОФЕРТЫ ===== */
+/* ===== ПЛАШКА С КНОПКОЙ «НАЗАД» ===== */
+.bar{display:flex;align-items:center;gap:16px;padding:14px max(20px,5vw);border-bottom:1px solid var(--line);background:#fff}
+.bar h2{font-size:20px}
+.bar-in{display:flex;align-items:center;gap:16px;width:100%;max-width:820px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:8px;flex:none;padding:10px 20px 10px 14px;border-radius:14px;background:var(--red);color:#fff;font:800 16px var(--b);text-decoration:none;transition:background .2s}
+.back:hover{background:var(--ink)}
+.back svg{width:24px;height:24px;flex:none}
+
+/* ===== ПОЛИТИКА И ОФЕРТА (по центру) ===== */
 #legal{display:none}
-.legal{max-width:820px;padding:28px max(20px,5vw) 56px}
+.legal{max-width:820px;margin:0 auto;padding:36px max(20px,5vw) 64px}
 .legal h3{font-size:17px;margin:30px 0 10px;color:var(--deep)}
 .legal p,.legal li{font-size:15px;opacity:.88}
 .legal p{margin:0 0 10px}
 .legal ul{margin:6px 0 12px;padding-left:20px}
 .legal li{margin-bottom:4px}
 .legal .upd{opacity:.6;font-size:14px;margin-bottom:6px}
+#legal .bar h2{font-size:clamp(17px,2.4vw,22px)}
 
+/* ===== РЕДАКТОР ===== */
 #editor{display:none}
-.bar{display:flex;align-items:center;gap:16px;padding:16px max(20px,5vw);border-bottom:1px solid var(--line);background:#fff}
-.bar a{font-weight:800;text-decoration:none;color:var(--red)}
-.bar h2{font-size:20px}
 .ed{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:30px;padding:28px max(20px,5vw) 56px;align-items:start}
-.stage{background:var(--deep);border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(111,10,25,.3)}
-#cv{display:block;width:100%;height:auto;touch-action:none;cursor:grab;border-radius:8px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(111,10,25,.12)}
 .hint{font-size:14px;opacity:.65;margin:12px 4px 0}
 .panel{display:grid;gap:16px}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
 .box h3{font-size:15px;color:var(--red);margin-bottom:12px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row label{flex:1 1 150px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
-input[type=date],input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
+input[type=date],input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--red)}
-.chips{display:flex;gap:10px;flex-wrap:wrap}
-.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px 7px 8px;color:var(--ink)}
-.chip i{width:22px;height:22px;border-radius:50%;display:block}
-.chip.on{border-color:var(--red)}
-.ly{display:flex;gap:8px;align-items:center;margin-bottom:6px}
-.ly input{width:20px;height:20px;accent-color:var(--red)}
-.ly button{flex:1;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink)}
-.ly button.on{border-color:var(--red);background:#FFE9EB}
-.mon{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}
-.mon button{border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:38px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .acts button{border-radius:12px;padding:13px 20px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
 .acts .pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}
 .acts .pri:hover{background:var(--ink)}
-#tg{display:none}
 @media(max-width:860px){.hero,.ed{grid-template-columns:1fr}}
 
 /* кнопки-пилюли в шапке */
-.acc,.tg-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,196,81,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s;white-space:nowrap}
-.acc:hover,.tg-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.acc svg,.tg-btn svg{width:18px;height:18px;flex:none}
+.tg-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,196,81,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s;white-space:nowrap}
+.tg-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tg-btn svg{width:18px;height:18px;flex:none}
 .tg-dropdown-wrap{position:relative}
 .tg-btn{font-family:var(--b);cursor:pointer}
 .tg-btn .tg-chevron{width:14px;height:14px;transition:transform .18s}
@@ -222,7 +143,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .desktop-tg-menu a{display:block;padding:11px 12px;border-radius:9px;color:rgba(255,255,255,.92);font-size:13px;font-weight:700;text-decoration:none}
 .desktop-tg-menu a:hover{background:rgba(255,255,255,.1);color:var(--gold)}
 
-/* ===== МОБИЛЬНОЕ МЕНЮ ИЗ КНОПКИ-БУРГЕРА ===== */
+/* ===== МОБИЛЬНОЕ МЕНЮ ===== */
 .mobile-menu-wrap{display:none;position:relative;flex:none}
 .menu-toggle{width:44px;height:42px;padding:0;border:1px solid rgba(245,196,81,.45);border-radius:13px;background:rgba(255,255,255,.09);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .2s,border-color .2s}
 .menu-toggle:hover,.menu-toggle[aria-expanded="true"]{background:rgba(255,255,255,.17);border-color:var(--gold)}
@@ -246,54 +167,38 @@ input[type=range]{width:100%;accent-color:var(--red)}
   .nav{padding:12px 16px}
   .nav-right{display:none}
   .mobile-menu-wrap{display:block}
-  .hero-actions{display:flex;flex-wrap:nowrap;gap:8px;width:100%}
+  .hero-actions{flex-wrap:nowrap;gap:8px;width:100%}
   .hero-actions .btn{flex:1 1 0;width:auto!important;min-width:0;padding:13px 8px;font-size:clamp(11px,3.2vw,13px);white-space:nowrap}
 }
 
-input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
+/* ===== РЕДАКТОР: фото без пережатия ===== */
+.view{position:relative;width:100%;aspect-ratio:var(--ar,4/5);background:#fff;overflow:hidden;border-radius:8px;touch-action:none;user-select:none}
+.slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab}
+.slot.drag{cursor:grabbing}
+.slot.act{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
+.slot .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#B9A0A4;font-weight:600;text-align:center;padding:8px}
+.slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.busy{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:999px;background:rgba(43,10,16,.75);color:#fff;font-size:13px;display:none}
+.zoomrow{margin-top:12px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.warn{font-size:13px;color:var(--red);margin:8px 0 0;min-height:18px}
+#payov{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(43,10,16,.65);backdrop-filter:blur(4px)}
+#payov.show{display:flex}
+.pay-card{width:min(440px,100%);background:#fff;border-radius:24px;padding:30px 26px 24px;position:relative}
+.pay-card h2{font:800 22px var(--f);color:var(--deep);margin:0 0 6px}
+.pay-card p{margin:0 0 16px;font-size:14px;opacity:.65}
+.pay-card form{display:grid;gap:14px}
+.pay-card label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400}
+.pay-card label.ck input{margin-top:3px;accent-color:var(--red)}
+#perr{color:var(--red);font-weight:600;font-size:14px;min-height:20px;margin:0}
+#psub{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;font:800 16px var(--b)}
+#psub:disabled{opacity:.6;cursor:wait}
+#order{display:none}
+.ord{max-width:560px;margin:0 auto;padding:36px max(20px,5vw) 64px;display:grid;gap:14px}
 
-/* ===== ОКНО ВХОДА ===== */
-#auth-overlay{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(43,10,16,.65);backdrop-filter:blur(4px);overflow-y:auto}
-#auth-overlay.show{display:flex}
-.auth-card{width:min(440px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 32px 80px rgba(43,10,16,.5);padding:32px 28px 26px;position:relative;animation:authIn .25s ease}
-@keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.auth-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .15s, background .15s}
+/* оставляем только .auth-close из старых стилей входа */
+.auth-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .15s,background .15s}
 .auth-close:hover{opacity:1;background:var(--line)}
-.auth-head{text-align:center;margin-bottom:24px}
-.auth-head h2{font:800 26px var(--f);color:var(--deep);margin:0 0 6px}
-.auth-head p{margin:0;font-size:14px;opacity:.6}
-#af{display:grid;gap:18px}
-#af label{display:grid;gap:7px;font-size:14px;font-weight:600;color:var(--deep)}
-#af input{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:12px;font:400 16px var(--b);background:#fff;color:var(--ink);transition:border-color .2s;outline:none}
-#af input:focus{border-color:var(--red);background:#FFF8F8}
-#af input::placeholder{color:#C0A0A4;font-size:15px}
-#aerr{color:var(--red);font-weight:600;font-size:14px;min-height:20px;margin:0;text-align:center;line-height:1.4}
-#asub{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;font:800 16px var(--b);cursor:pointer;transition:transform .15s, box-shadow .15s;box-shadow:0 6px 20px rgba(200,16,46,.35);margin-top:4px}
-#asub:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(200,16,46,.45)}
-#asub:active{transform:translateY(0);box-shadow:0 4px 12px rgba(200,16,46,.3)}
-.auth-note{text-align:center;font-size:12.5px;opacity:.5;margin-top:14px;line-height:1.5}
-.auth-link{display:inline-block;margin-top:10px;color:var(--red);font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px dashed var(--red)}
-
-#cabinet{display:none}
-.cab{display:grid;gap:16px;padding:28px max(20px,5vw) 56px;max-width:760px}
-.kv{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.kv:last-child{border:0}
-.kv span:first-child{opacity:.65}
-.kv b{text-align:right;word-break:break-all}
-.my{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.my:last-child{border:0}
-.my small{opacity:.65;display:block}
-.my a{color:var(--red);font-weight:800;text-decoration:none;white-space:nowrap}
-.danger{color:var(--red)!important}
-
-@media(max-width:480px){
-  .auth-card{padding:28px 20px 22px;border-radius:20px}
-  .auth-head h2{font-size:22px}
-  .acc,.tg-btn{padding:8px 13px;font-size:13px}
-}
-
-
-
 </style>
 </head>
 <body>
@@ -312,15 +217,9 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
           <a href="https://t.me/dmbchatik_reviews" target="_blank" rel="noopener">ДМБ Календари</a>
         </div>
       </div>
-      <button class="acc" id="accBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
-        Личный кабинет
-      </button>
     </div>
     <div class="mobile-menu-wrap">
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
       <div class="mobile-menu" id="mobileMenu">
         <button class="mobile-menu-item" id="mobileTgToggle" type="button" aria-expanded="false" aria-controls="mobileTgLinks">
           <span>Мы в Telegram</span>
@@ -332,7 +231,6 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
             <a href="https://t.me/dmbchatik_reviews" target="_blank" rel="noopener">ДМБ Календари</a>
           </div>
         </div>
-        <button class="mobile-menu-item" id="mobileAccBtn" type="button">Личный кабинет</button>
       </div>
     </div>
   </nav>
@@ -354,26 +252,15 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
   </header>
   <section class="s" id="shablony">
     <h2>Шаблоны</h2>
-    <p class="lead">В каждом шаблоне свой редактор: части двигаются, меняют размер и поворот</p>
+    <p class="lead">В каждом шаблоне свой редактор: добавь своё фото, а части календаря двигаются, меняют размер и поворот</p>
     <div class="cards" id="cards"></div>
   </section>
   <section class="s" id="kak" style="padding-top:0">
     <h2>Как это работает</h2>
     <div class="steps" style="margin-top:28px">
-<div>
-  <h3>Выбери шаблон</h3>
-  <p>Просмотри готовые варианты ДМБ-Календарей, выбери понравившийся дизайн и используй его как основу для своего календаря!</p>
-</div>
-
-<div>
-  <h3>Собери по-своему</h3>
-  <p>Настрой оформление, добавь нужные элементы и убери всё лишнее, редактируй как нужно тебе. Создай календарь, который будет именно таким, как хочешь ты!</p>
-</div>
-
-<div>
-  <h3>Сохрани</h3>
-  <p>Когда закончишь с созданием работы, оплати и скачай готовый ДМБ Календарь в формате PNG для просмотра и в формате PDF для печати в высоком качестве!</p>
-</div>
+      <div><h3>Выбери шаблон</h3><p>Просмотри готовые варианты ДМБ-Календарей, выбери понравившийся дизайн и используй его как основу для своего календаря!</p></div>
+      <div><h3>Добавь фото и собери по-своему</h3><p>Загрузи свою фотографию, настрой оформление, добавь нужные элементы и убери всё лишнее. Создай календарь, который будет именно таким, как хочешь ты!</p></div>
+      <div><h3>Сохрани</h3><p>Когда закончишь с созданием работы, оплати и скачай готовый ДМБ Календарь в формате PNG для просмотра и в формате PDF для печати в высоком качестве!</p></div>
     </div>
   </section>
   <footer>
@@ -385,36 +272,21 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
       <div class="f-col">
         <h4>Полезные ссылки</h4>
         <ul>
-          <li>
-            <a href="https://t.me/ourdembel_bot" target="_blank" rel="noopener">
-              <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M2 13v3M22 13v3"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg>
-              ДМБ ТАЙМЕР БОТ
-            </a>
-          </li>
-          <li>
-            <a href="https://t.me/dmbchatik" target="_blank" rel="noopener">
-              <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-              ДМБ ЧАТИК
-            </a>
-          </li>
+          <li><a href="https://t.me/ourdembel_bot" target="_blank" rel="noopener">
+            <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M2 13v3M22 13v3"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg>ДМБ ТАЙМЕР БОТ</a></li>
+          <li><a href="https://t.me/dmbchatik" target="_blank" rel="noopener">
+            <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ДМБ ЧАТИК</a></li>
         </ul>
       </div>
       <div class="f-col f-right-column">
         <h4>Связаться</h4>
         <ul>
-          <li>
-            <button class="f-copy" id="copyMail" type="button" title="Нажмите, чтобы скопировать почту">
-              <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <span id="copyMailText" aria-live="polite">ourdembel@gmail.com</span>
-            </button>
-          </li>
+          <li><button class="f-copy" id="copyMail" type="button" title="Нажмите, чтобы скопировать почту">
+            <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span id="copyMailText" aria-live="polite">ourdembel@gmail.com</span></button></li>
         </ul>
         <a class="f-store" href="https://www.rustore.ru/catalog/app/com.example.soldier_app" target="_blank" rel="noopener noreferrer" aria-label="Приложение ДМБ Таймер в RuStore">
-          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="38" height="38" rx="11" fill="#1687F8"/>
-            <path d="M11 12h7v16h-7zM20 8h7v20h-7zM29 15h3v13h-3z" fill="#FFFFFF"/>
-            <path d="M11 12l7 5M20 8l7 5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#1687F8"/><path d="M11 12h7v16h-7zM20 8h7v20h-7zM29 15h3v13h-3z" fill="#FFFFFF"/><path d="M11 12l7 5M20 8l7 5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/></svg>
           <span><small>Приложение ДМБ Таймер</small><b>Скачать в RuStore</b></span>
         </a>
       </div>
@@ -430,79 +302,83 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
 </div>
 
 <div id="editor">
-  <div class="bar"><a href="#shablony">← Все шаблоны</a><h2 id="etitle"></h2></div>
+  <div class="bar"><a class="back" href="#shablony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Все шаблоны</a><h2 id="etitle"></h2></div>
   <div class="ed">
     <div>
-      <div class="stage"><canvas id="cv" width="1080" height="1350" aria-label="Макет календаря"></canvas></div>
-      <p class="hint">Нажми на часть макета и тащи. Выбранная часть обведена золотой рамкой.</p>
+      <div class="stage">
+        <div class="view" id="view">
+          <div id="slots"></div>
+          <img class="frame" id="frame" alt="" draggable="false">
+          <div class="busy" id="busy">Обновляем макет…</div>
+        </div>
+      </div>
+      <p class="hint">Добавь фото и перетаскивай его в рамке. Колёсико мыши или ползунок меняют масштаб. Фото загружается на сервер в оригинальном качестве, без обрезки и сжатия. Превью на экране уменьшенное и с водяным знаком, готовый файл будет в полном размере.</p>
     </div>
     <div class="panel">
+      <div class="box"><h3>Фото</h3>
+        <div class="photos" id="photos"></div>
+        <label class="zoomrow">Масштаб выбранного фото<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+        <p class="warn" id="warn" role="status"></p>
+      </div>
       <div class="box"><h3>Служба</h3>
         <div class="row"><label>Начало<input type="date" id="start"></label><label>ДМБ<input type="date" id="end"></label></div>
         <div class="row" style="margin-top:12px"><label>Подпись<input type="text" id="note" maxlength="40"></label></div>
       </div>
-      <div class="box"><h3>Цвет</h3><div class="chips" id="chips"></div></div>
-      <div class="box"><h3>Части шаблона</h3>
-        <div id="layers"></div>
-        <div class="row" style="margin-top:12px"><label>Размер<input type="range" id="sc" min="0.3" max="2.5" step="0.02"></label><label>Поворот<input type="range" id="rt" min="-45" max="45" step="1"></label></div>
-        <div class="mon"><button id="prev" aria-label="Предыдущий месяц">‹</button><span id="mon"></span><button id="next" aria-label="Следующий месяц">›</button></div>
-      </div>
-      <div class="acts"><button class="pri" id="png">Скачать PNG</button><button class="pri" id="tg">Отправить боту</button><button id="reset">Сбросить</button></div>
+      <div class="acts"><button class="pri" id="pay"></button></div>
     </div>
   </div>
 </div>
 
-<div id="cabinet">
-  <div class="bar"><a href="#">← На главную</a><h2>Личный кабинет</h2></div>
-  <div class="cab">
-    <div class="box"><h3>Профиль</h3><div id="cabProfile"></div></div>
-    <div class="box"><h3>Служба</h3><div id="cabServ"></div></div>
-    <div class="box"><h3>Мои календари</h3><div id="cabCals"></div></div>
-    <div class="acts"><button class="pri" id="logout">Выйти</button><button class="danger" id="delAcc">Удалить аккаунт</button></div>
+<div id="payov">
+  <div class="pay-card">
+    <button class="auth-close" id="pclose" type="button" aria-label="Закрыть">✕</button>
+    <h2>Оплата</h2>
+    <p>Почта нужна только для чека. Войти или регистрироваться не надо.</p>
+    <form id="pf" novalidate>
+      <label style="display:grid;gap:7px;font-weight:600;font-size:14px">Почта для чека<input type="email" id="pem" autocomplete="email" placeholder="you@mail.ru"></label>
+      <label class="ck"><input type="checkbox" id="pok"><span>Принимаю <a href="#offer" target="_blank">условия оферты</a> и <a href="#privacy" target="_blank">политику конфиденциальности</a></span></label>
+      <p id="perr" role="alert"></p>
+      <button type="submit" id="psub">Перейти к оплате</button>
+    </form>
   </div>
 </div>
 
+<div id="order">
+  <div class="bar"><div class="bar-in"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>На главную</a><h2>Ваш заказ</h2></div></div>
+  <div class="ord"><p id="ostat"></p><div class="acts" id="oacts" style="display:none"><a class="btn" id="odl-png">Скачать PNG</a><a class="btn" id="odl-pdf">Скачать PDF для печати</a></div></div>
+</div>
+
 <div id="legal">
-  <div class="bar"><a href="#">← На главную</a><h2 id="ltitle"></h2></div>
+  <div class="bar"><div class="bar-in"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>На главную</a><h2 id="ltitle"></h2></div></div>
 
   <article class="legal" id="pg-privacy">
     <p class="upd">Редакция от 2 декабря 2026 года</p>
     <p>Эта политика объясняет, какие данные сайт «ДМБ Календарь» (далее — Сайт) собирает, зачем и как их защищает. Оператор персональных данных: [ФИО или наименование исполнителя, ИНН]. Связь с оператором: ourdembel@gmail.com.</p>
-
     <h3>1. Какие данные мы обрабатываем</h3>
     <ul>
-      <li>адрес электронной почты, который вы указываете для входа и получения заказа;</li>
-      <li>фотографии, которые вы загружаете в шаблон, и настройки макета: даты службы, подпись, положение, размер и поворот элементов, цвет;</li>
+      <li>адрес электронной почты, который вы указываете для получения чека и связи по заказу;</li>
+      <li>фотографии, которые вы загружаете в шаблон, и настройки макета: даты службы, подпись, положение, размер и поворот фото;</li>
       <li>сведения о заказах: выбранный шаблон, сумма, дата и статус оплаты;</li>
       <li>технические данные: IP-адрес, тип браузера и устройства;</li>
-      <li>данные, сохранённые в браузере (localStorage): настройки макета и признак входа.</li>
+      <li>данные, сохранённые в браузере (localStorage): настройки макета и идентификатор заказа.</li>
     </ul>
     <p>Данные банковской карты вводятся на стороне платёжного сервиса. Мы их не получаем и не храним.</p>
-
     <h3>2. Для чего мы используем данные</h3>
     <ul>
-      <li>отправка ссылки для входа без пароля;</li>
-      <li>создание, сохранение и редактирование вашего макета;</li>
-      <li>оформление и выдача заказа: отправка файлов PNG и PDF, чеков и уведомлений;</li>
+      <li>оформление и выдача заказа: сборка файлов PNG и PDF, чеки и уведомления;</li>
       <li>ответы на обращения в поддержку;</li>
       <li>исполнение требований законодательства.</li>
     </ul>
-
     <h3>3. Основания и сроки хранения</h3>
-    <p>Мы обрабатываем данные на основании вашего согласия и для исполнения договора (публичной оферты). Данные хранятся, пока существует ваш аккаунт или пока это нужно для выполнения заказа, если закон не требует хранить их дольше. Загруженные фотографии хранятся [срок хранения фотографий, например 30 дней после выдачи заказа], затем удаляются.</p>
-
+    <p>Мы обрабатываем данные на основании вашего согласия и для исполнения договора (публичной оферты). Загруженные фотографии хранятся на сервере до выдачи заказа и [срок хранения фотографий, например 30 дней после выдачи заказа], затем удаляются. Неоплаченные заказы удаляются через 24 часа.</p>
     <h3>4. Кому мы передаём данные</h3>
-    <p>Мы не продаём данные. Для работы Сайта мы передаём необходимый минимум сервисам-исполнителям: платёжному сервису (приём оплаты и чеки), сервису отправки писем, хостинг-провайдеру. Эти сервисы обрабатывают данные только для выполнения своей задачи.</p>
-
+    <p>Мы не продаём данные. Для работы Сайта мы передаём необходимый минимум сервисам-исполнителям: платёжному сервису (приём оплаты и чеки), хостинг-провайдеру. Эти сервисы обрабатывают данные только для выполнения своей задачи.</p>
     <h3>5. Защита данных</h3>
-    <p>Мы используем шифрованное соединение (HTTPS), ограничиваем доступ к данным и храним их на серверах [место расположения серверов]. Ссылка для входа действует ограниченное время и работает один раз.</p>
-
+    <p>Мы используем шифрованное соединение (HTTPS), ограничиваем доступ к данным и храним их на серверах [место расположения серверов].</p>
     <h3>6. Ваши права</h3>
-    <p>Вы можете запросить сведения о своих данных, исправить их, удалить аккаунт и данные или отозвать согласие. Для этого напишите на ourdembel@gmail.com. Удалить аккаунт можно и самостоятельно в личном кабинете.</p>
-
+    <p>Вы можете запросить сведения о своих данных, исправить их, удалить данные или отозвать согласие. Для этого напишите на ourdembel@gmail.com.</p>
     <h3>7. Данные в браузере</h3>
-    <p>Сайт сохраняет в браузере настройки вашего макета и признак входа, чтобы вы не начинали работу заново. Вы можете очистить эти данные в настройках браузера, тогда несохранённые на сервере изменения пропадут.</p>
-
+    <p>Сайт сохраняет в браузере настройки вашего макета и идентификатор заказа, чтобы вы не начинали работу заново и могли вернуться на страницу заказа. Вы можете очистить эти данные в настройках браузера, тогда несохранённые на сервере изменения пропадут.</p>
     <h3>8. Изменения политики</h3>
     <p>Мы можем обновлять политику. Актуальная версия всегда опубликована на этой странице, дата редакции указана вверху.</p>
   </article>
@@ -510,13 +386,10 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
   <article class="legal" id="pg-offer">
     <p class="upd">Редакция от 2 декабря 2026 года</p>
     <p>Этот документ — публичная оферта: предложение заключить договор на изложенных ниже условиях. Исполнитель: [ФИО или наименование, статус (ИП / самозанятый), ИНН], почта для связи: ourdembel@gmail.com.</p>
-
     <h3>1. Согласие с офертой</h3>
     <p>Оплата заказа означает полное принятие этих условий. Если вы с ними не согласны, не оформляйте заказ.</p>
-
     <h3>2. Что вы получаете</h3>
     <p>Исполнитель оформляет для вас цифровой календарь по выбранному шаблону и вашим настройкам и передаёт два файла: PNG для просмотра и PDF для печати формата А1. Это цифровой товар: физическая печать и доставка в заказ не входят.</p>
-
     <h3>3. Стоимость</h3>
     <ul>
       <li>Маленький ДМБ календарь — 200 ₽;</li>
@@ -524,359 +397,250 @@ input[type=email],input[type=password],input[type=tel]{width:100%;padding:11px 1
       <li>ДМБ календарь из двух фото — 600 ₽.</li>
     </ul>
     <p>Цена указана на карточке шаблона и не меняется после оплаты. [Если применимо: НДС не облагается.]</p>
-
     <h3>4. Как оформить заказ</h3>
     <ul>
-      <li>выберите шаблон и настройте макет в редакторе;</li>
+      <li>выберите шаблон, добавьте фото и настройте макет в редакторе;</li>
       <li>нажмите оплату и оплатите заказ через платёжный сервис;</li>
-      <li>после подтверждения оплаты файлы будут отправлены на указанную почту и появятся в личном кабинете, обычно в течение [срок выдачи, например 15 минут].</li>
+      <li>после подтверждения оплаты файлы PNG и PDF появятся на странице заказа — обычно сразу, сборка PDF может занять до минуты.</li>
     </ul>
-
     <h3>5. Фотографии и материалы</h3>
     <p>Загружая фотографии, вы подтверждаете, что имеете право их использовать и что они не нарушают права третьих лиц и закон. Исполнитель вправе отказать в заказе, если материалы нарушают закон или права других людей, и вернуть оплату.</p>
     <p>Чёткость готового файла зависит от разрешения загруженных фотографий. При низком разрешении изображение может получиться мягким, и это не считается недостатком услуги.</p>
-
     <h3>6. Возврат</h3>
     <p>Календарь изготавливается по вашему индивидуальному заказу, поэтому возврат денег возможен, если файлы не были получены по вине Исполнителя или содержат технический дефект, который не удалось исправить. Для обращения напишите на ourdembel@gmail.com с указанием почты заказа. Мы исправим файл или вернём оплату тем же способом, которым она была внесена.</p>
-
     <h3>7. Ответственность</h3>
     <p>Исполнитель не отвечает за перебои в работе платёжных систем, почтовых сервисов и интернета, а также за ошибки в данных, введённых заказчиком (даты, подпись, адрес почты).</p>
-
     <h3>8. Персональные данные</h3>
     <p>Обработка персональных данных описана в <a href="#privacy" style="color:var(--red);font-weight:600">Политике конфиденциальности</a>.</p>
-
     <h3>9. Реквизиты Исполнителя</h3>
     <p>[ФИО или наименование, ИНН, ОГРНИП при наличии]<br>Почта: ourdembel@gmail.com</p>
   </article>
 </div>
 
-
-
-
-
-<div id="auth-overlay">
-  <div class="auth-card">
-    <button class="auth-close" id="aclose" type="button" aria-label="Закрыть">✕</button>
-    <div class="auth-head">
-      <h2>ДМБ Календарь</h2>
-      <p>Вход по ссылке из письма</p>
-    </div>
-    <form id="af" novalidate>
-      <label>Почта
-        <input type="email" id="em" autocomplete="email" placeholder="you@mail.ru">
-      </label>
-      <p id="aerr" role="alert"></p>
-      <button type="submit" id="asub">Получить ссылку для входа</button>
-    </form>
-    <p class="auth-note">Отправим ссылку на почту — по ней вы войдёте без пароля.</p>
-  </div>
-</div>
-
 <script>
-const F='Unbounded,Impact,sans-serif',B='Manrope,system-ui,sans-serif',W=1080,H=1350,GOLD='#F5C451',LIGHT='#FFE9E6',DAY=864e5;
-const TH=[['#D2132F','#7A0B18','Кумач'],['#6E0E1D','#1E0409','Бордо'],['#F0412B','#A3101C','Огонь']];
-const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+/* Адрес Dart-сервера (без слэша в конце). Замени на свой. */
+const API='https://appdmb.duckdns.org';
+
+const DAY=864e5;
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const now=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const dn=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'день':a>1&&a<5&&(b<12||b>14)?'дня':'дней'};
-const t0=now(),G={start:fd(new Date(t0-30*DAY)),end:fd(new Date(+t0+335*DAY)),note:'Служу Родине'};
-const q=new URLSearchParams(location.search);
-try{Object.assign(G,JSON.parse(localStorage.getItem('dmb:g')||'{}'))}catch(e){}
-if(q.get('start'))G.start=q.get('start');if(q.get('end'))G.end=q.get('end');
-function info(){const s=pd(G.start),e=pd(G.end),n=now();return{s,e,n,left:Math.max(0,Math.round((e-n)/DAY)),pct:e>s?clamp((n-s)/(e-s),0,1):0}}
 
-function T(c,t,x,y,f,col,ls){c.font=f;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;if('letterSpacing'in c)c.letterSpacing=ls||'0px';c.fillText(t,x,y)}
-function rr(c,x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()}
-const IM={};let refresh=()=>{};
-function img(s){return IM[s]||(IM[s]=Object.assign(new Image(),{src:s,onload:()=>refresh()}))}
-const D={
- text(c,l){T(c,l.key?G[l.key]:l.text,0,0,l.font,l.col||LIGHT,l.ls)},
- days(c,l,i){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=30;c.shadowOffsetY=10;T(c,String(i.left),0,-40,'800 250px '+F,'#fff');c.shadowColor='transparent';T(c,dn(i.left).toUpperCase(),0,140,'500 54px '+F,GOLD,'4px')},
- bar(c,l,i){T(c,Math.round(i.pct*100)+'% службы пройдено',0,-34,'600 36px '+B,LIGHT);rr(c,-430,0,860,48,24,'rgba(0,0,0,.4)');if(i.pct>0)rr(c,-430,0,Math.max(48,860*i.pct),48,24,GOLD)},
- star(c){c.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?34:80;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fillStyle=GOLD;c.fill();c.lineWidth=5;c.strokeStyle='#3B0810';c.stroke()},
- image(c,l){const m=img(l.src);if(m.complete&&m.naturalWidth)c.drawImage(m,-l.w/2,-l.h/2,l.w,l.h)},
- grid(c,l,i,S){
-  const v=new Date(i.n.getFullYear(),i.n.getMonth()+S.mOff,1),cw=900/7;
-  rr(c,-450,-270,900,540,22,'rgba(0,0,0,.3)');
-  T(c,MON[v.getMonth()]+' '+v.getFullYear(),0,-232,'800 44px '+F,GOLD);
-  WD.forEach((d,k)=>T(c,d,-450+cw*(k+.5),-172,'600 28px '+B,'rgba(255,233,230,.6)'));
-  const off=(v.getDay()+6)%7,dim=new Date(v.getFullYear(),v.getMonth()+1,0).getDate();
-  for(let d=1;d<=dim;d++){
-   const k=off+d-1,cx=-450+cw*(k%7+.5),cy=-125+66*Math.floor(k/7)+33,dt=+new Date(v.getFullYear(),v.getMonth(),d),f='600 32px '+B;
-   if(dt===+i.e){c.beginPath();c.arc(cx,cy,29,0,7);c.fillStyle=GOLD;c.fill();T(c,d,cx,cy+2,f,'#3B0810')}
-   else if(dt===+i.n){c.beginPath();c.arc(cx,cy,29,0,7);c.fillStyle='rgba(255,255,255,.22)';c.fill();c.lineWidth=3;c.strokeStyle=LIGHT;c.stroke();T(c,d,cx,cy+2,f,'#fff')}
-   else if(dt<+i.n){T(c,d,cx,cy+2,f,'rgba(255,233,230,.4)');c.lineWidth=5;c.lineCap='round';c.strokeStyle='rgba(245,196,81,.85)';c.beginPath();c.moveTo(cx-17,cy-17);c.lineTo(cx+17,cy+17);c.moveTo(cx+17,cy-17);c.lineTo(cx-17,cy+17);c.stroke()}
-   else T(c,d,cx,cy+2,f,LIGHT)}}
-};
-const mk=(type,name,x,y,w,h,o={})=>({type,name,x,y,w,h,s:1,r:0,on:1,...o});
-const title=(y,s)=>mk('text','Заголовок',540,y,900,100,{text:'ДО ДМБ ОСТАЛОСЬ',font:'800 54px '+F,ls:'4px',s});
-/* ===== ШАБЛОНЫ (PNG) ===== */
+/* Карточки на главной. id и price должны совпадать с папкой и meta.json на сервере
+   (цену сервер всё равно берёт у себя). */
 const CAL=[
- {id:'klassika',name:'Маленький ДМБ календарь',desc:'Самые важные моменты всегда перед глазами. Компактный шаблон с вертикальной фотографией поможет каждый день отмечать путь к долгожданной встрече',th:0,price:200,img:'parts/banner1.png',v:1,layers:[
-  title(150,1),mk('days','Число дней',540,410,760,380),mk('bar','Прогресс',540,690,860,130),mk('grid','Календарь',540,1010,900,540),mk('star','Звезда',930,120,170,170),mk('text','Подпись',540,1290,820,70,{key:'note',font:'600 44px '+B})]},
- {id:'schetchik',name:'Большой ДМБ календарь',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',th:2,price:400,img:'parts/banner2.png',layers:[
-  title(190,1),mk('days','Число дней',540,640,760,380,{s:1.3}),mk('star','Звезда',540,1010,170,170,{s:1.2}),mk('bar','Прогресс',540,1150,860,130),mk('text','Подпись',540,1290,820,70,{key:'note',font:'600 44px '+B})]},
- {id:'mesyac',name:'ДМБ календарь из двух фото',desc:'Максимум воспоминаний в одном шаблоне. Используйте сразу две фотографии для создания более личного и эмоционального календаря. Подходит для пар, которые хотят объединить лучшие моменты и красиво отслеживать путь до дембеля',th:1,price:600,img:'parts/banner3.png',layers:[
-  title(130,.8),mk('days','Число дней',540,330,760,380,{s:.55}),mk('grid','Календарь',540,830,900,540,{s:1.15}),mk('bar','Прогресс',540,1240,860,130,{s:.8}),mk('star','Звезда',950,100,170,170,{s:.7})]}
+ {id:'klassika',name:'Маленький ДМБ календарь',desc:'Самые важные моменты всегда перед глазами. Компактный шаблон с вертикальной фотографией поможет каждый день отмечать путь к долгожданной встрече',price:200,img:'parts/banner1.png',v:1},
+ {id:'schetchik',name:'Большой ДМБ календарь',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',price:400,img:'parts/banner2.png'},
+ {id:'mesyac',name:'ДМБ календарь из двух фото',desc:'Максимум воспоминаний в одном шаблоне. Используйте сразу две фотографии для создания более личного и эмоционального календаря. Подходит для пар, которые хотят объединить лучшие моменты и красиво отслеживать путь до дембеля',price:600,img:'parts/banner3.png'}
 ];
-const ST={};
-CAL.forEach(c=>{const S={th:c.th,mOff:0,banner:c.img,L:c.layers.map(l=>({...l}))};
- try{const d=JSON.parse(localStorage.getItem('dmb:'+c.id)||'null');if(d){S.th=d.th;d.L.forEach((a,k)=>{if(S.L[k])[S.L[k].x,S.L[k].y,S.L[k].s,S.L[k].r,S.L[k].on]=a})}}catch(e){}
- S.def=c.layers.map(l=>[l.x,l.y,l.s,l.r,l.on]);ST[c.id]=S});
 
-function bg(c,S){
- const t=TH[S.th],g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
- c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=40;for(let x=-H;x<W;x+=130){c.beginPath();c.moveTo(x,H);c.lineTo(x+H,0);c.stroke()}
- c.lineWidth=4;c.strokeStyle=GOLD;c.strokeRect(28,28,W-56,H-56);c.lineWidth=1.5;c.strokeRect(42,42,W-84,H-84)}
-function render(c,S,k,sel){
- c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
- const m=img(S.banner);
- if(m.complete&&m.naturalWidth){c.drawImage(m,0,0,W,H)}else{bg(c,S)}
- const i=info();
- S.L.forEach(l=>{if(!l.on)return;c.save();c.translate(l.x,l.y);c.rotate(l.r*Math.PI/180);c.scale(l.s,l.s);D[l.type](c,l,i,S);
-  if(sel&&l===sel){c.setLineDash([14,10]);c.lineWidth=3/l.s;c.strokeStyle=GOLD;c.strokeRect(-l.w/2,-l.h/2,l.w,l.h)}c.restore()})}
-function thumb(im,id){im.src=ST[id].banner}
-const thumbs=[];
+const G={start:fd(new Date(+now()-30*DAY)),end:fd(new Date(+now()+335*DAY)),note:'Служу Родине'};
+try{Object.assign(G,JSON.parse(localStorage.getItem('dmb:g')||'{}'))}catch(e){}
+const saveG=()=>{try{localStorage.setItem('dmb:g',JSON.stringify(G))}catch(e){}};
+
+/* ===== ГЛАВНАЯ: карточки ===== */
+function eqImg(){
+ const cs=[...document.querySelectorAll('#cards .card')];
+ cs.forEach(c=>{c.querySelector('.card-img-wrap').style.height='';c.classList.remove('eq')});
+ const v=cs.find(c=>c.classList.contains('v')),others=cs.filter(c=>c!==v);
+ if(!v||!others.length||others.some(c=>c.offsetTop!==v.offsetTop))return;
+ const h=Math.max(...others.map(c=>c.querySelector('img').offsetHeight));
+ if(!h)return;
+ v.querySelector('.card-img-wrap').style.height=h+'px';v.classList.add('eq')}
+addEventListener('resize',eqImg);
 function home(){
  $('cards').innerHTML='';
- CAL.forEach((c,n)=>{
+ CAL.forEach(c=>{
   const d=document.createElement('article');d.className='card'+(c.v?' v':'');
   d.innerHTML='<div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><a class="btn" href="#edit-'+c.id+'">ДМБ Календарь за '+c.price+' ₽</a>';
-  $('cards').append(d);thumbs.push([d.querySelector('img'),c.id])});
- paintThumbs()}
-function paintThumbs(){thumbs.forEach(a=>thumb(...a))}
+  $('cards').append(d);d.querySelector('img').addEventListener('load',eqImg)});
+ eqImg()}
 
-let cal,S,cur;const cv=$('cv'),cx=cv.getContext('2d');
-function draw(){render(cx,S,1,cur)}
-function saveS(){try{localStorage.setItem('dmb:'+cal.id,JSON.stringify({th:S.th,L:S.L.map(l=>[l.x,l.y,l.s,l.r,l.on])}))}catch(e){}userSave()}
-function saveG(){try{localStorage.setItem('dmb:g',JSON.stringify(G))}catch(e){}userSave()}
-function hit(px,py){for(let i=S.L.length-1;i>=0;i--){const l=S.L[i];if(!l.on)continue;const dx=px-l.x,dy=py-l.y,a=-l.r*Math.PI/180,
- lx=(dx*Math.cos(a)-dy*Math.sin(a))/l.s,ly=(dx*Math.sin(a)+dy*Math.cos(a))/l.s;if(Math.abs(lx)<=l.w/2&&Math.abs(ly)<=l.h/2)return l}return null}
-const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-let drag=null;
-cv.addEventListener('pointerdown',e=>{const[p,y]=pos(e),l=hit(p,y);if(l){pick(l);drag={l,dx:l.x-p,dy:l.y-y};cv.setPointerCapture(e.pointerId)}});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const[p,y]=pos(e);drag.l.x=Math.round(p+drag.dx);drag.l.y=Math.round(y+drag.dy);draw()});
-cv.addEventListener('pointerup',()=>{if(drag){drag=null;saveS()}});
-function pick(l){cur=l;$('sc').value=l.s;$('rt').value=l.r;layers();draw()}
-function layers(){const b=$('layers');b.innerHTML='';S.L.forEach(l=>{const d=document.createElement('div');d.className='ly';
- const c=document.createElement('input');c.type='checkbox';c.checked=!!l.on;c.title='Показать';c.onchange=()=>{l.on=c.checked?1:0;draw();saveS()};
- const t=document.createElement('button');t.textContent=l.name;if(l===cur)t.className='on';t.onclick=()=>pick(l);d.append(c,t);b.append(d)})}
-function chips(){const b=$('chips');b.innerHTML='';TH.forEach((t,k)=>{const c=document.createElement('button');c.className='chip'+(S.th===k?' on':'');
- c.innerHTML='<i style="background:linear-gradient(135deg,'+t[0]+','+t[1]+')"></i>'+t[2];c.onclick=()=>{S.th=k;chips();draw();saveS()};b.append(c)})}
-function monL(){const n=now(),v=new Date(n.getFullYear(),n.getMonth()+S.mOff,1);$('mon').textContent=MON[v.getMonth()]+' '+v.getFullYear()}
-function edit(id){
+/* ===== РЕДАКТОР ===== */
+const MAXPH=80*1024*1024,view=$('view'),frame=$('frame');
+let cal,meta,SL=[],act=0;
+const metaCache={};
+async function getMeta(id){
+ if(!metaCache[id]){const r=await fetch(API+'/api/templates');if(!r.ok)throw 0;(await r.json()).forEach(t=>metaCache[t.id]=t)}
+ return metaCache[id]}
+
+async function edit(id){
  cal=CAL.find(c=>c.id===id);if(!cal){location.hash='';return}
- S=ST[id];S.banner=cal.img;cur=S.L.find(l=>l.type==='days')||S.L[0];
+ try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
+ SL.forEach(o=>o.url&&URL.revokeObjectURL(o.url));
+ SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));act=0;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
  $('start').value=G.start;$('end').value=G.end;$('note').value=G.note;
- chips();monL();pick(cur);window.scrollTo(0,0)}
-$('sc').oninput=e=>{cur.s=+e.target.value;draw()};$('rt').oninput=e=>{cur.r=+e.target.value;draw()};$('sc').onchange=$('rt').onchange=()=>saveS();
-$('start').onchange=e=>{if(e.target.value){G.start=e.target.value;saveG();draw()}};
-$('end').onchange=e=>{if(e.target.value){G.end=e.target.value;saveG();draw()}};
-$('note').oninput=e=>{G.note=e.target.value;saveG();draw()};
-$('prev').onclick=()=>{S.mOff--;monL();draw()};$('next').onclick=()=>{S.mOff++;monL();draw()};
-$('reset').onclick=()=>{S.L.forEach((l,k)=>[l.x,l.y,l.s,l.r,l.on]=S.def[k]);S.mOff=0;monL();pick(cur);saveS()};
-$('png').onclick=()=>{render(cx,S,1,null);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dmb-'+cal.id+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);draw()},'image/png')};
-const payload=()=>({calendar:cal.id,start:G.start,end:G.end,note:G.note,theme:S.th,layers:S.L.map(l=>({name:l.name,x:l.x,y:l.y,s:+l.s,r:+l.r,on:l.on}))});
-const tg=window.Telegram&&Telegram.WebApp;
-if(tg&&tg.initData){tg.ready();tg.expand();$('tg').style.display='inline-block';$('tg').onclick=()=>tg.sendData(JSON.stringify(payload()))}
+ $('pay').textContent='Оплатить '+meta.price+' ₽';$('warn').textContent='';
+ view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
+ buildSlots();photoBtns();syncZoom();reloadFrame(true);window.scrollTo(0,0)}
 
-/* ===== ВХОД ПО ССЫЛКЕ ИЗ ПИСЬМА ===== */
-const UK='dmb:users',SK='dmb:session';
-const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let me=jget(SK,null);
-function userSave(){if(!me)return;const cal={};CAL.forEach(c=>{const s=ST[c.id];cal[c.id]=[s.th,s.L.map(l=>[l.x,l.y,l.s,l.r,l.on])]});jset('dmb:u:'+me,{g:G,cal})}
-function userLoad(){const d=jget('dmb:u:'+me,null);if(!d){userSave();return}
- Object.assign(G,d.g||{});jset('dmb:g',G);
- CAL.forEach(c=>{const a=d.cal&&d.cal[c.id],s=ST[c.id];if(!a)return;s.th=a[0];
-  a[1].forEach((v,k)=>{const l=s.L[k];if(l)[l.x,l.y,l.s,l.r,l.on]=v});
-  jset('dmb:'+c.id,{th:s.th,L:s.L.map(l=>[l.x,l.y,l.s,l.r,l.on])})})}
-function ui(){$('accBtn').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>Личный кабинет'}
-const ru=t=>new Date(t).toLocaleDateString('ru-RU');
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function cab(){const U=jget(UK,{}),u=U[me]||{},i=info();
- $('cabProfile').innerHTML='<div class="kv"><span>Почта</span><b>'+esc(me)+'</b></div><div class="kv"><span>Первый вход</span><b>'+(u.created?ru(u.created):'—')+'</b></div>';
- $('cabServ').innerHTML='<div class="kv"><span>Начало службы</span><b>'+ru(i.s)+'</b></div><div class="kv"><span>ДМБ</span><b>'+ru(i.e)+'</b></div><div class="kv"><span>Осталось</span><b>'+i.left+' '+dn(i.left)+'</b></div><div class="kv"><span>Пройдено</span><b>'+Math.round(i.pct*100)+'%</b></div>';
- $('cabCals').innerHTML=CAL.map(c=>{const s=ST[c.id],ch=s.L.some((l,k)=>['x','y','s','r','on'].some((p,j)=>l[p]!==s.def[k][j]))||s.th!==c.th;
-  return '<div class="my"><div>'+esc(c.name)+'<small>'+(ch?'Настроен':'Стандартный вид')+' · цвет «'+TH[s.th][2]+'»</small></div><a href="#edit-'+c.id+'">Открыть</a></div>'}).join('')}
-function openAuth(){$('af').reset();$('aerr').textContent='';$('auth-overlay').classList.add('show');setTimeout(()=>$('em').focus(),100)}
-function closeAuth(){$('auth-overlay').classList.remove('show')}
-$('accBtn').onclick=()=>{if(me)location.hash='#cabinet';else openAuth()};
+function buildSlots(){
+ const box=$('slots');box.innerHTML='';
+ meta.slots.forEach((s,k)=>{
+  const d=document.createElement('div');d.className='slot'+(k===act?' act':'');
+  d.style.cssText='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
+  d.innerHTML='<span class="ph">Добавьте фото</span>';box.append(d);SL[k].el=d;bindSlot(k)})}
 
-const menuToggle=$('menuToggle'),mobileMenu=$('mobileMenu'),mobileTgToggle=$('mobileTgToggle'),mobileTgLinks=$('mobileTgLinks');
-const desktopTgToggle=$('desktopTgToggle'),desktopTgLinks=$('desktopTgLinks');
-desktopTgToggle.onclick=()=>{const opened=desktopTgLinks.classList.toggle('open');desktopTgToggle.setAttribute('aria-expanded',String(opened));};
-function closeMobileMenu(){
-  mobileMenu.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded','false');
-  mobileTgToggle.setAttribute('aria-expanded','false');
-  mobileTgLinks.classList.remove('open');
-}
-menuToggle.onclick=()=>{
-  const isOpen=mobileMenu.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded',String(isOpen));
-  if(!isOpen){
-    mobileTgToggle.setAttribute('aria-expanded','false');
-    mobileTgLinks.classList.remove('open');
-  }
-};
-mobileTgToggle.onclick=()=>{
-  const isOpen=mobileTgLinks.classList.toggle('open');
-  mobileTgToggle.setAttribute('aria-expanded',String(isOpen));
-};
-$('mobileAccBtn').onclick=()=>{
-  closeMobileMenu();
-  if(me)location.hash='#cabinet';else openAuth();
-};
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.mobile-menu-wrap'))closeMobileMenu();
-  if(!e.target.closest('.tg-dropdown-wrap')){desktopTgLinks.classList.remove('open');desktopTgToggle.setAttribute('aria-expanded','false');}
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeMobileMenu();desktopTgLinks.classList.remove('open');desktopTgToggle.setAttribute('aria-expanded','false');}
-});
+/* масштаб = «заполнить окно» × z; смещение хранится долей размера окна — сервер считает так же */
+function place(k){
+ const o=SL[k];if(!o.img||!o.el)return;
+ const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
+ if(!sw||!sh)return;
+ const sc=Math.max(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=(w-sw)/2/sw,my=(h-sh)/2/sh;
+ o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
+ const s=o.img.style;s.width=w+'px';s.height=h+'px';s.left=(sw/2+o.ox*sw-w/2)+'px';s.top=(sh/2+o.oy*sh-h/2)+'px'}
+function setAct(k){act=k;SL.forEach((o,i)=>o.el&&o.el.classList.toggle('act',i===k));syncZoom()}
+function syncZoom(){$('zoom').value=SL[act]?SL[act].z:1;$('zoom').disabled=!(SL[act]&&SL[act].img)}
+function bindSlot(k){
+ const el=SL[k].el;let st=null;
+ el.onpointerdown=e=>{setAct(k);const o=SL[k];if(!o.img)return;st={x:e.clientX,y:e.clientY,ox:o.ox,oy:o.oy};el.setPointerCapture(e.pointerId);el.classList.add('drag')};
+ el.onpointermove=e=>{if(!st)return;const o=SL[k];o.ox=st.ox+(e.clientX-st.x)/el.clientWidth;o.oy=st.oy+(e.clientY-st.y)/el.clientHeight;place(k)};
+ el.onpointerup=el.onpointercancel=()=>{st=null;el.classList.remove('drag')};
+ el.addEventListener('wheel',e=>{const o=SL[k];if(!o.img)return;e.preventDefault();setAct(k);o.z=clamp(o.z*(e.deltaY<0?1.06:1/1.06),1,4);place(k);syncZoom()},{passive:false})}
+$('zoom').oninput=e=>{const o=SL[act];if(!o||!o.img)return;o.z=+e.target.value;place(act)};
+addEventListener('resize',()=>SL.forEach((o,k)=>place(k)));
 
-$('aclose').onclick=closeAuth;
-$('auth-overlay').addEventListener('click',e=>{if(e.target===$('auth-overlay'))closeAuth()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('auth-overlay').classList.contains('show'))closeAuth()});
-$('af').onsubmit=e=>{e.preventDefault();const err=t=>{$('aerr').textContent=t},em=$('em').value.trim().toLowerCase();
+/* кнопки загрузки */
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function photoBtns(){
+ const b=$('photos');b.innerHTML='';
+ SL.forEach((o,k)=>{
+  const btn=document.createElement('button');btn.type='button';btn.className='addph'+(o.img?' has':'');
+  btn.innerHTML=PLUS+(o.img?'Заменить фото':'Добавить фото')+(SL.length>1?' '+(k+1):'');
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.hidden=true;
+  inp.onchange=()=>{if(inp.files[0])setPhoto(k,inp.files[0]);inp.value=''};
+  btn.onclick=()=>inp.click();b.append(btn,inp)})}
+function setPhoto(k,f){
+ const w=$('warn');w.textContent='';
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){w.textContent='Подходят JPG, PNG и WebP';return}
+ if(f.size>MAXPH){w.textContent='Файл больше 80 МБ';return}
+ const o=SL[k],url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{
+  if(o.url)URL.revokeObjectURL(o.url);
+  if(o.img)o.img.remove();
+  o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;
+  o.el.querySelector('.ph')?.remove();o.el.append(im);
+  const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
+  if(need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
+  photoBtns();setAct(k);place(k)};
+ im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
+ im.src=url}
+
+/* рамка шаблона с датами приходит с сервера (уменьшенная, с водяным знаком) */
+let ft;
+function reloadFrame(now){
+ clearTimeout(ft);
+ ft=setTimeout(()=>{
+  $('busy').style.display='block';
+  frame.onload=frame.onerror=()=>{$('busy').style.display='none'};
+  frame.src=API+'/api/templates/'+cal.id+'/preview.png?'+new URLSearchParams({start:G.start,end:G.end,note:G.note})},now?0:450)}
+$('start').onchange=e=>{if(e.target.value){G.start=e.target.value;saveG();reloadFrame()}};
+$('end').onchange=e=>{if(e.target.value){G.end=e.target.value;saveG();reloadFrame()}};
+$('note').oninput=e=>{G.note=e.target.value;saveG();reloadFrame()};
+
+/* ===== ОПЛАТА: только почта для чека ===== */
+const OK='dmb:order';
+async function api(path,body,key,method){
+ const r=await fetch(API+path,{method:method||'POST',headers:{'content-type':'application/json',...(key?{'x-order-key':key}:{})},body:method==='GET'?undefined:JSON.stringify(body||{})});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка сервера');return d}
+function upload(id,key,k,file,cb){
+ return new Promise((res,rej)=>{
+  const x=new XMLHttpRequest();x.open('PUT',API+'/api/orders/'+id+'/photos/'+k);
+  x.setRequestHeader('x-order-key',key);x.setRequestHeader('content-type','application/octet-stream');
+  x.upload.onprogress=e=>{if(e.lengthComputable)cb(e.loaded/e.total)};
+  x.onload=()=>{if(x.status<300)return res();let m='Ошибка загрузки';try{m=JSON.parse(x.responseText).error||m}catch(e){}rej(new Error(m))};
+  x.onerror=()=>rej(new Error('Нет связи с сервером'));
+  x.send(file)})} /* File уходит как есть: оригинальные байты */
+$('pay').onclick=()=>{
+ if(SL.some(o=>!o.file)){$('warn').textContent=SL.length>1?'Добавьте фото в обе ячейки':'Сначала добавьте фото';return}
+ $('pf').reset();$('perr').textContent='';$('psub').disabled=false;$('psub').textContent='Перейти к оплате';
+ $('payov').classList.add('show');setTimeout(()=>$('pem').focus(),100)};
+const closePay=()=>$('payov').classList.remove('show');
+$('pclose').onclick=closePay;
+$('payov').addEventListener('click',e=>{if(e.target===$('payov'))closePay()});
+$('pf').onsubmit=async e=>{
+ e.preventDefault();const err=t=>$('perr').textContent=t,em=$('pem').value.trim().toLowerCase();
  if(!/^\S+@\S+\.\S+$/.test(em))return err('Введите корректную почту');
- err('');
- const link=location.origin+location.pathname+'?login='+encodeURIComponent(em)+'#cabinet';
- $('auth-overlay').innerHTML='<div class="auth-card"><div class="auth-head"><h2>Проверьте почту</h2><p>Ссылка для входа отправлена на '+esc(em)+'</p></div><p class="auth-note">Демо-режим: письма не уходят, ссылка сгенерирована локально.</p><a class="auth-link" href="'+link+'">Открыть ссылку входа</a></div>'}
-$('logout').onclick=()=>{me=null;try{localStorage.removeItem(SK)}catch(e){}ui();location.hash='';route()};
-$('delAcc').onclick=()=>{if(!confirm('Удалить аккаунт '+me+'? Сохранённые в нём настройки пропадут.'))return;
- const U=jget(UK,{});delete U[me];jset(UK,U);try{localStorage.removeItem('dmb:u:'+me)}catch(e){}$('logout').onclick()};
+ if(!$('pok').checked)return err('Нужно принять оферту');
+ err('');$('psub').disabled=true;
+ try{
+  const o=await api('/api/orders',{template:cal.id,email:em,start:G.start,end:G.end,note:G.note,
+   placements:SL.map(s=>({ox:s.ox,oy:s.oy,z:s.z}))});
+  for(let k=0;k<SL.length;k++)
+   await upload(o.id,o.key,k,SL[k].file,p=>$('psub').textContent='Загружаем фото '+(k+1)+'/'+SL.length+' · '+Math.round(p*100)+'%');
+  $('psub').textContent='Создаём платёж…';
+  const p=await api('/api/orders/'+o.id+'/pay',{},o.key);
+  try{localStorage.setItem(OK,JSON.stringify({id:o.id,key:o.key}))}catch(x){}
+  location.href=p.url}
+ catch(x){err(x.message==='Failed to fetch'?'Нет связи с сервером':x.message);$('psub').disabled=false;$('psub').textContent='Перейти к оплате'}};
 
-// обработка ссылки входа (?login=...)
-(function(){const l=q.get('login');if(l){me=l;jset(SK,me);const U=jget(UK,{});if(!U[me]){U[me]={created:Date.now()};jset(UK,U)}userLoad();ui()}})();
-
-/* ===== КОПИРОВАНИЕ ПОЧТЫ В ПОДВАЛЕ ===== */
-const MAIL='ourdembel@gmail.com';let copyT;
-$('copyMail').onclick=async()=>{
-  let ok=false;
-  try{await navigator.clipboard.writeText(MAIL);ok=true}
-  catch(e){
-    const a=document.createElement('textarea');a.value=MAIL;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();
-    try{ok=document.execCommand('copy')}catch(e2){}
-    a.remove();
-  }
-  const s=$('copyMailText');
-  s.textContent=ok?'Скопировано ✓':'Не удалось скопировать';
-  clearTimeout(copyT);
-  copyT=setTimeout(()=>{s.textContent=MAIL},1800);
-};
+/* ===== страница заказа (сюда возвращает платёжка: …/#order) ===== */
+let poll;
+function orderPage(){
+ let o=null;try{o=JSON.parse(localStorage.getItem(OK))}catch(e){}
+ const st=$('ostat'),acts=$('oacts');acts.style.display='none';clearInterval(poll);
+ if(!o){st.textContent='Заказ не найден в этом браузере. Напишите нам на ourdembel@gmail.com, укажите почту из чека.';return}
+ const base=API+'/api/orders/'+o.id,k='?key='+encodeURIComponent(o.key);
+ $('odl-png').href=base+'/file/png'+k;$('odl-pdf').href=base+'/file/pdf'+k;
+ const tick=async()=>{
+  try{const d=await api('/api/orders/'+o.id,null,o.key,'GET');
+   if(d.status==='paid'){st.textContent='Оплата прошла. Файлы готовы, сборка PDF может занять до минуты.';acts.style.display='grid';clearInterval(poll)}
+   else st.textContent='Ждём подтверждения оплаты…'}
+  catch(x){st.textContent=x.message;clearInterval(poll)}};
+ tick();poll=setInterval(tick,3000)}
 
 function route(){const h=location.hash;
- $('home').style.display=$('editor').style.display=$('cabinet').style.display=$('legal').style.display='none';
+ clearInterval(poll);
+ $('home').style.display=$('editor').style.display=$('legal').style.display=$('order').style.display='none';
  if(h.startsWith('#edit-')){$('editor').style.display='block';edit(h.slice(6))}
- else if(h==='#cabinet'&&me){$('cabinet').style.display='block';document.title='Личный кабинет — ДМБ Календарь';cab();window.scrollTo(0,0)}
+ else if(h==='#order'){$('order').style.display='block';document.title='Заказ — ДМБ Календарь';orderPage();window.scrollTo(0,0)}
  else if(h==='#privacy'||h==='#offer'){
   const p=h==='#privacy',t=p?'Политика конфиденциальности':'Публичная оферта';
-  $('legal').style.display='block';
-  $('pg-privacy').style.display=p?'block':'none';
-  $('pg-offer').style.display=p?'none':'block';
+  $('legal').style.display='block';$('pg-privacy').style.display=p?'block':'none';$('pg-offer').style.display=p?'none':'block';
   $('ltitle').textContent=t;document.title=t+' — ДМБ Календарь';window.scrollTo(0,0)}
- else{$('home').style.display='block';document.title='ДМБ Календарь — шаблоны и конструктор';paintThumbs();if(h==='#cabinet')openAuth()}}
-refresh=()=>{paintThumbs();if(cal&&$('editor').style.display==='block')draw()};
-ui();
-if(me)userLoad();
-home();
-route();
-addEventListener('hashchange',route);
+ else{$('home').style.display='block';document.title='ДМБ Календарь — шаблоны и конструктор';eqImg()}}
 
-document.getElementById('current-year').textContent =
-  new Date().getFullYear();
+/* ===== МЕНЮ ===== */
+const menuToggle=$('menuToggle'),mobileMenu=$('mobileMenu'),mobileTgToggle=$('mobileTgToggle'),mobileTgLinks=$('mobileTgLinks');
+const desktopTgToggle=$('desktopTgToggle'),desktopTgLinks=$('desktopTgLinks');
+desktopTgToggle.onclick=()=>{const o=desktopTgLinks.classList.toggle('open');desktopTgToggle.setAttribute('aria-expanded',String(o))};
+function closeMobileMenu(){mobileMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');mobileTgToggle.setAttribute('aria-expanded','false');mobileTgLinks.classList.remove('open')}
+menuToggle.onclick=()=>{const o=mobileMenu.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(o));if(!o){mobileTgToggle.setAttribute('aria-expanded','false');mobileTgLinks.classList.remove('open')}};
+mobileTgToggle.onclick=()=>{const o=mobileTgLinks.classList.toggle('open');mobileTgToggle.setAttribute('aria-expanded',String(o))};
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.mobile-menu-wrap'))closeMobileMenu();
+ if(!e.target.closest('.tg-dropdown-wrap')){desktopTgLinks.classList.remove('open');desktopTgToggle.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMobileMenu();desktopTgLinks.classList.remove('open');desktopTgToggle.setAttribute('aria-expanded','false');closePay()}});
 
-if(document.fonts&&document.fonts.load)
-Promise.all([
-  document.fonts.load('800 40px Unbounded'),
-  document.fonts.load('500 40px Unbounded'),
-  document.fonts.load('600 30px Manrope')
-]).then(refresh).catch(()=>{});
+/* ===== КОПИРОВАНИЕ ПОЧТЫ ===== */
+const MAIL='ourdembel@gmail.com';let copyT;
+$('copyMail').onclick=async()=>{let ok=false;
+ try{await navigator.clipboard.writeText(MAIL);ok=true}
+ catch(e){const a=document.createElement('textarea');a.value=MAIL;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e2){}a.remove()}
+ const s=$('copyMailText');s.textContent=ok?'Скопировано ✓':'Не удалось скопировать';clearTimeout(copyT);copyT=setTimeout(()=>{s.textContent=MAIL},1800)};
 
-/* ===== ГЕРОЙ: глаза — моргают, следят за курсором, реагируют на скролл ===== */
+/* ===== ГЕРОЙ: глаза ===== */
 (function(){
-  const hero=document.querySelector('.hero');
-  const wrap=$('heroEyes');
-  const group=$('eyesGroup');
-  const eyeL=$('eyeL'),eyeR=$('eyeR');
-  const pupilL=$('pupilL'),pupilR=$('pupilR');
-  if(!hero||!wrap||!group)return;
+ const hero=document.getElementById('heroEyes');
+ const eyes=document.getElementById('eyesGroup');
+ if(!hero||!eyes)return;
+ const pupils=[document.getElementById('pupilL'),document.getElementById('pupilR')];
+ function move(e){
+  const r=hero.getBoundingClientRect();
+  const x=clamp((e.clientX-(r.left+r.width/2))/(r.width/2),-1,1);
+  const y=clamp((e.clientY-(r.top+r.height/2))/(r.height/2),-1,1);
+  eyes.style.setProperty('--mx',x);
+  eyes.style.setProperty('--my',y);
+  pupils.forEach(p=>{p.style.transform='translate('+(x*32)+'%,'+(y*32)+'%)'})}
+ document.addEventListener('mousemove',move,{passive:true});
+ addEventListener('scroll',()=>{hero.style.setProperty('--scroll',window.scrollY)},{passive:true});
+ setInterval(()=>{document.querySelectorAll('.eye').forEach(e=>{e.classList.add('blink');setTimeout(()=>e.classList.remove('blink'),300)})},5000)})();
 
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const pupils=[pupilL,pupilR];
-  const eyes=[eyeL,eyeR];
-
-  // цель и текущее значение в диапазоне [-1..1]
-  let tx=0,ty=0,cxp=0,cyp=0;
-  let lastScroll=scrollY;
-
-  // слежение за курсором
-  function moveTo(clientX,clientY){
-    const r=wrap.getBoundingClientRect();
-    const cx=r.left+r.width/2,cy=r.top+r.height/2;
-    // нормализуем: -1..1
-    tx=clamp((clientX-cx)/(r.width/2+120),-1,1);
-    ty=clamp((clientY-cy)/(r.height/2+120),-1,1);
-  }
-
-  hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;moveTo(e.clientX,e.clientY)});
-  hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
-  // тач: следим за пальцем
-  hero.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)moveTo(t.clientX,t.clientY)},{passive:true});
-  hero.addEventListener('touchend',()=>{tx=0;ty=0});
-
-  // скролл — сдвигаем группу и чуть опускаем взгляд
-  addEventListener('scroll',()=>{
-    const y=scrollY;
-    const delta=y-lastScroll;lastScroll=y;
-    if(reduced)return;
-    // параллакс для .hero-eyes через CSS-переменную
-    wrap.style.setProperty('--scroll',y);
-    // лёгкое смещение взгляда вниз при прокрутке вниз
-    ty=clamp(ty+delta*0.003,-1,1);
-  },{passive:true});
-
-  // моргание
-  let blinkTimer;
-  function blinkOnce(){
-    eyes.forEach(e=>e.classList.add('blink'));
-    setTimeout(()=>eyes.forEach(e=>e.classList.remove('blink')),300);
-  }
-  function scheduleBlink(){
-    clearTimeout(blinkTimer);
-    if(reduced)return;
-    blinkTimer=setTimeout(()=>{blinkOnce();scheduleBlink()},3000+Math.random()*4000);
-  }
-  scheduleBlink();
-  // моргание по клику на герой (не по кнопкам)
-  hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;blinkOnce()});
-
-  // анимационный цикл
-  function loop(){
-    // плавно догоняем цель
-    cxp+=(tx-cxp)*0.12;
-    cyp+=(ty-cyp)*0.12;
-    // группа двигается немного (параллакс)
-    group.style.setProperty('--mx',cxp.toFixed(3));
-    group.style.setProperty('--my',cyp.toFixed(3));
-    // зрачки двигаются сильнее (до 18% размера глаза)
-    pupils.forEach(p=>{
-      const eye=p.closest('.eye');
-      const max=eye.clientWidth*0.18;
-      p.style.transform='translate('+(cxp*max).toFixed(1)+'px,'+(cyp*max).toFixed(1)+'px)';
-    });
-    requestAnimationFrame(loop);
-  }
-  if(!reduced)loop();else{
-    // без анимации — просто ставим зрачки по центру
-    pupils.forEach(p=>p.style.transform='translate(0,0)');
-  }
-})();
+home();route();addEventListener('hashchange',route);
+$('current-year').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
