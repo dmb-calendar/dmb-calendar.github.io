@@ -119,9 +119,7 @@ footer{background:linear-gradient(160deg,var(--deep),#3B0810);color:#fff;padding
 .panel{display:grid;gap:16px}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
 .box h3{font-size:15px;color:var(--red);margin-bottom:12px}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row label{flex:1 1 150px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
-input[type=date],input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
+input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--red)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .acts button{border-radius:12px;padding:13px 20px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
@@ -170,17 +168,29 @@ input[type=range]{width:100%;accent-color:var(--red)}
   .hero-actions .btn{flex:1 1 0;width:auto!important;min-width:0;padding:13px 8px;font-size:clamp(11px,3.2vw,13px);white-space:nowrap}
 }
 
-/* ===== РЕДАКТОР: фото без пережатия ===== */
+/* ===== РЕДАКТОР: холст, рамка для фото, части шаблона ===== */
 .view{position:relative;width:100%;aspect-ratio:var(--ar,4/5);background:#fff;overflow:hidden;border-radius:8px;touch-action:none;user-select:none}
 .slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab}
-.slot.drag{cursor:grabbing}
+.slot:not(.has){border:2px dashed var(--red);background:var(--paper);cursor:default}
 .slot.act{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
-.slot .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#B9A0A4;font-weight:600;text-align:center;padding:8px}
 .slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
-.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.busy{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:999px;background:rgba(43,10,16,.75);color:#fff;font-size:13px;display:none}
 .zoomrow{margin-top:12px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
 .warn{font-size:13px;color:var(--red);margin:8px 0 0;min-height:18px}
+
+#layers,.wm{position:absolute;inset:0;display:none}
+.view.on #layers,.view.on .wm{display:block}
+#layers{z-index:2}
+.wm{z-index:4;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='10' y='80' transform='rotate(-30 110 70)' font-family='sans-serif' font-weight='700' font-size='16' fill='%23000' fill-opacity='.12'%3EДМБ КАЛЕНДАРЬ%3C/text%3E%3C/svg%3E")}
+.ly{position:absolute;max-width:none;cursor:move;user-select:none;-webkit-user-drag:none;touch-action:none}
+.ly.sel{outline:2px dashed var(--gold);outline-offset:2px}
+.panel.empty{display:none}
+.lrow{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14px;font-weight:600;cursor:pointer}
+.lrow.on{border-color:var(--red);background:var(--paper)}
+.lrow span{flex:1}
+#llist{max-height:240px;overflow:auto}
+.mini{margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+
+/* ===== ОПЛАТА ===== */
 #payov{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(43,10,16,.65);backdrop-filter:blur(4px)}
 #payov.show{display:flex}
 .pay-card{width:min(440px,100%);background:#fff;border-radius:24px;padding:30px 26px 24px;position:relative}
@@ -194,19 +204,16 @@ input[type=range]{width:100%;accent-color:var(--red)}
 #psub:disabled{opacity:.6;cursor:wait}
 #order{display:none}
 .ord{max-width:560px;margin:0 auto;padding:36px max(20px,5vw) 64px;display:grid;gap:14px}
-
-/* оставляем только .auth-close из старых стилей входа */
 .auth-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .15s,background .15s}
 .auth-close:hover{opacity:1;background:var(--line)}
 
 /* ===== КНОПКИ «ДОБАВИТЬ ФОТО» ===== */
 .photos{display:flex;gap:10px;flex-wrap:wrap}
-.addph{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px dashed var(--red);background:var(--paper);color:var(--red);font:800 14px var(--b)}
-.addph.has{border-style:solid}
-.addph svg,.hint-slot svg{width:20px;height:20px;flex:none}
+.addph{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--red);background:var(--paper);color:var(--red);font:800 14px var(--b)}
+.addph svg,.hint-slot svg{width:22px;height:22px;flex:none}
 #hints{position:absolute;inset:0;z-index:3;pointer-events:none}
 .hint-slot{position:absolute;display:flex;align-items:center;justify-content:center}
-.hint-slot button{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;border:2px dashed var(--red);background:rgba(255,255,255,.92);color:var(--red);font:800 15px var(--b)}
+.hint-slot button{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;border:2px dashed var(--red);background:#fff;box-shadow:0 6px 20px rgba(111,10,25,.15);color:var(--red);font:800 15px var(--b)}
 </style>
 </head>
 <body>
@@ -316,22 +323,24 @@ input[type=range]{width:100%;accent-color:var(--red)}
       <div class="stage">
         <div class="view" id="view">
           <div id="slots"></div>
-          <img class="frame" id="frame" alt="" draggable="false">
+          <div id="layers"></div>
+          <div class="wm"></div>
           <div id="hints"></div>
-          <div class="busy" id="busy">Обновляем макет…</div>
         </div>
       </div>
-      <p class="hint">Добавь фото и перетаскивай его в рамке. Колёсико мыши или ползунок меняют масштаб. Фото загружается на сервер в оригинальном качестве, без обрезки и сжатия. Превью на экране уменьшенное и с водяным знаком, готовый файл будет в полном размере.</p>
+      <p class="hint">Нажми «Добавить фото». Потом перетаскивай фото и части шаблона мышью, колёсико меняет размер. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
     </div>
-    <div class="panel">
+    <div class="panel empty" id="panel">
       <div class="box"><h3>Фото</h3>
         <div class="photos" id="photos"></div>
-        <label class="zoomrow">Масштаб выбранного фото<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+        <button class="mini" id="fill" type="button">Заполнить рамку</button>
         <p class="warn" id="warn" role="status"></p>
       </div>
-      <div class="box"><h3>Служба</h3>
-        <div class="row"><label>Начало<input type="date" id="start"></label><label>ДМБ<input type="date" id="end"></label></div>
-        <div class="row" style="margin-top:12px"><label>Подпись<input type="text" id="note" maxlength="40"></label></div>
+      <div class="box" id="lbox"><h3>Части шаблона</h3>
+        <div id="llist"></div>
+        <label class="zoomrow">Размер части<input type="range" id="lsc" min="0.2" max="4" step="0.01" value="1"></label>
+        <label class="zoomrow">Поворот<input type="range" id="lrot" min="-180" max="180" step="1" value="0"></label>
+        <button class="mini" id="lreset" type="button">Сбросить часть</button>
       </div>
       <div class="acts"><button class="pri" id="pay"></button></div>
     </div>
@@ -366,10 +375,10 @@ input[type=range]{width:100%;accent-color:var(--red)}
     <h3>1. Какие данные мы обрабатываем</h3>
     <ul>
       <li>адрес электронной почты, который вы указываете для получения чека и связи по заказу;</li>
-      <li>фотографии, которые вы загружаете в шаблон, и настройки макета: даты службы, подпись, положение, размер и поворот фото;</li>
+      <li>фотографии, которые вы загружаете в шаблон, и настройки макета: положение, размер и поворот фото и частей шаблона;</li>
       <li>сведения о заказах: выбранный шаблон, сумма, дата и статус оплаты;</li>
       <li>технические данные: IP-адрес, тип браузера и устройства;</li>
-      <li>данные, сохранённые в браузере (localStorage): настройки макета и идентификатор заказа.</li>
+      <li>данные, сохранённые в браузере (localStorage): идентификатор заказа.</li>
     </ul>
     <p>Данные банковской карты вводятся на стороне платёжного сервиса. Мы их не получаем и не храним.</p>
     <h3>2. Для чего мы используем данные</h3>
@@ -387,7 +396,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
     <h3>6. Ваши права</h3>
     <p>Вы можете запросить сведения о своих данных, исправить их, удалить данные или отозвать согласие. Для этого напишите на ourdembel@gmail.com.</p>
     <h3>7. Данные в браузере</h3>
-    <p>Сайт сохраняет в браузере настройки вашего макета и идентификатор заказа, чтобы вы не начинали работу заново и могли вернуться на страницу заказа. Вы можете очистить эти данные в настройках браузера, тогда несохранённые на сервере изменения пропадут.</p>
+    <p>Сайт сохраняет в браузере идентификатор заказа, чтобы вы могли вернуться на страницу заказа. Вы можете очистить эти данные в настройках браузера.</p>
     <h3>8. Изменения политики</h3>
     <p>Мы можем обновлять политику. Актуальная версия всегда опубликована на этой странице, дата редакции указана вверху.</p>
   </article>
@@ -418,7 +427,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
     <h3>6. Возврат</h3>
     <p>Календарь изготавливается по вашему индивидуальному заказу, поэтому возврат денег возможен, если файлы не были получены по вине Исполнителя или содержат технический дефект, который не удалось исправить. Для обращения напишите на ourdembel@gmail.com с указанием почты заказа. Мы исправим файл или вернём оплату тем же способом, которым она была внесена.</p>
     <h3>7. Ответственность</h3>
-    <p>Исполнитель не отвечает за перебои в работе платёжных систем, почтовых сервисов и интернета, а также за ошибки в данных, введённых заказчиком (даты, подпись, адрес почты).</p>
+    <p>Исполнитель не отвечает за перебои в работе платёжных систем, почтовых сервисов и интернета, а также за ошибки в данных, введённых заказчиком (адрес почты).</p>
     <h3>8. Персональные данные</h3>
     <p>Обработка персональных данных описана в <a href="#privacy" style="color:var(--red);font-weight:600">Политике конфиденциальности</a>.</p>
     <h3>9. Реквизиты Исполнителя</h3>
@@ -430,12 +439,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 /* Адрес Dart-сервера (без слэша в конце). Замени на свой. */
 const API='https://dmbcalendar.duckdns.org';
 
-const DAY=864e5;
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const now=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
-const dn=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'день':a>1&&a<5&&(b<12||b>14)?'дня':'дней'};
 
 /* Карточки на главной. id и price должны совпадать с папкой и meta.json на сервере
    (цену сервер всё равно берёт у себя). */
@@ -444,10 +448,6 @@ const CAL=[
  {id:'schetchik',name:'Большой ДМБ календарь',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',price:400,img:'parts/banner2.png'},
  {id:'mesyac',name:'ДМБ календарь из двух фото',desc:'Максимум воспоминаний в одном шаблоне. Используйте сразу две фотографии для создания более личного и эмоционального календаря. Подходит для пар, которые хотят объединить лучшие моменты и красиво отслеживать путь до дембеля',price:600,img:'parts/banner3.png'}
 ];
-
-const G={start:fd(new Date(+now()-30*DAY)),end:fd(new Date(+now()+335*DAY)),note:'Служу Родине'};
-try{Object.assign(G,JSON.parse(localStorage.getItem('dmb:g')||'{}'))}catch(e){}
-const saveG=()=>{try{localStorage.setItem('dmb:g',JSON.stringify(G))}catch(e){}};
 
 /* ===== ГЛАВНАЯ: карточки ===== */
 function eqImg(){
@@ -468,8 +468,8 @@ function home(){
  eqImg()}
 
 /* ===== РЕДАКТОР ===== */
-const MAXPH=80*1024*1024,view=$('view'),frame=$('frame');
-let cal,meta,SL=[],act=0;
+const MAXPH=80*1024*1024,view=$('view');
+let cal,meta,SL=[],LY=[],tg=null,ap=0,al=0,dr=null;
 const metaCache={};
 async function getMeta(id){
  if(!metaCache[id]){const r=await fetch(API+'/api/templates');if(!r.ok)throw 0;(await r.json()).forEach(t=>metaCache[t.id]=t)}
@@ -478,54 +478,114 @@ async function getMeta(id){
 async function edit(id){
  cal=CAL.find(c=>c.id===id);if(!cal){location.hash='';return}
  try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
- SL.forEach(o=>o.url&&URL.revokeObjectURL(o.url));
- SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));act=0;
+ SL.forEach(o=>{o.url&&URL.revokeObjectURL(o.url);o.inp&&o.inp.remove()});
+ SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
+ LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:1}));
+ tg=null;ap=0;al=0;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
- $('start').value=G.start;$('end').value=G.end;$('note').value=G.note;
- $('pay').textContent='Оплатить '+meta.price+' ₽';$('warn').textContent='';
+ $('warn').textContent='';$('pay').textContent='Оплатить '+meta.price+' ₽';
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
- buildSlots();photoBtns();syncZoom();reloadFrame(true);window.scrollTo(0,0)}
+ buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
+
+const PLUS='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 function buildSlots(){
  const box=$('slots');box.innerHTML='';$('hints').innerHTML='';
  meta.slots.forEach((s,k)=>{
   const css='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
-  const d=document.createElement('div');d.className='slot'+(k===act?' act':'');
-  d.style.cssText=css;box.append(d);SL[k].el=d;bindSlot(k);
+  const d=document.createElement('div');d.className='slot';d.style.cssText=css;box.append(d);SL[k].el=d;
   const hb=document.createElement('div');hb.className='hint-slot';hb.style.cssText=css;
   hb.innerHTML='<button type="button">'+PLUS+'Добавить фото'+(meta.slots.length>1?' '+(k+1):'')+'</button>';
   hb.firstChild.onclick=()=>SL[k].pick&&SL[k].pick();
   $('hints').append(hb);SL[k].hint=hb})}
 
-/* масштаб = «заполнить окно» × z; смещение хранится долей размера окна — сервер считает так же */
+function buildLayers(){
+ const b=$('layers');b.innerHTML='';
+ LY.forEach((l,i)=>{
+  const im=new Image();im.draggable=false;im.className='ly';
+  im.src=API+'/api/templates/'+cal.id+'/layers/'+l.id;
+  l.el=im;b.append(im);styleL(i)})}
+function styleL(i){
+ const l=LY[i],s=l.el.style,c=meta.canvas;
+ s.left=(l.x/c.w+l.dx)*100+'%';s.top=(l.y/c.h+l.dy)*100+'%';
+ s.width=l.w/c.w*100+'%';s.height=l.h/c.h*100+'%';
+ s.transform='rotate('+l.r+'deg) scale('+l.s+')';s.display=l.on?'':'none';
+ l.el.classList.toggle('sel',!!tg&&tg.t==='l'&&tg.i===i)}
+function buildList(){
+ const b=$('llist');b.innerHTML='';
+ LY.forEach((l,i)=>{
+  const r=document.createElement('div');r.className='lrow';
+  r.innerHTML='<input type="checkbox" checked aria-label="Показать"><span></span>';
+  r.querySelector('span').textContent=l.name;
+  r.firstChild.onchange=e=>{l.on=e.target.checked?1:0;styleL(i)};
+  r.onclick=e=>{if(e.target.tagName!=='INPUT')pick('l',i)};
+  b.append(r)})}
+
+/* масштаб = «вписать целиком» × z; смещение хранится долей размера окна — сервер считает так же */
 function place(k){
  const o=SL[k];if(!o.img||!o.el)return;
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  if(!sw||!sh)return;
- const sc=Math.max(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=(w-sw)/2/sw,my=(h-sh)/2/sh;
+ const sc=Math.min(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
  const s=o.img.style;s.width=w+'px';s.height=h+'px';s.left=(sw/2+o.ox*sw-w/2)+'px';s.top=(sh/2+o.oy*sh-h/2)+'px'}
-function setAct(k){act=k;SL.forEach((o,i)=>o.el&&o.el.classList.toggle('act',i===k));syncZoom()}
-function syncZoom(){$('zoom').value=SL[act]?SL[act].z:1;$('zoom').disabled=!(SL[act]&&SL[act].img)}
-function bindSlot(k){
- const el=SL[k].el;let st=null;
- el.onpointerdown=e=>{setAct(k);const o=SL[k];if(!o.img)return;st={x:e.clientX,y:e.clientY,ox:o.ox,oy:o.oy};el.setPointerCapture(e.pointerId);el.classList.add('drag')};
- el.onpointermove=e=>{if(!st)return;const o=SL[k];o.ox=st.ox+(e.clientX-st.x)/el.clientWidth;o.oy=st.oy+(e.clientY-st.y)/el.clientHeight;place(k)};
- el.onpointerup=el.onpointercancel=()=>{st=null;el.classList.remove('drag')};
- el.addEventListener('wheel',e=>{const o=SL[k];if(!o.img)return;e.preventDefault();setAct(k);o.z=clamp(o.z*(e.deltaY<0?1.06:1/1.06),1,4);place(k);syncZoom()},{passive:false})}
-$('zoom').oninput=e=>{const o=SL[act];if(!o||!o.img)return;o.z=+e.target.value;place(act)};
+
+function pick(t,i){
+ tg={t,i};if(t==='p')ap=i;else al=i;
+ SL.forEach((o,k)=>o.el&&o.el.classList.toggle('act',t==='p'&&k===i&&!!o.img));
+ LY.forEach((l,k)=>styleL(k));
+ document.querySelectorAll('.lrow').forEach((r,k)=>r.classList.toggle('on',t==='l'&&k===i));
+ syncCtl()}
+function syncCtl(){
+ const o=SL[ap],l=LY[al];
+ $('fill').disabled=!(o&&o.img);
+ $('lsc').disabled=$('lrot').disabled=$('lreset').disabled=!l;
+ if(l){$('lsc').value=l.s;$('lrot').value=l.r}
+ $('lbox').style.display=LY.length?'':'none'}
+function refresh(){
+ const any=SL.some(o=>o.img);
+ view.classList.toggle('on',any);$('panel').classList.toggle('empty',!any);syncCtl()}
+
+$('fill').onclick=()=>{
+ const o=SL[ap];if(!o||!o.img)return;
+ const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
+ o.z=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);o.ox=o.oy=0;place(ap)};
+$('lsc').oninput=e=>{const l=LY[al];if(l){l.s=+e.target.value;styleL(al)}};
+$('lrot').oninput=e=>{const l=LY[al];if(l){l.r=+e.target.value;styleL(al)}};
+$('lreset').onclick=()=>{const l=LY[al];if(l){Object.assign(l,{dx:0,dy:0,s:1,r:0});styleL(al);syncCtl()}};
 addEventListener('resize',()=>SL.forEach((o,k)=>place(k)));
 
-/* кнопки загрузки */
-const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+/* перетаскивание: фото или часть шаблона, как в редакторе */
+view.onpointerdown=e=>{
+ const ly=e.target.closest('.ly'),sl=e.target.closest('.slot');
+ if(ly)pick('l',LY.findIndex(l=>l.el===ly));
+ else if(sl)pick('p',SL.findIndex(o=>o.el===sl));
+ else return;
+ if(tg.t==='p'&&!SL[tg.i].img)return;
+ const o=tg.t==='p'?SL[tg.i]:LY[tg.i];
+ dr={x:e.clientX,y:e.clientY,a:tg.t==='p'?o.ox:o.dx,b:tg.t==='p'?o.oy:o.dy};
+ view.setPointerCapture(e.pointerId)};
+view.onpointermove=e=>{
+ if(!dr||!tg)return;
+ if(tg.t==='p'){const o=SL[tg.i];o.ox=dr.a+(e.clientX-dr.x)/o.el.clientWidth;o.oy=dr.b+(e.clientY-dr.y)/o.el.clientHeight;place(tg.i)}
+ else{const o=LY[tg.i],r=view.getBoundingClientRect();o.dx=dr.a+(e.clientX-dr.x)/r.width;o.dy=dr.b+(e.clientY-dr.y)/r.height;styleL(tg.i)}};
+view.onpointerup=view.onpointercancel=()=>{dr=null};
+view.addEventListener('wheel',e=>{
+ if(!tg)return;const f=e.deltaY<0?1.06:1/1.06;
+ if(tg.t==='p'){const o=SL[tg.i];if(!o.img)return;e.preventDefault();o.z=clamp(o.z*f,.3,6);place(tg.i)}
+ else{e.preventDefault();const l=LY[tg.i];l.s=clamp(l.s*f,.2,4);styleL(tg.i);syncCtl()}},{passive:false});
+
+/* загрузка фото */
 function photoBtns(){
  const b=$('photos');b.innerHTML='';
  SL.forEach((o,k)=>{
-  const btn=document.createElement('button');btn.type='button';btn.className='addph'+(o.img?' has':'');
+  const btn=document.createElement('button');btn.type='button';btn.className='addph';
   btn.innerHTML=PLUS+(o.img?'Заменить фото':'Добавить фото')+(SL.length>1?' '+(k+1):'');
+  if(o.inp)o.inp.remove();
   const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.hidden=true;
-  inp.onchange=()=>{if(inp.files[0])setPhoto(k,inp.files[0]);inp.value=''};
-  btn.onclick=o.pick=()=>inp.click();b.append(btn,inp)})}
+  inp.onchange=()=>{if(inp.files[0])setPhoto(k,inp.files[0])};
+  o.inp=inp;document.body.append(inp);
+  btn.onclick=o.pick=()=>inp.click();b.append(btn)})}
 function setPhoto(k,f){
  const w=$('warn');w.textContent='';
  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){w.textContent='Подходят JPG, PNG и WebP';return}
@@ -535,24 +595,12 @@ function setPhoto(k,f){
   if(o.url)URL.revokeObjectURL(o.url);
   if(o.img)o.img.remove();
   o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;
-  o.el.append(im);if(o.hint)o.hint.style.display='none';
+  o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
   if(need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
-  photoBtns();setAct(k);place(k)};
+  photoBtns();pick('p',k);place(k);refresh()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
  im.src=url}
-
-/* рамка шаблона с датами приходит с сервера (уменьшенная, с водяным знаком) */
-let ft;
-function reloadFrame(now){
- clearTimeout(ft);
- ft=setTimeout(()=>{
-  $('busy').style.display='block';
-  frame.onload=frame.onerror=()=>{$('busy').style.display='none'};
-  frame.src=API+'/api/templates/'+cal.id+'/preview.png?'+new URLSearchParams({start:G.start,end:G.end,note:G.note})},now?0:450)}
-$('start').onchange=e=>{if(e.target.value){G.start=e.target.value;saveG();reloadFrame()}};
-$('end').onchange=e=>{if(e.target.value){G.end=e.target.value;saveG();reloadFrame()}};
-$('note').oninput=e=>{G.note=e.target.value;saveG();reloadFrame()};
 
 /* ===== ОПЛАТА: только почта для чека ===== */
 const OK='dmb:order';
@@ -566,7 +614,7 @@ function upload(id,key,k,file,cb){
   x.upload.onprogress=e=>{if(e.lengthComputable)cb(e.loaded/e.total)};
   x.onload=()=>{if(x.status<300)return res();let m='Ошибка загрузки';try{m=JSON.parse(x.responseText).error||m}catch(e){}rej(new Error(m))};
   x.onerror=()=>rej(new Error('Нет связи с сервером'));
-  x.send(file)})} /* File уходит как есть: оригинальные байты */
+  x.send(file)})}
 $('pay').onclick=()=>{
  if(SL.some(o=>!o.file)){$('warn').textContent=SL.length>1?'Добавьте фото в обе ячейки':'Сначала добавьте фото';return}
  $('pf').reset();$('perr').textContent='';$('psub').disabled=false;$('psub').textContent='Перейти к оплате';
@@ -580,8 +628,9 @@ $('pf').onsubmit=async e=>{
  if(!$('pok').checked)return err('Нужно принять оферту');
  err('');$('psub').disabled=true;
  try{
-  const o=await api('/api/orders',{template:cal.id,email:em,start:G.start,end:G.end,note:G.note,
-   placements:SL.map(s=>({ox:s.ox,oy:s.oy,z:s.z}))});
+  const o=await api('/api/orders',{template:cal.id,email:em,
+   placements:SL.map(s=>({ox:s.ox,oy:s.oy,z:s.z})),
+   layers:LY.map(l=>({dx:l.dx,dy:l.dy,s:l.s,r:l.r,on:l.on}))});
   for(let k=0;k<SL.length;k++)
    await upload(o.id,o.key,k,SL[k].file,p=>$('psub').textContent='Загружаем фото '+(k+1)+'/'+SL.length+' · '+Math.round(p*100)+'%');
   $('psub').textContent='Создаём платёж…';
