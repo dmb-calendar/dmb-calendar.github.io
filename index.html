@@ -198,6 +198,15 @@ input[type=range]{width:100%;accent-color:var(--red)}
 /* оставляем только .auth-close из старых стилей входа */
 .auth-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .15s,background .15s}
 .auth-close:hover{opacity:1;background:var(--line)}
+
+/* ===== КНОПКИ «ДОБАВИТЬ ФОТО» ===== */
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.addph{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px dashed var(--red);background:var(--paper);color:var(--red);font:800 14px var(--b)}
+.addph.has{border-style:solid}
+.addph svg,.hint-slot svg{width:20px;height:20px;flex:none}
+#hints{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hint-slot{position:absolute;display:flex;align-items:center;justify-content:center}
+.hint-slot button{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;border:2px dashed var(--red);background:rgba(255,255,255,.92);color:var(--red);font:800 15px var(--b)}
 </style>
 </head>
 <body>
@@ -308,6 +317,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
         <div class="view" id="view">
           <div id="slots"></div>
           <img class="frame" id="frame" alt="" draggable="false">
+          <div id="hints"></div>
           <div class="busy" id="busy">Обновляем макет…</div>
         </div>
       </div>
@@ -477,11 +487,15 @@ async function edit(id){
  buildSlots();photoBtns();syncZoom();reloadFrame(true);window.scrollTo(0,0)}
 
 function buildSlots(){
- const box=$('slots');box.innerHTML='';
+ const box=$('slots');box.innerHTML='';$('hints').innerHTML='';
  meta.slots.forEach((s,k)=>{
+  const css='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
   const d=document.createElement('div');d.className='slot'+(k===act?' act':'');
-  d.style.cssText='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
-  d.innerHTML='<span class="ph">Добавьте фото</span>';box.append(d);SL[k].el=d;bindSlot(k)})}
+  d.style.cssText=css;box.append(d);SL[k].el=d;bindSlot(k);
+  const hb=document.createElement('div');hb.className='hint-slot';hb.style.cssText=css;
+  hb.innerHTML='<button type="button">'+PLUS+'Добавить фото'+(meta.slots.length>1?' '+(k+1):'')+'</button>';
+  hb.firstChild.onclick=()=>SL[k].pick&&SL[k].pick();
+  $('hints').append(hb);SL[k].hint=hb})}
 
 /* масштаб = «заполнить окно» × z; смещение хранится долей размера окна — сервер считает так же */
 function place(k){
@@ -511,7 +525,7 @@ function photoBtns(){
   btn.innerHTML=PLUS+(o.img?'Заменить фото':'Добавить фото')+(SL.length>1?' '+(k+1):'');
   const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.hidden=true;
   inp.onchange=()=>{if(inp.files[0])setPhoto(k,inp.files[0]);inp.value=''};
-  btn.onclick=()=>inp.click();b.append(btn,inp)})}
+  btn.onclick=o.pick=()=>inp.click();b.append(btn,inp)})}
 function setPhoto(k,f){
  const w=$('warn');w.textContent='';
  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){w.textContent='Подходят JPG, PNG и WebP';return}
@@ -521,7 +535,7 @@ function setPhoto(k,f){
   if(o.url)URL.revokeObjectURL(o.url);
   if(o.img)o.img.remove();
   o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;
-  o.el.querySelector('.ph')?.remove();o.el.append(im);
+  o.el.append(im);if(o.hint)o.hint.style.display='none';
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
   if(need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
   photoBtns();setAct(k);place(k)};
