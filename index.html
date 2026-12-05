@@ -46,11 +46,11 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
 .lead{max-width:56ch;margin:12px 0 36px;opacity:.75}
 
 /* ===== КАРТОЧКИ ШАБЛОНОВ (выровнены влево) ===== */
-.cards{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:26px;align-items:stretch}
+.cards{display:flex;flex-wrap:wrap;justify-content:flex-start!important;align-items:stretch;gap:26px}
 .card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
 .card.v{flex:0 1 250px}
 .card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
-.card img{display:block;width:100%;height:auto;border-radius:14px}
+.card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 /* вертикальный баннер: высота как у соседей, углы скруглены у самой картинки */
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:auto;height:100%;max-width:100%;margin:0 auto;border-radius:14px}
@@ -115,7 +115,7 @@ footer{background:linear-gradient(160deg,var(--deep),#3B0810);color:#fff;padding
 
 /* ===== РЕДАКТОР ===== */
 #editor{display:none}
-.ed{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:30px;padding:28px max(20px,5vw) 56px;align-items:start}
+.ed{display:grid;grid-template-columns:minmax(0,560px);justify-content:center;gap:20px;padding:28px max(20px,5vw) 56px;align-items:start}
 .stage{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(111,10,25,.12)}
 .hint{font-size:14px;opacity:.65;margin:12px 4px 0}
 .panel{display:grid;gap:16px}
@@ -340,13 +340,11 @@ input[type=range]{width:100%;accent-color:var(--red)}
         </div>
         <p class="warn" id="warn" role="status"></p>
       </div>
-      <p class="hint">Нажми «Добавить фото». Рамка подстроится под твоё фото. Потом перетаскивай шаблон мышью, колёсико меняет его размер. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
+      <p class="hint">Нажми «Добавить фото». Рамка подстроится под твоё фото. Шаблон двигается мышью или пальцем. Размер меняется колёсиком мыши или щипком двумя пальцами, поворот — Shift + колёсико или поворотом двух пальцев. Часть для редактирования выбирается в списке ниже. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
     </div>
     <div class="panel empty" id="panel">
       <div class="box" id="lbox"><h3>Части шаблона</h3>
         <div id="llist"></div>
-        <label class="zoomrow">Размер части<input type="range" id="lsc" min="0.2" max="4" step="0.01" value="1"></label>
-        <label class="zoomrow">Поворот<input type="range" id="lrot" min="-180" max="180" step="1" value="0"></label>
         <button class="mini" id="lreset" type="button">Сбросить часть</button>
       </div>
       <div class="acts"><button class="pri" id="pay"></button></div>
@@ -489,7 +487,7 @@ async function edit(id){
  HUG=meta.slots.length===1;$('fill').style.display=HUG?'none':'';
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:1}));
- tg=null;ap=0;al=0;
+ tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
  $('warn').textContent='';$('pay').textContent='Оплатить '+meta.price+' ₽';
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
@@ -552,8 +550,7 @@ function pick(t,i){
 function syncCtl(){
  const o=SL[ap],l=LY[al];
  $('fill').disabled=!(o&&o.img);
- $('lsc').disabled=$('lrot').disabled=$('lreset').disabled=!l;
- if(l){$('lsc').value=l.s;$('lrot').value=l.r}
+ $('lreset').disabled=!l;
  $('lbox').style.display=LY.length?'':'none'}
 function refresh(){
  const any=SL.some(o=>o.img);
@@ -563,30 +560,52 @@ $('fill').onclick=()=>{
  const o=SL[ap];if(!o||!o.img)return;
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  o.z=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);o.ox=o.oy=0;place(ap)};
-$('lsc').oninput=e=>{const l=LY[al];if(l){l.s=+e.target.value;styleL(al)}};
-$('lrot').oninput=e=>{const l=LY[al];if(l){l.r=+e.target.value;styleL(al)}};
 $('lreset').onclick=()=>{const l=LY[al];if(l){Object.assign(l,{dx:0,dy:0,s:1,r:0});styleL(al);syncCtl()}};
 addEventListener('resize',()=>{SL.forEach((o,k)=>place(k));if(LY.length)restyle()});
 
-/* перетаскивание: фото или часть шаблона, как в редакторе */
+/* 1 палец или мышь двигают; 2 пальца — размер и поворот; колёсико — размер, Shift+колёсико — поворот */
+const ptr=new Map();let pz=null;
+const cur=()=>tg?(tg.t==='p'?SL[tg.i]:LY[tg.i]):null;
+function startDrag(){
+ const o=cur();if(!o)return;
+ const p=[...ptr.values()][0];
+ dr={x:p.x,y:p.y,a:tg.t==='p'?o.ox:o.dx,b:tg.t==='p'?o.oy:o.dy}}
+function startPinch(){
+ const o=cur();if(!o){pz=null;return}
+ const [a,b]=[...ptr.values()];
+ pz={d:Math.hypot(b.x-a.x,b.y-a.y)||1,g:Math.atan2(b.y-a.y,b.x-a.x),s:tg.t==='p'?o.z:o.s,r:tg.t==='l'?o.r:0};dr=null}
 view.onpointerdown=e=>{
- const ly=e.target.closest('.ly'),sl=e.target.closest('.slot');
- if(ly)pick('l',LY.findIndex(l=>l.el===ly));
- else if(sl)pick('p',SL.findIndex(o=>o.el===sl));
- else return;
- if(tg.t==='p'&&(HUG||!SL[tg.i].img))return;
- const o=tg.t==='p'?SL[tg.i]:LY[tg.i];
- dr={x:e.clientX,y:e.clientY,a:tg.t==='p'?o.ox:o.dx,b:tg.t==='p'?o.oy:o.dy};
- view.setPointerCapture(e.pointerId)};
+ if(ptr.size===0){
+  const ly=e.target.closest('.ly'),sl=e.target.closest('.slot');
+  if(ly)pick('l',LY.findIndex(l=>l.el===ly));
+  else if(HUG){if(!LY.length)return;if(!tg||tg.t!=='l')pick('l',al)}
+  else if(sl)pick('p',SL.findIndex(o=>o.el===sl));
+  else return;
+  if(tg.t==='p'&&!SL[tg.i].img)return}
+ if(!tg)return;
+ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ view.setPointerCapture(e.pointerId);
+ if(ptr.size===1)startDrag();else if(ptr.size===2)startPinch()};
 view.onpointermove=e=>{
- if(!dr||!tg)return;
- if(tg.t==='p'){const o=SL[tg.i];o.ox=dr.a+(e.clientX-dr.x)/o.el.clientWidth;o.oy=dr.b+(e.clientY-dr.y)/o.el.clientHeight;place(tg.i)}
- else{const o=LY[tg.i],r=view.getBoundingClientRect();o.dx=dr.a+(e.clientX-dr.x)/r.width;o.dy=dr.b+(e.clientY-dr.y)/r.height;styleL(tg.i)}};
-view.onpointerup=view.onpointercancel=()=>{dr=null};
+ if(!ptr.has(e.pointerId))return;
+ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const o=cur();if(!o)return;
+ if(ptr.size>=2&&pz){
+  const [a,b]=[...ptr.values()],d=Math.hypot(b.x-a.x,b.y-a.y)||1,g=Math.atan2(b.y-a.y,b.x-a.x);
+  let dg=g-pz.g;dg=Math.atan2(Math.sin(dg),Math.cos(dg));
+  if(tg.t==='p'){o.z=clamp(pz.s*d/pz.d,.3,6);place(tg.i)}
+  else{o.s=clamp(pz.s*d/pz.d,.2,4);o.r=clamp(pz.r+dg*180/Math.PI,-360,360);styleL(tg.i)}
+  return}
+ if(!dr)return;
+ if(tg.t==='p'){o.ox=dr.a+(e.clientX-dr.x)/o.el.clientWidth;o.oy=dr.b+(e.clientY-dr.y)/o.el.clientHeight;place(tg.i)}
+ else{const r=view.getBoundingClientRect();o.dx=dr.a+(e.clientX-dr.x)/r.width;o.dy=dr.b+(e.clientY-dr.y)/r.height;styleL(tg.i)}};
+const endP=e=>{ptr.delete(e.pointerId);pz=null;if(ptr.size===1)startDrag();else dr=null};
+view.onpointerup=view.onpointercancel=endP;
 view.addEventListener('wheel',e=>{
- if(!tg)return;const f=e.deltaY<0?1.06:1/1.06;
- if(tg.t==='p'){const o=SL[tg.i];if(HUG||!o.img)return;e.preventDefault();o.z=clamp(o.z*f,.3,6);place(tg.i)}
- else{e.preventDefault();const l=LY[tg.i];l.s=clamp(l.s*f,.2,4);styleL(tg.i);syncCtl()}},{passive:false});
+ const o=cur();if(!o)return;
+ const dy=e.deltaY||e.deltaX,up=dy<0;
+ if(tg.t==='p'){if(HUG||!o.img)return;e.preventDefault();o.z=clamp(o.z*(up?1.06:1/1.06),.3,6);place(tg.i)}
+ else{e.preventDefault();if(e.shiftKey)o.r=clamp(o.r+(up?3:-3),-360,360);else o.s=clamp(o.s*(up?1.06:1/1.06),.2,4);styleL(tg.i)}},{passive:false});
 
 /* загрузка фото */
 function photoBtns(){
