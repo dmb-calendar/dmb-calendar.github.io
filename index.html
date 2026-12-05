@@ -538,6 +538,7 @@ function place(k){
  if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';return}
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  if(!sw||!sh)return;
+ const zr=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);if(!(o.z>=zr))o.z=zr;
  const sc=Math.min(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
  const s=o.img.style;s.width=w+'px';s.height=h+'px';s.left=(sw/2+o.ox*sw-w/2)+'px';s.top=(sh/2+o.oy*sh-h/2)+'px'}
