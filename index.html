@@ -328,7 +328,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
           <div id="hints"></div>
         </div>
       </div>
-      <p class="hint">Нажми «Добавить фото». Потом перетаскивай фото и части шаблона мышью, колёсико меняет размер. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
+      <p class="hint">Нажми «Добавить фото». Рамка подстроится под твоё фото. Потом перетаскивай шаблон мышью, колёсико меняет его размер. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
     </div>
     <div class="panel empty" id="panel">
       <div class="box"><h3>Фото</h3>
@@ -469,7 +469,7 @@ function home(){
 
 /* ===== РЕДАКТОР ===== */
 const MAXPH=80*1024*1024,view=$('view');
-let cal,meta,SL=[],LY=[],tg=null,ap=0,al=0,dr=null;
+let cal,meta,SL=[],LY=[],tg=null,ap=0,al=0,dr=null,HUG=false;
 const metaCache={};
 async function getMeta(id){
  if(!metaCache[id]){const r=await fetch(API+'/api/templates');if(!r.ok)throw 0;(await r.json()).forEach(t=>metaCache[t.id]=t)}
@@ -479,6 +479,7 @@ async function edit(id){
  cal=CAL.find(c=>c.id===id);if(!cal){location.hash='';return}
  try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
  SL.forEach(o=>{o.url&&URL.revokeObjectURL(o.url);o.inp&&o.inp.remove()});
+ HUG=meta.slots.length===1;$('fill').style.display=HUG?'none':'';
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:1}));
  tg=null;ap=0;al=0;
@@ -505,12 +506,15 @@ function buildLayers(){
   const im=new Image();im.draggable=false;im.className='ly';
   im.src=API+'/api/templates/'+cal.id+'/layers/'+l.id;
   l.el=im;b.append(im);styleL(i)})}
+/* шаблон лежит по центру холста (вписан целиком); сдвиг dx/dy хранится долей размера холста — сервер считает так же */
+function geo(){const c=meta.canvas,VW=view.clientWidth,VH=view.clientHeight,f=Math.min(VW/c.w,VH/c.h);return{VW,VH,f,ox:(VW-c.w*f)/2,oy:(VH-c.h*f)/2}}
 function styleL(i){
- const l=LY[i],s=l.el.style,c=meta.canvas;
- s.left=(l.x/c.w+l.dx)*100+'%';s.top=(l.y/c.h+l.dy)*100+'%';
- s.width=l.w/c.w*100+'%';s.height=l.h/c.h*100+'%';
+ const l=LY[i],s=l.el.style,g=geo();
+ s.left=(g.ox+l.x*g.f+l.dx*g.VW)+'px';s.top=(g.oy+l.y*g.f+l.dy*g.VH)+'px';
+ s.width=l.w*g.f+'px';s.height=l.h*g.f+'px';
  s.transform='rotate('+l.r+'deg) scale('+l.s+')';s.display=l.on?'':'none';
  l.el.classList.toggle('sel',!!tg&&tg.t==='l'&&tg.i===i)}
+const restyle=()=>LY.forEach((l,i)=>styleL(i));
 function buildList(){
  const b=$('llist');b.innerHTML='';
  LY.forEach((l,i)=>{
@@ -524,6 +528,7 @@ function buildList(){
 /* масштаб = «вписать целиком» × z; смещение хранится долей размера окна — сервер считает так же */
 function place(k){
  const o=SL[k];if(!o.img||!o.el)return;
+ if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';return}
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  if(!sw||!sh)return;
  const sc=Math.min(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
@@ -553,7 +558,7 @@ $('fill').onclick=()=>{
 $('lsc').oninput=e=>{const l=LY[al];if(l){l.s=+e.target.value;styleL(al)}};
 $('lrot').oninput=e=>{const l=LY[al];if(l){l.r=+e.target.value;styleL(al)}};
 $('lreset').onclick=()=>{const l=LY[al];if(l){Object.assign(l,{dx:0,dy:0,s:1,r:0});styleL(al);syncCtl()}};
-addEventListener('resize',()=>SL.forEach((o,k)=>place(k)));
+addEventListener('resize',()=>{SL.forEach((o,k)=>place(k));if(LY.length)restyle()});
 
 /* перетаскивание: фото или часть шаблона, как в редакторе */
 view.onpointerdown=e=>{
@@ -561,7 +566,7 @@ view.onpointerdown=e=>{
  if(ly)pick('l',LY.findIndex(l=>l.el===ly));
  else if(sl)pick('p',SL.findIndex(o=>o.el===sl));
  else return;
- if(tg.t==='p'&&!SL[tg.i].img)return;
+ if(tg.t==='p'&&(HUG||!SL[tg.i].img))return;
  const o=tg.t==='p'?SL[tg.i]:LY[tg.i];
  dr={x:e.clientX,y:e.clientY,a:tg.t==='p'?o.ox:o.dx,b:tg.t==='p'?o.oy:o.dy};
  view.setPointerCapture(e.pointerId)};
@@ -572,7 +577,7 @@ view.onpointermove=e=>{
 view.onpointerup=view.onpointercancel=()=>{dr=null};
 view.addEventListener('wheel',e=>{
  if(!tg)return;const f=e.deltaY<0?1.06:1/1.06;
- if(tg.t==='p'){const o=SL[tg.i];if(!o.img)return;e.preventDefault();o.z=clamp(o.z*f,.3,6);place(tg.i)}
+ if(tg.t==='p'){const o=SL[tg.i];if(HUG||!o.img)return;e.preventDefault();o.z=clamp(o.z*f,.3,6);place(tg.i)}
  else{e.preventDefault();const l=LY[tg.i];l.s=clamp(l.s*f,.2,4);styleL(tg.i);syncCtl()}},{passive:false});
 
 /* загрузка фото */
@@ -596,9 +601,10 @@ function setPhoto(k,f){
   if(o.img)o.img.remove();
   o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;
   o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
+  if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
-  if(need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
-  photoBtns();pick('p',k);place(k);refresh()};
+  if(HUG?im.naturalWidth<1200:need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
+  photoBtns();pick('p',k);place(k);refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
  im.src=url}
 
