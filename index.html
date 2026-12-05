@@ -51,7 +51,6 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
 .card.v{flex:0 1 250px}
 .card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
-/* вертикальный баннер: высота как у соседей, углы скруглены у самой картинки */
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:auto;height:100%;max-width:100%;margin:0 auto;border-radius:14px}
 .card h3{font-size:16px;padding:0 4px}
@@ -261,6 +260,21 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .bigspin.show{display:flex}
 .bigspin .spin{width:68px;height:68px;border-width:7px}
 #psub:disabled::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite;vertical-align:-3px}
+
+/* ===== КОЛЬЦО ЗАГРУЗКИ (сборка файлов) ===== */
+.ring-wrap{display:none;flex-direction:column;align-items:center;gap:16px;padding:8px 0 4px}
+.ring-wrap.show{display:flex}
+.ring{position:relative;width:148px;height:148px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:var(--line);stroke-width:9}
+.ring .bar{fill:none;stroke:url(#ringGrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset .7s ease}
+.ring .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
+.ring .ring-num{font:800 30px var(--f);color:var(--deep);line-height:1}
+.ring .ring-sub{font:600 12px var(--b);opacity:.6}
+.ring-txt{font-size:15px;font-weight:600;text-align:center;opacity:.8;max-width:42ch;margin:0}
+.storage-note{display:none;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.55;opacity:.9;text-align:center;max-width:52ch;margin:0 auto}
+.storage-note.show{display:block}
+.storage-note b{color:var(--deep)}
 </style>
 </head>
 <body>
@@ -322,7 +336,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
     <div class="steps" style="margin-top:28px">
       <div><h3>Выбери шаблон</h3><p>Просмотри готовые варианты ДМБ-Календарей, выбери понравившийся дизайн и используй его как основу для своего календаря!</p></div>
       <div><h3>Добавь фото и собери по-своему</h3><p>Загрузи свою фотографию, настрой оформление, добавь нужные элементы и убери всё лишнее. Создай календарь, который будет именно таким, как хочешь ты!</p></div>
-      <div><h3>Сохрани</h3><p>Когда закончишь с созданием работы, оплати и скачай готовый ДМБ Календарь в формате PNG для просмотра и в формате PDF для печати в высоком качестве!</p></div>
+      <div><h3>Сохрани</h3><p>Когда закончишь с созданием работы, оплати и скачай готовый ДМБ Календарь в формате PNG для просмотра и в формате PDF для печати в высоком качестве! Файлы хранятся 1 день после оплаты.</p></div>
     </div>
   </section>
   <footer>
@@ -380,7 +394,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
         </div>
         <p class="warn" id="warn" role="status"></p>
       </div>
-      <p class="hint">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
+      <p class="hint">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере. Готовые файлы хранятся 1 день после оплаты.</p>
     </div>
     <div class="panel empty" id="panel">
       <div class="box" id="lbox"><h3>Части шаблона (галочкой можно скрыть)</h3>
@@ -407,7 +421,31 @@ input[type=range]{width:100%;accent-color:var(--red)}
 
 <div id="order">
   <div class="bar"><div class="bar-in"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>На главную</a><h2>Ваш заказ</h2></div></div>
-  <div class="ord"><div class="bigspin show" id="bigspin" aria-hidden="true"><span class="spin"></span></div><p id="ostat"></p><div class="loadbar" id="loadbar"><i id="loadfill"></i></div><p class="ldtxt" id="ldtxt"></p><div class="prevbox" id="prevbox"><div class="prevph" id="prevph"><span class="spin"></span>Собираем превью вашего календаря…</div><img id="previmg" alt="Ваш готовый календарь"></div><div class="acts" id="oacts" style="display:none"><a class="btn" id="odl-png">Скачать PNG</a><a class="btn" id="odl-pdf">Скачать PDF для печати</a></div></div>
+  <div class="ord">
+    <div class="ring-wrap show" id="ringWrap" aria-hidden="false">
+      <div class="ring">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C8102E"/>
+              <stop offset="100%" stop-color="#6F0A19"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="80" cy="80" r="65"/>
+          <circle class="bar" id="ringBar" cx="80" cy="80" r="65"/>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-num" id="ringNum">0%</span>
+          <span class="ring-sub" id="ringSub">сборка</span>
+        </div>
+      </div>
+      <p class="ring-txt" id="ringTxt">Готовим ваш календарь в размере А1…</p>
+    </div>
+    <p id="ostat"></p>
+    <div class="prevbox" id="prevbox"><div class="prevph" id="prevph"><span class="spin"></span>Собираем превью вашего календаря…</div><img id="previmg" alt="Ваш готовый календарь"></div>
+    <div class="acts" id="oacts" style="display:none"><a class="btn" id="odl-png">Скачать PNG</a><a class="btn" id="odl-pdf">Скачать PDF для печати</a></div>
+    <p class="storage-note" id="storageNote"></p>
+  </div>
 </div>
 
 <div id="legal">
@@ -432,7 +470,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
       <li>исполнение требований законодательства.</li>
     </ul>
     <h3>3. Основания и сроки хранения</h3>
-    <p>Мы обрабатываем данные на основании вашего согласия и для исполнения договора (публичной оферты). Загруженные фотографии хранятся на сервере до выдачи заказа и [срок хранения фотографий, например 30 дней после выдачи заказа], затем удаляются. Неоплаченные заказы удаляются через 24 часа.</p>
+    <p>Мы обрабатываем данные на основании вашего согласия и для исполнения договора (публичной оферты). Загруженные фотографии удаляются с сервера сразу после сборки готовых файлов. Готовые файлы (PNG и PDF) и сведения о заказе хранятся 1 день после оплаты, затем удаляются. Неоплаченные заказы удаляются через 24 часа.</p>
     <h3>4. Кому мы передаём данные</h3>
     <p>Мы не продаём данные. Для работы Сайта мы передаём необходимый минимум сервисам-исполнителям: платёжному сервису (приём оплаты и чеки), хостинг-провайдеру. Эти сервисы обрабатывают данные только для выполнения своей задачи.</p>
     <h3>5. Защита данных</h3>
@@ -463,7 +501,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
     <ul>
       <li>выберите шаблон, добавьте фото и настройте макет в редакторе;</li>
       <li>нажмите оплату и оплатите заказ через платёжный сервис;</li>
-      <li>после подтверждения оплаты файлы PNG и PDF появятся на странице заказа — обычно сразу, сборка PDF может занять до минуты.</li>
+      <li>после подтверждения оплаты файлы PNG и PDF появятся на странице заказа — обычно сразу, сборка PDF может занять до минуты. Файлы доступны для скачивания в течение 1 дня после оплаты.</li>
     </ul>
     <h3>5. Фотографии и материалы</h3>
     <p>Загружая фотографии, вы подтверждаете, что имеете право их использовать и что они не нарушают права третьих лиц и закон. Исполнитель вправе отказать в заказе, если материалы нарушают закон или права других людей, и вернуть оплату.</p>
@@ -471,7 +509,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
     <h3>6. Возврат</h3>
     <p>Календарь изготавливается по вашему индивидуальному заказу, поэтому возврат денег возможен, если файлы не были получены по вине Исполнителя или содержат технический дефект, который не удалось исправить. Для обращения напишите на ourdembel@gmail.com с указанием почты заказа. Мы исправим файл или вернём оплату тем же способом, которым она была внесена.</p>
     <h3>7. Ответственность</h3>
-    <p>Исполнитель не отвечает за перебои в работе платёжных систем, почтовых сервисов и интернета, а также за ошибки в данных, введённых заказчиком (адрес почты).</p>
+    <p>Исполнитель не отвечает за перебои в работе платёжных систем, почтовых сервисов и интернета, а также за ошибки в данных, введённых заказчиком (адрес почты). Готовые файлы хранятся на сервере 1 день после оплаты. По истечении этого срока файлы удаляются, поэтому скачайте их своевременно.</p>
     <h3>8. Персональные данные</h3>
     <p>Обработка персональных данных описана в <a href="#privacy" style="color:var(--red);font-weight:600">Политике конфиденциальности</a>.</p>
     <h3>9. Реквизиты Исполнителя</h3>
@@ -722,13 +760,23 @@ $('pf').onsubmit=async e=>{
 
 /* ===== страница заказа (сюда возвращает платёжка: …/#order) ===== */
 let poll;
+const RING_C=2*Math.PI*65; /* длина окружности r=65 */
+function ringSet(pct,txt,sub){
+ const bar=$('ringBar');if(bar)bar.style.strokeDashoffset=String(RING_C*(1-clamp(pct,0,1)));
+ const n=$('ringNum');if(n)n.textContent=Math.round(pct*100)+'%';
+ if(sub!=null){const s=$('ringSub');if(s)s.textContent=sub}
+ if(txt!=null){const t=$('ringTxt');if(t)t.textContent=txt}}
+function ringShow(show){const w=$('ringWrap');if(w)w.classList.toggle('show',!!show)}
+
 function orderPage(){
  let o=null;try{o=JSON.parse(localStorage.getItem(OK))}catch(e){}
- const st=$('ostat'),acts=$('oacts');acts.style.display='none';clearInterval(poll);
+ const st=$('ostat'),acts=$('oacts'),note=$('storageNote');acts.style.display='none';
+ clearInterval(poll);
  $('prevbox').classList.remove('show');$('previmg').classList.remove('ok');$('previmg').removeAttribute('src');$('prevph').style.display='';
  $('prevph').innerHTML='<span class="spin"></span>Собираем превью вашего календаря…';
- $('loadbar').classList.remove('show');$('ldtxt').classList.remove('show');$('loadfill').style.width='8%';$('bigspin').classList.add('show');
- if(!o){$('bigspin').classList.remove('show');st.textContent='Заказ не найден в этом браузере. Напишите нам на ourdembel@gmail.com, укажите почту из чека.';return}
+ note.classList.remove('show');note.innerHTML='';
+ ringShow(true);ringSet(0,'Готовим ваш календарь в размере А1…','сборка');
+ if(!o){ringShow(false);st.textContent='Заказ не найден в этом браузере. Напишите нам на ourdembel@gmail.com, укажите почту из чека.';return}
  const base=API+'/api/orders/'+o.id,k='?key='+encodeURIComponent(o.key);
  $('odl-png').href=base+'/file/png'+k;$('odl-pdf').href=base+'/file/pdf'+k;
  const tick=async()=>{
@@ -739,16 +787,31 @@ function orderPage(){
      pi.onload=()=>{pi.classList.add('ok');$('prevph').style.display='none'};
      pi.onerror=()=>{$('prevph').textContent='Превью не загрузилось'};
      pi.src=base+'/preview'+k}
-    const lb=$('loadbar'),lt=$('ldtxt'),n=d.done||0;
-    if(d.failed){$('bigspin').classList.remove('show');lb.classList.remove('show');lt.classList.remove('show');$('prevph').textContent='Не удалось собрать файлы';st.textContent='Не удалось собрать файлы. Обновите страницу, чтобы попробовать ещё раз, или напишите нам на ourdembel@gmail.com.';clearInterval(poll)}
-    else if(d.ready){$('bigspin').classList.remove('show');lb.classList.remove('show');lt.classList.remove('show');st.textContent='Оплата прошла. Ваш календарь готов, можно скачивать.';acts.style.display='grid';clearInterval(poll)}
+    const n=d.done||0;
+    if(d.failed){
+     ringShow(false);st.textContent='Не удалось собрать файлы. Обновите страницу, чтобы попробовать ещё раз, или напишите нам на ourdembel@gmail.com.';clearInterval(poll)}
+    else if(d.ready){
+     ringSet(1,'Ваш календарь готов','готово');
+     setTimeout(()=>ringShow(false),400);
+     st.textContent='Оплата прошла. Ваш календарь готов, можно скачивать.';
+     acts.style.display='grid';
+     const days=d.storageDays||1;
+     note.innerHTML='<b>Важно:</b> файлы хранятся на сервере '+days+' '+(days===1?'день':'дня')+' после оплаты. Скачайте PNG и PDF сейчас — после этого срока они удаляются.';
+     note.classList.add('show');
+     if(d.expiresAt){
+      try{const dt=new Date(d.expiresAt);
+       const fmt=dt.toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+       note.innerHTML+='<br>Доступно до: <b>'+fmt+'</b>.';
+      }catch(e){}}
+     clearInterval(poll)}
     else{
-     lb.classList.add('show');lt.classList.add('show');
-     $('loadfill').style.width=Math.max(8,Math.round((n+.5)/3*100))+'%';
-     lt.textContent='Готово '+n+' из 3: '+['собираем превью…','собираем PNG…','собираем PDF для печати…'][Math.min(n,2)];
+     const pct=Math.min(0.92,(n+0.35)/3);
+     const sub=['превью','PNG','PDF'][Math.min(n,2)];
+     const txt=['Собираем превью…','Собираем PNG в полном размере…','Собираем PDF для печати…'][Math.min(n,2)];
+     ringShow(true);ringSet(pct,txt,sub);
      st.textContent='Оплата прошла. Собираем ваш календарь в размере А1, это займёт около минуты. Не закрывайте страницу.'}}
-   else st.textContent='Ждём подтверждения оплаты…'}
-  catch(x){$('bigspin').classList.remove('show');st.textContent=x.message;clearInterval(poll)}};
+   else{ringSet(0.05,'Ждём подтверждения оплаты…','ожидание');st.textContent='Ждём подтверждения оплаты…'}}
+  catch(x){ringShow(false);st.textContent=x.message;clearInterval(poll)}};
  tick();poll=setInterval(tick,3000)}
 
 function route(){const h=location.hash;
