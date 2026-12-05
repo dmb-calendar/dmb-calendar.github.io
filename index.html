@@ -244,6 +244,11 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .ord .btn{background:var(--red);color:#fff;padding:16px 22px;font-size:16px;border-radius:14px}
 .ord .btn:hover{background:var(--ink);color:#fff}
 .ord #ostat{font-size:17px;font-weight:600;text-align:center}
+.prevbox{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(111,10,25,.12)}
+.prevbox.show{display:block}
+.prevbox img{display:none;width:100%;height:auto;border-radius:8px}
+.prevbox img.ok{display:block}
+.prevph{padding:60px 16px;text-align:center;font-weight:600;opacity:.65;background:var(--paper);border-radius:8px}
 </style>
 </head>
 <body>
@@ -390,7 +395,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 
 <div id="order">
   <div class="bar"><div class="bar-in"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>На главную</a><h2>Ваш заказ</h2></div></div>
-  <div class="ord"><p id="ostat"></p><div class="acts" id="oacts" style="display:none"><a class="btn" id="odl-png">Скачать PNG</a><a class="btn" id="odl-pdf">Скачать PDF для печати</a></div></div>
+  <div class="ord"><p id="ostat"></p><div class="prevbox" id="prevbox"><div class="prevph" id="prevph">Собираем превью вашего календаря…</div><img id="previmg" alt="Ваш готовый календарь"></div><div class="acts" id="oacts" style="display:none"><a class="btn" id="odl-png">Скачать PNG</a><a class="btn" id="odl-pdf">Скачать PDF для печати</a></div></div>
 </div>
 
 <div id="legal">
@@ -708,12 +713,21 @@ let poll;
 function orderPage(){
  let o=null;try{o=JSON.parse(localStorage.getItem(OK))}catch(e){}
  const st=$('ostat'),acts=$('oacts');acts.style.display='none';clearInterval(poll);
+ $('prevbox').classList.remove('show');$('previmg').classList.remove('ok');$('previmg').removeAttribute('src');$('prevph').style.display='';
  if(!o){st.textContent='Заказ не найден в этом браузере. Напишите нам на ourdembel@gmail.com, укажите почту из чека.';return}
  const base=API+'/api/orders/'+o.id,k='?key='+encodeURIComponent(o.key);
  $('odl-png').href=base+'/file/png'+k;$('odl-pdf').href=base+'/file/pdf'+k;
  const tick=async()=>{
   try{const d=await api('/api/orders/'+o.id,null,o.key,'GET');
-   if(d.status==='paid'){st.textContent='Оплата прошла. Файлы готовы, сборка PDF может занять до минуты.';acts.style.display='grid';clearInterval(poll)}
+   if(d.status==='paid'){
+    const pi=$('previmg');$('prevbox').classList.add('show');
+    if(d.preview&&!pi.getAttribute('src')){
+     pi.onload=()=>{pi.classList.add('ok');$('prevph').style.display='none'};
+     pi.onerror=()=>{$('prevph').textContent='Превью не загрузилось'};
+     pi.src=base+'/preview'+k}
+    if(d.failed){st.textContent='Не удалось собрать файлы. Обновите страницу, чтобы попробовать ещё раз, или напишите нам на ourdembel@gmail.com.';clearInterval(poll)}
+    else if(d.ready){st.textContent='Оплата прошла. Ваш календарь готов, можно скачивать.';acts.style.display='grid';clearInterval(poll)}
+    else st.textContent='Оплата прошла. Собираем ваш календарь в размере А1, это займёт около минуты. Не закрывайте страницу…'}
    else st.textContent='Ждём подтверждения оплаты…'}
   catch(x){st.textContent=x.message;clearInterval(poll)}};
  tick();poll=setInterval(tick,3000)}
