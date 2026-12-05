@@ -485,17 +485,24 @@ async function edit(id){
  try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
  SL.forEach(o=>{o.url&&URL.revokeObjectURL(o.url);o.inp&&o.inp.remove()});
  HUG=false;
- if(meta.slots.length===1){
-  /* рамка = весь шаблон: если части шаблона выходят за холст из meta.json, холст расширяется до них */
-  const L=meta.layers||[],cw=Math.max(meta.canvas.w,...L.map(l=>l.x+l.w)),ch=Math.max(meta.canvas.h,...L.map(l=>l.y+l.h));
-  meta={...meta,canvas:{w:cw,h:ch},slots:[{x:0,y:0,w:cw,h:ch}]}}
+ if(meta.slots.length===1)meta={...meta,slots:[{x:0,y:0,w:meta.canvas.w,h:meta.canvas.h}]};
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:1}));
+ fitTemplate();
  tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
  $('warn').textContent='';$('pay').textContent='Оплатить '+meta.price+' ₽';
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
  buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
+
+/* шаблон целиком вписывается в рамку: если он выходит за холст, он уменьшается и центрируется (сервер считает так же через s, dx, dy) */
+function fitTemplate(){
+ if(!LY.length)return;
+ const cw=meta.canvas.w,ch=meta.canvas.h;
+ const x0=Math.min(...LY.map(l=>l.x)),y0=Math.min(...LY.map(l=>l.y)),x1=Math.max(...LY.map(l=>l.x+l.w)),y1=Math.max(...LY.map(l=>l.y+l.h));
+ if(x0>=-.5&&y0>=-.5&&x1<=cw+.5&&y1<=ch+.5)return;
+ const q=Math.min(1,cw/(x1-x0),ch/(y1-y0)),bx=(x0+x1)/2,by=(y0+y1)/2;
+ LY.forEach(l=>{const cx=l.x+l.w/2,cy=l.y+l.h/2;l.s=q;l.dx=(q*(cx-bx)+cw/2-cx)/cw;l.dy=(q*(cy-by)+ch/2-cy)/ch})}
 
 const PLUS='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
