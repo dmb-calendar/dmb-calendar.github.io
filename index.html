@@ -45,13 +45,15 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
 .s h2{font-weight:800;font-size:clamp(26px,3.6vw,42px)}
 .lead{max-width:56ch;margin:12px 0 36px;opacity:.75}
 
-/* ===== КАРТОЧКИ ШАБЛОНОВ ===== */
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;align-items:stretch}
+/* ===== КАРТОЧКИ ШАБЛОНОВ (выровнены влево) ===== */
+.cards{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:26px;align-items:stretch}
 .card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
 .card.v{flex:0 1 250px}
 .card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px}
-.card.eq .card-img-wrap img{height:100%;object-fit:contain;border-radius:0}
+/* вертикальный баннер: высота как у соседей, углы скруглены у самой картинки */
+.card.eq .card-img-wrap{background:transparent;overflow:visible}
+.card.eq .card-img-wrap img{width:auto;height:100%;max-width:100%;margin:0 auto;border-radius:14px}
 .card h3{font-size:16px;padding:0 4px}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
 .card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:13px 18px;font-size:14px}
@@ -175,7 +177,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .slot.act{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
 .slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
 .zoomrow{margin-top:12px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
-.warn{font-size:13px;color:var(--red);margin:8px 0 0;min-height:18px}
+.warn{font-size:13px;color:var(--red);margin:8px 4px 0;min-height:18px}
 
 #layers,.wm{position:absolute;inset:0;display:none}
 .view.on #layers,.view.on .wm{display:block}
@@ -189,6 +191,11 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .lrow span{flex:1}
 #llist{max-height:240px;overflow:auto}
 .mini{margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+
+/* ряд кнопок под холстом (без рамки): заменить фото / заполнить */
+.tools{display:none;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tools.show{display:flex}
+.tools .mini{margin-top:0}
 
 /* ===== ОПЛАТА ===== */
 #payov{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(43,10,16,.65);backdrop-filter:blur(4px)}
@@ -327,15 +334,15 @@ input[type=range]{width:100%;accent-color:var(--red)}
           <div class="wm"></div>
           <div id="hints"></div>
         </div>
+        <div class="tools" id="tools">
+          <div class="photos" id="photos"></div>
+          <button class="mini" id="fill" type="button">Заполнить рамку</button>
+        </div>
+        <p class="warn" id="warn" role="status"></p>
       </div>
       <p class="hint">Нажми «Добавить фото». Рамка подстроится под твоё фото. Потом перетаскивай шаблон мышью, колёсико меняет его размер. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере.</p>
     </div>
     <div class="panel empty" id="panel">
-      <div class="box"><h3>Фото</h3>
-        <div class="photos" id="photos"></div>
-        <button class="mini" id="fill" type="button">Заполнить рамку</button>
-        <p class="warn" id="warn" role="status"></p>
-      </div>
       <div class="box" id="lbox"><h3>Части шаблона</h3>
         <div id="llist"></div>
         <label class="zoomrow">Размер части<input type="range" id="lsc" min="0.2" max="4" step="0.01" value="1"></label>
@@ -504,6 +511,7 @@ function buildLayers(){
  const b=$('layers');b.innerHTML='';
  LY.forEach((l,i)=>{
   const im=new Image();im.draggable=false;im.className='ly';
+  im.onerror=()=>{$('warn').textContent='Часть шаблона «'+l.name+'» не загрузилась с сервера'};
   im.src=API+'/api/templates/'+cal.id+'/layers/'+l.id;
   l.el=im;b.append(im);styleL(i)})}
 /* шаблон лежит по центру холста (вписан целиком); сдвиг dx/dy хранится долей размера холста — сервер считает так же */
@@ -549,7 +557,7 @@ function syncCtl(){
  $('lbox').style.display=LY.length?'':'none'}
 function refresh(){
  const any=SL.some(o=>o.img);
- view.classList.toggle('on',any);$('panel').classList.toggle('empty',!any);syncCtl()}
+ view.classList.toggle('on',any);$('panel').classList.toggle('empty',!any);$('tools').classList.toggle('show',any);syncCtl()}
 
 $('fill').onclick=()=>{
  const o=SL[ap];if(!o||!o.img)return;
@@ -604,6 +612,7 @@ function setPhoto(k,f){
   if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
   if(HUG?im.naturalWidth<1200:need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
+  if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.';
   photoBtns();pick('p',k);place(k);refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
  im.src=url}
