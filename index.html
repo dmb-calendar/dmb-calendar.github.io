@@ -188,6 +188,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .lrow{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14px;font-weight:600;cursor:pointer}
 .lrow.on{border-color:var(--red);background:var(--paper)}
 .lrow span{flex:1}
+.lrow small{font-weight:600;font-size:12px;opacity:.55}
 #llist{max-height:240px;overflow:auto}
 .mini{margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 
@@ -397,7 +398,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
       <p class="hint">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере. Готовые файлы хранятся 1 день после оплаты.</p>
     </div>
     <div class="panel empty" id="panel">
-      <div class="box" id="lbox"><h3>Части шаблона (галочкой можно скрыть)</h3>
+      <div class="box" id="lbox"><h3>Части шаблона (галочкой можно скрыть или выбрать вариант)</h3>
         <div id="llist"></div>
       </div>
       <div class="acts"><button class="pri" id="pay"></button></div>
@@ -562,9 +563,11 @@ async function edit(id){
  try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
  SL.forEach(o=>{o.url&&URL.revokeObjectURL(o.url);o.inp&&o.inp.remove()});
  HUG=false;
+ /* единственная рамка занимает весь холст: фото везде размещается так же, как в маленьком календаре */
  if(meta.slots.length===1)meta={...meta,slots:[{x:0,y:0,w:meta.canvas.w,h:meta.canvas.h}]};
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
- LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:1}));
+ /* on: начальное состояние берётся из глаза в PSD (скрытый слой, например «365», стартует без галочки) */
+ LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:l.on===0?0:1}));
  fitTemplate();
  tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
@@ -572,11 +575,12 @@ async function edit(id){
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
  buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
 
-/* шаблон целиком вписывается в рамку: если он выходит за холст, он уменьшается и центрируется (сервер считает так же через s, dx, dy) */
+/* шаблон целиком вписывается в рамку: если он выходит за холст, он уменьшается и центрируется (сервер считает так же через s, dx, dy).
+   Границы считаются только по включённым частям, чтобы скрытые варианты не влияли на масштаб. */
 function fitTemplate(){
- if(!LY.length)return;
+ const V=LY.filter(l=>l.on);if(!V.length)return;
  const cw=meta.canvas.w,ch=meta.canvas.h;
- const x0=Math.min(...LY.map(l=>l.x)),y0=Math.min(...LY.map(l=>l.y)),x1=Math.max(...LY.map(l=>l.x+l.w)),y1=Math.max(...LY.map(l=>l.y+l.h));
+ const x0=Math.min(...V.map(l=>l.x)),y0=Math.min(...V.map(l=>l.y)),x1=Math.max(...V.map(l=>l.x+l.w)),y1=Math.max(...V.map(l=>l.y+l.h));
  if(x0>=-.5&&y0>=-.5&&x1<=cw+.5&&y1<=ch+.5)return;
  const q=Math.min(1,cw/(x1-x0),ch/(y1-y0)),bx=(x0+x1)/2,by=(y0+y1)/2;
  LY.forEach(l=>{const cx=l.x+l.w/2,cy=l.y+l.h/2;l.s=q;l.dx=(q*(cx-bx)+cw/2-cx)/cw;l.dy=(q*(cy-by)+ch/2-cy)/ch})}
@@ -609,14 +613,23 @@ function styleL(i){
  s.transform='rotate('+l.r+'deg) scale('+l.s+')';s.display=l.on?'':'none';
  l.el.classList.toggle('sel',!!tg&&tg.t==='l'&&tg.i===i)}
 const restyle=()=>LY.forEach((l,i)=>styleL(i));
+
+/* список частей: галочка включает или скрывает часть.
+   Части с одной группой в PSD (имя слоя вида «[счётчик] 365») — это варианты одного места:
+   включаешь один, остальные в группе гаснут. */
 function buildList(){
  const b=$('llist');b.innerHTML='';
  LY.forEach((l,i)=>{
   const r=document.createElement('div');r.className='lrow';
-  r.innerHTML='<input type="checkbox" checked aria-label="Показать"><span></span>';
+  r.innerHTML='<input type="checkbox" aria-label="Показать"><span></span>';
+  const cb=r.firstChild;cb.checked=!!l.on;
   r.querySelector('span').textContent=l.name;
-  r.firstChild.onchange=e=>{l.on=e.target.checked?1:0;styleL(i)};
-  r.onclick=e=>{if(e.target.tagName!=='INPUT')r.firstChild.click()};
+  if(l.group){const g=document.createElement('small');g.textContent=l.group;r.append(g)}
+  cb.onchange=()=>{
+   l.on=cb.checked?1:0;styleL(i);
+   if(l.on&&l.group)LY.forEach((m,j)=>{
+    if(j!==i&&m.group===l.group&&m.on){m.on=0;styleL(j);b.children[j].firstChild.checked=false}})};
+  r.onclick=e=>{if(e.target.tagName!=='INPUT')cb.click()};
   b.append(r)})}
 
 /* масштаб = «вписать целиком» × z; смещение хранится долей размера окна — сервер считает так же */
