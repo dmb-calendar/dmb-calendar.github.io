@@ -565,6 +565,8 @@ input[type=range]{width:100%;accent-color:var(--red)}
   </article>
 </div>
 
+<!-- конвертер HEIC (фото с iPhone) в JPEG прямо в браузере -->
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
 /* Адрес Dart-сервера (без слэша в конце). Замени на свой. */
 const API='https://dmbcalendar.duckdns.org';
@@ -630,7 +632,7 @@ async function edit(id){
  /* единственная рамка занимает весь холст: фото везде размещается так же, как в маленьком календаре */
  if(meta.slots.length===1)meta={...meta,slots:[{x:0,y:0,w:meta.canvas.w,h:meta.canvas.h}]};
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
- /* on: начальное состояние берётся из глаза в PSD (скрытый слой, например «365», стартует без галочки) */
+ /* on: начальное состояние берётся с сервера (файл из списка "off" в meta.json стартует без галочки) */
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:l.on===0?0:1}));
  fitTemplate();
  tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
@@ -679,7 +681,7 @@ function styleL(i){
 const restyle=()=>LY.forEach((l,i)=>styleL(i));
 
 /* список частей: галочка включает или скрывает часть.
-   Части с одной группой в PSD (имя слоя вида «[счётчик] 365») — это варианты одного места:
+   Части с одной группой (имя файла вида «[счётчик] 365» или groups в meta.json) — это варианты одного места:
    включаешь один, остальные в группе гаснут. */
 function buildList(){
  const b=$('llist');b.innerHTML='';
@@ -761,13 +763,29 @@ function photoBtns(){
   const btn=document.createElement('button');btn.type='button';btn.className='addph';
   btn.innerHTML=PLUS+(o.img?'Заменить фото':'Добавить фото')+(SL.length>1?' '+(k+1):'');
   if(o.inp)o.inp.remove();
-  const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.hidden=true;
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif';inp.hidden=true;
   inp.onchange=()=>{if(inp.files[0])setPhoto(k,inp.files[0])};
   o.inp=inp;document.body.append(inp);
   btn.onclick=o.pick=()=>inp.click();b.append(btn)})}
-function setPhoto(k,f){
+
+/* HEIC (фото с iPhone) сначала превращается в JPEG, дальше всё как обычно */
+async function setPhoto(k,f){
+ const w=$('warn');
+ const heic=/\.(heic|heif)$/i.test(f.name)||/^image\/hei[cf]$/.test(f.type);
+ if(heic){
+  if(typeof heic2any==='undefined'){w.textContent='Не удалось загрузить конвертер HEIC. Сохраните фото как JPG';return}
+  w.textContent='Конвертируем HEIC…';
+  try{
+   let b=await heic2any({blob:f,toType:'image/jpeg',quality:0.95});
+   if(Array.isArray(b))b=b[0];
+   f=new File([b],f.name.replace(/\.(heic|heif)$/i,'')+'.jpg',{type:'image/jpeg'});
+  }catch(e){w.textContent='Не удалось открыть HEIC. Сохраните фото как JPG';return}
+ }
+ setPhotoReady(k,f)}
+
+function setPhotoReady(k,f){
  const w=$('warn');w.textContent='';
- if(!/^image\/(jpeg|png|webp)$/.test(f.type)){w.textContent='Подходят JPG, PNG и WebP';return}
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){w.textContent='Подходят JPG, PNG, WebP и HEIC';return}
  if(f.size>MAXPH){w.textContent='Файл больше 80 МБ';return}
  const o=SL[k],url=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{
@@ -778,7 +796,8 @@ function setPhoto(k,f){
   o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
   if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
-  if(HUG?im.naturalWidth<1200:need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
+  /* рамка в meta.json большая (размер готового файла), поэтому предупреждаем только если фото растягивается очень сильно */
+  if(HUG?im.naturalWidth<1200:need>4)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
   if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.'
   photoBtns();pick('p',k);place(k);refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
