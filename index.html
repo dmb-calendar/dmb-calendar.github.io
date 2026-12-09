@@ -43,21 +43,22 @@ button{font:600 15px var(--b);cursor:pointer}
 @media(max-width:700px){.pupil{transform:translate(calc(var(--mx,0) * 45%), calc(var(--my,0) * 45% + var(--scroll-eye,0) * 1%))}}
 @media(prefers-reduced-motion:reduce){.eye,.eye.blink{animation:none!important}.eyes{transition:none!important}.pupil{transition:none!important}}
 
-section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
+/* секции: скролл к якорю останавливается так, чтобы заголовок был под липкой шапкой */
+section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .s h2{font-weight:800;font-size:clamp(26px,3.6vw,42px)}
 .lead{max-width:56ch;margin:12px 0 36px;opacity:.75}
 
 /* ===== КАРТОЧКИ ШАБЛОНОВ (выровнены влево) ===== */
 .cards{display:flex;flex-wrap:wrap;justify-content:flex-start!important;align-items:stretch;gap:26px}
 .card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
-.card.v{flex:0 1 250px}
+.card.v{flex:0 1 270px}
 .card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
 .card h3{font-size:16px;padding:0 4px}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
-.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:13px 18px;font-size:14px}
+.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:13px 18px;font-size:14px;white-space:nowrap}
 .card .btn:hover{background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
