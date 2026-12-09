@@ -34,12 +34,14 @@ button{font:600 15px var(--b);cursor:pointer}
 .eyes{position:relative;z-index:2;display:flex;gap:clamp(16px,4vw,42px);transform:translate3d(calc(var(--mx,0) * 12px),calc(var(--my,0) * 12px),0);transition:transform .25s ease-out}
 .eye{position:relative;width:clamp(80px,12vw,140px);height:clamp(90px,13.5vw,155px);border-radius:50% 50% 48% 48% / 60% 60% 42% 42%;background:radial-gradient(circle at 35% 30%,#fff 0%,#fcebeb 55%,#f3c8c8 100%);box-shadow:0 0 0 3px rgba(245,196,81,.65),0 0 30px rgba(245,196,81,.35),inset 0 -6px 18px rgba(111,10,25,.18);overflow:hidden;animation:blink 5s infinite}
 .eye::before{content:"";position:absolute;top:12%;left:18%;width:26%;height:20%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(1px);pointer-events:none}
-.pupil{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a0a12 0%,#180004 70%);box-shadow:inset 0 3px 6px rgba(255,255,255,.18);transition:transform .08s linear;display:flex;align-items:center;justify-content:center}
+.pupil{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a0a12 0%,#180004 70%);box-shadow:inset 0 3px 6px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;
+  transform:translate(calc(var(--mx,0) * 32%), calc(var(--my,0) * 32% + var(--scroll-eye,0) * 1%))}
 .pupil::after{content:"";width:32%;height:32%;border-radius:50%;background:var(--gold);opacity:.9;box-shadow:0 0 8px rgba(245,196,81,.8)}
 .eye.blink{animation:blink .28s ease}
 @keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
 @media(max-width:860px){.hero-eyes{min-height:clamp(200px,38vw,300px)}}
-@media(prefers-reduced-motion:reduce){.eye,.eye.blink{animation:none!important}.eyes{transition:none!important}}
+@media(max-width:700px){.pupil{transform:translate(calc(var(--mx,0) * 45%), calc(var(--my,0) * 45% + var(--scroll-eye,0) * 1%))}}
+@media(prefers-reduced-motion:reduce){.eye,.eye.blink{animation:none!important}.eyes{transition:none!important}.pupil{transition:none!important}}
 
 section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
 .s h2{font-weight:800;font-size:clamp(26px,3.6vw,42px)}
@@ -52,7 +54,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw)}
 .card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
-.card.eq .card-img-wrap img{width:auto;height:100%;max-width:100%;margin:0 auto;border-radius:14px}
+.card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
 .card h3{font-size:16px;padding:0 4px}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
 .card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:13px 18px;font-size:14px}
@@ -533,14 +535,31 @@ const CAL=[
 ];
 
 /* ===== ГЛАВНАЯ: карточки ===== */
+/* Раньше eqImg() задавал контейнеру маленькой карточки фиксированную высоту,
+   из-за чего вертикальное фото сжималось по ширине и по бокам появлялись белые
+   полосы. Теперь подгоняется max-width карточки так, чтобы вертикальное фото
+   по высоте совпало с горизонтальными. На мобилке (когда карточки в столбик)
+   функция ничего не делает — там всё и так хорошо. */
 function eqImg(){
  const cs=[...document.querySelectorAll('#cards .card')];
- cs.forEach(c=>{c.querySelector('.card-img-wrap').style.height='';c.classList.remove('eq')});
+ cs.forEach(c=>{
+  c.classList.remove('eq');
+  c.style.maxWidth='';
+  c.querySelector('.card-img-wrap').style.height='';
+ });
  const v=cs.find(c=>c.classList.contains('v')),others=cs.filter(c=>c!==v);
  if(!v||!others.length||others.some(c=>c.offsetTop!==v.offsetTop))return;
+ const im=v.querySelector('img');
+ if(!im||!im.naturalWidth||!im.naturalHeight)return;
  const h=Math.max(...others.map(c=>c.querySelector('img').offsetHeight));
  if(!h)return;
- v.querySelector('.card-img-wrap').style.height=h+'px';v.classList.add('eq')}
+ /* ширина, при которой вертикальное фото будет ровно высотой h */
+ const w=h*im.naturalWidth/im.naturalHeight;
+ /* .card имеет padding 8px с каждой стороны => +16px */
+ const pad=16;
+ v.style.maxWidth=Math.ceil(w+pad)+'px';
+ v.classList.add('eq');
+}
 addEventListener('resize',eqImg);
 function home(){
  $('cards').innerHTML='';
@@ -715,7 +734,7 @@ function setPhoto(k,f){
   if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
   if(HUG?im.naturalWidth<1200:need>1.5)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
-  if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.';
+  if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.'
   photoBtns();pick('p',k);place(k);refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
  im.src=url}
@@ -863,15 +882,33 @@ $('copyMail').onclick=async()=>{let ok=false;
  const eyes=document.getElementById('eyesGroup');
  if(!hero||!eyes)return;
  const pupils=[document.getElementById('pupilL'),document.getElementById('pupilR')];
- function move(e){
+ const mqMobile=window.matchMedia('(max-width:700px)');
+ function move(x,y){
+  eyes.style.setProperty('--mx',x);
+  eyes.style.setProperty('--my',y);
+  // на телефоне зрачки ходят сильнее, иначе почти незаметно
+  const amp=mqMobile.matches?45:32;
+  pupils.forEach(p=>{p.style.transform='translate('+(x*amp)+'%,'+(y*amp)+'%)'})}
+ function moveMouse(e){
   const r=hero.getBoundingClientRect();
   const x=clamp((e.clientX-(r.left+r.width/2))/(r.width/2),-1,1);
   const y=clamp((e.clientY-(r.top+r.height/2))/(r.height/2),-1,1);
-  eyes.style.setProperty('--mx',x);
-  eyes.style.setProperty('--my',y);
-  pupils.forEach(p=>{p.style.transform='translate('+(x*32)+'%,'+(y*32)+'%)'})}
- document.addEventListener('mousemove',move,{passive:true});
- addEventListener('scroll',()=>{hero.style.setProperty('--scroll',window.scrollY)},{passive:true});
+  move(x,y)}
+ function moveTouch(e){
+  const t=e.touches&&e.touches[0];if(!t)return;
+  moveMouse({clientX:t.clientX,clientY:t.clientY})}
+ document.addEventListener('mousemove',moveMouse,{passive:true});
+ document.addEventListener('touchmove',moveTouch,{passive:true});
+ /* скролл: параллакс блока + зрачки плавно опускаются вниз, пока листаешь hero.
+    Считаем прогресс так: 0 — hero в самом верху экрана, 1 — hero ушёл вверх на свою высоту. */
+ function onScroll(){
+  hero.style.setProperty('--scroll',window.scrollY);
+  const r=hero.getBoundingClientRect();
+  const p=clamp(-r.top/r.height,0,1); // 0..1
+  hero.style.setProperty('--scroll-eye',p*22); // до 22% вниз
+ }
+ addEventListener('scroll',onScroll,{passive:true});
+ onScroll();
  setInterval(()=>{document.querySelectorAll('.eye').forEach(e=>{e.classList.add('blink');setTimeout(()=>e.classList.remove('blink'),300)})},5000)})();
 
 home();route();addEventListener('hashchange',route);
