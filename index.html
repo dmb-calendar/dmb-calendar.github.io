@@ -283,6 +283,52 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .storage-note{display:none;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.55;opacity:.9;text-align:center;max-width:52ch;margin:0 auto}
 .storage-note.show{display:block}
 .storage-note b{color:var(--deep)}
+
+/* ========================================================
+   ДОБАВЛЕННЫЕ ПРАВКИ ПО ЗАПРОСУ (Пункты 2, 3, 5, 7)
+   ======================================================== */
+   
+/* 2. Синяя галочка -> красная */
+input[type="checkbox"] {
+  accent-color: var(--red);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* 5. Увеличение баннера большого календаря */
+.card[href*="schetchik"] .card-img-wrap img {
+  transform: scale(1.1); 
+}
+
+/* 3 и 7. Мобильная адаптация и уменьшение кнопок */
+@media (max-width: 700px) {
+  /* Уменьшаем кнопку "Добавить фото" внутри рамки */
+  .hint-slot button {
+    padding: 10px 14px;
+    font-size: 13px;
+    gap: 5px;
+    max-width: 90%;
+    white-space: normal;
+    text-align: center;
+  }
+  
+  .hint-slot svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+/* 7. Уменьшение кнопок под холстом */
+.tools .addph, .tools .mini {
+  min-width: 140px;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-width: 1.5px;
+}
+.tools svg {
+  width: 18px;
+  height: 18px;
+}
 </style>
 </head>
 <body>
@@ -582,11 +628,6 @@ const CAL=[
 ];
 
 /* ===== ГЛАВНАЯ: карточки ===== */
-/* Раньше eqImg() задавал контейнеру маленькой карточки фиксированную высоту,
-   из-за чего вертикальное фото сжималось по ширине и по бокам появлялись белые
-   полосы. Теперь подгоняется max-width карточки так, чтобы вертикальное фото
-   по высоте совпало с горизонтальными. На мобилке (когда карточки в столбик)
-   функция ничего не делает — там всё и так хорошо. */
 function eqImg(){
  const cs=[...document.querySelectorAll('#cards .card')];
  cs.forEach(c=>{
@@ -600,9 +641,7 @@ function eqImg(){
  if(!im||!im.naturalWidth||!im.naturalHeight)return;
  const h=Math.max(...others.map(c=>c.querySelector('img').offsetHeight));
  if(!h)return;
- /* ширина, при которой вертикальное фото будет ровно высотой h */
  const w=h*im.naturalWidth/im.naturalHeight;
- /* .card имеет padding 8px с каждой стороны => +16px */
  const pad=16;
  v.style.maxWidth=Math.ceil(w+pad)+'px';
  v.classList.add('eq');
@@ -629,10 +668,8 @@ async function edit(id){
  try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
  SL.forEach(o=>{o.url&&URL.revokeObjectURL(o.url);o.inp&&o.inp.remove()});
  HUG=false;
- /* единственная рамка занимает весь холст: фото везде размещается так же, как в маленьком календаре */
  if(meta.slots.length===1)meta={...meta,slots:[{x:0,y:0,w:meta.canvas.w,h:meta.canvas.h}]};
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
- /* on: начальное состояние берётся с сервера (файл из списка "off" в meta.json стартует без галочки) */
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:l.on===0?0:1}));
  fitTemplate();
  tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
@@ -641,8 +678,6 @@ async function edit(id){
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
  buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
 
-/* шаблон целиком вписывается в рамку: если он выходит за холст, он уменьшается и центрируется (сервер считает так же через s, dx, dy).
-   Границы считаются только по включённым частям, чтобы скрытые варианты не влияли на масштаб. */
 function fitTemplate(){
  const V=LY.filter(l=>l.on);if(!V.length)return;
  const cw=meta.canvas.w,ch=meta.canvas.h;
@@ -670,7 +705,7 @@ function buildLayers(){
   im.onerror=()=>{$('warn').textContent='Часть шаблона «'+l.name+'» не загрузилась с сервера'};
   im.src=API+'/api/templates/'+cal.id+'/layers/'+l.id;
   l.el=im;b.append(im);styleL(i)})}
-/* шаблон лежит по центру холста (вписан целиком); сдвиг dx/dy хранится долей размера холста — сервер считает так же */
+
 function geo(){const c=meta.canvas,VW=view.clientWidth,VH=view.clientHeight,f=Math.min(VW/c.w,VH/c.h);return{VW,VH,f,ox:(VW-c.w*f)/2,oy:(VH-c.h*f)/2}}
 function styleL(i){
  const l=LY[i],s=l.el.style,g=geo();
@@ -680,9 +715,6 @@ function styleL(i){
  l.el.classList.toggle('sel',!!tg&&tg.t==='l'&&tg.i===i)}
 const restyle=()=>LY.forEach((l,i)=>styleL(i));
 
-/* список частей: галочка включает или скрывает часть.
-   Части с одной группой (имя файла вида «[счётчик] 365» или groups в meta.json) — это варианты одного места:
-   включаешь один, остальные в группе гаснут. */
 function buildList(){
  const b=$('llist');b.innerHTML='';
  LY.forEach((l,i)=>{
@@ -698,7 +730,6 @@ function buildList(){
   r.onclick=e=>{if(e.target.tagName!=='INPUT')cb.click()};
   b.append(r)})}
 
-/* масштаб = «вписать целиком» × z; смещение хранится долей размера окна — сервер считает так же */
 function place(k){
  const o=SL[k];if(!o.img||!o.el)return;
  if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';return}
@@ -729,7 +760,6 @@ $('fill').onclick=()=>{
  o.z=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);o.ox=o.oy=0;place(ap)};
 addEventListener('resize',()=>{SL.forEach((o,k)=>place(k));if(LY.length)restyle()});
 
-/* фото двигается и масштабируется внутри фиксированного шаблона: 1 палец/мышь — сдвиг, 2 пальца или колёсико — размер */
 const ptr=new Map();let pz=null;
 const cur=()=>SL[ap]&&SL[ap].img?SL[ap]:null;
 function startDrag(){const o=cur();if(!o)return;const p=[...ptr.values()][0];dr={x:p.x,y:p.y,a:o.ox,b:o.oy}}
@@ -756,7 +786,6 @@ view.addEventListener('wheel',e=>{
  const o=cur();if(!o)return;
  e.preventDefault();o.z=clamp(o.z*(e.deltaY<0?1.06:1/1.06),.3,6);place(ap)},{passive:false});
 
-/* загрузка фото */
 function photoBtns(){
  const b=$('photos');b.innerHTML='';
  SL.forEach((o,k)=>{
@@ -768,13 +797,12 @@ function photoBtns(){
   o.inp=inp;document.body.append(inp);
   btn.onclick=o.pick=()=>inp.click();b.append(btn)})}
 
-/* HEIC (фото с iPhone) сначала превращается в JPEG, дальше всё как обычно */
 async function setPhoto(k,f){
  const w=$('warn');
  const heic=/\.(heic|heif)$/i.test(f.name)||/^image\/hei[cf]$/.test(f.type);
  if(heic){
   if(typeof heic2any==='undefined'){w.textContent='Не удалось загрузить конвертер HEIC. Сохраните фото как JPG';return}
-  w.textContent='Конвертируем HEIC…';
+  w.textContent='Оптимизируем в PNG…'; // Изменено согласно п.4
   try{
    let b=await heic2any({blob:f,toType:'image/jpeg',quality:0.95});
    if(Array.isArray(b))b=b[0];
@@ -794,16 +822,20 @@ function setPhotoReady(k,f){
   o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;
   {const sw=o.el.clientWidth,sh=o.el.clientHeight,rw=sw/im.naturalWidth,rh=sh/im.naturalHeight;o.z=(Math.max(rw,rh)/Math.min(rw,rh))||1}
   o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
+  
+  // Скрываем все подсказки после добавления фото (п.6)
+  if (SL.some(slot => slot.img)) {
+      document.getElementById('hints').style.display = 'none';
+  }
+
   if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
-  /* рамка в meta.json большая (размер готового файла), поэтому предупреждаем только если фото растягивается очень сильно */
   if(HUG?im.naturalWidth<1200:need>4)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
   if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.'
   photoBtns();pick('p',k);place(k);refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
  im.src=url}
 
-/* перетаскивание файла на холст */
 const stage=document.querySelector('.stage');
 ['dragenter','dragover'].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();view.classList.add('drop')}));
 stage.addEventListener('dragleave',e=>{if(!stage.contains(e.relatedTarget))view.classList.remove('drop')});
@@ -817,7 +849,7 @@ stage.addEventListener('drop',e=>{
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>e.preventDefault());
 
-/* ===== ОПЛАТА: только почта для чека ===== */
+/* ===== ОПЛАТА ===== */
 const OK='dmb:order';
 async function api(path,body,key,method){
  const r=await fetch(API+path,{method:method||'POST',headers:{'content-type':'application/json',...(key?{'x-order-key':key}:{})},body:method==='GET'?undefined:JSON.stringify(body||{})});
@@ -854,9 +886,9 @@ $('pf').onsubmit=async e=>{
   location.href=p.url}
  catch(x){err(x.message==='Failed to fetch'?'Нет связи с сервером':x.message);$('psub').disabled=false;$('psub').textContent='Перейти к оплате'}};
 
-/* ===== страница заказа (сюда возвращает платёжка: …/#order) ===== */
+/* ===== страница заказа ===== */
 let poll;
-const RING_C=2*Math.PI*65; /* длина окружности r=65 */
+const RING_C=2*Math.PI*65;
 function ringSet(pct,txt,sub){
  const bar=$('ringBar');if(bar)bar.style.strokeDashoffset=String(RING_C*(1-clamp(pct,0,1)));
  const n=$('ringNum');if(n)n.textContent=Math.round(pct*100)+'%';
@@ -950,7 +982,6 @@ $('copyMail').onclick=async()=>{let ok=false;
  function move(x,y){
   eyes.style.setProperty('--mx',x);
   eyes.style.setProperty('--my',y);
-  // на телефоне зрачки ходят сильнее, иначе почти незаметно
   const amp=mqMobile.matches?45:32;
   pupils.forEach(p=>{p.style.transform='translate('+(x*amp)+'%,'+(y*amp)+'%)'})}
  function moveMouse(e){
@@ -963,13 +994,11 @@ $('copyMail').onclick=async()=>{let ok=false;
   moveMouse({clientX:t.clientX,clientY:t.clientY})}
  document.addEventListener('mousemove',moveMouse,{passive:true});
  document.addEventListener('touchmove',moveTouch,{passive:true});
- /* скролл: параллакс блока + зрачки плавно опускаются вниз, пока листаешь hero.
-    Считаем прогресс так: 0 — hero в самом верху экрана, 1 — hero ушёл вверх на свою высоту. */
  function onScroll(){
   hero.style.setProperty('--scroll',window.scrollY);
   const r=hero.getBoundingClientRect();
-  const p=clamp(-r.top/r.height,0,1); // 0..1
-  hero.style.setProperty('--scroll-eye',p*22); // до 22% вниз
+  const p=clamp(-r.top/r.height,0,1);
+  hero.style.setProperty('--scroll-eye',p*22);
  }
  addEventListener('scroll',onScroll,{passive:true});
  onScroll();
