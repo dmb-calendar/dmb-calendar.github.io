@@ -1012,7 +1012,7 @@ function route(){const h=location.hash;
  if(h.startsWith('#edit-')){$('editor').style.display='block';edit(h.slice(6))}
  else if(h==='#order'){$('order').style.display='block';document.title='Заказ — ДМБ Календарь';orderPage();window.scrollTo(0,0)}
  else if(h==='#privacy'||h==='#offer'){
-  const p=h==='#privacy',t=p?'Политика конфиденциальности':'Публичная оферта';
+  const p=h==='#privacy',t=p?'Политика конфиденциальности':'Условия использования и публичная оферта';
   $('legal').style.display='block';$('pg-privacy').style.display=p?'block':'none';$('pg-offer').style.display=p?'none':'block';
   $('ltitle').textContent=t;document.title=t+' — ДМБ Календарь';window.scrollTo(0,0)}
  else{$('home').style.display='block';document.title='ДМБ Календарь — шаблоны и конструктор';eqImg()}}
