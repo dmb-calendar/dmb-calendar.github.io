@@ -193,7 +193,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 
 /* ===== РЕДАКТОР: холст, рамка для фото, части шаблона ===== */
 .view{position:relative;width:100%;aspect-ratio:var(--ar,4/5);background:#fff;overflow:hidden;border-radius:8px;touch-action:none;user-select:none}
-.slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab}
+.slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab;inset:0;border-radius:inherit;}
 .slot:not(.has){border:2px dashed var(--red);background:var(--paper);cursor:default}
 .slot.act{z-index:1}
 .slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
@@ -434,7 +434,7 @@ input[type="checkbox"] {
     <div class="steps" style="margin-top:28px">
       <div><h3>Выбери шаблон</h3><p>Просмотри готовые варианты ДМБ-Календарей, выбери понравившийся дизайн и используй его как основу для своего календаря!</p></div>
       <div><h3>Добавь фото и собери по-своему</h3><p>Загрузи свою фотографию, настрой оформление, добавь нужные элементы и убери всё лишнее. Создай календарь, который будет именно таким, как хочешь ты!</p></div>
-      <div><h3>Сохрани</h3><p>Когда закончишь с созданием работы, оплати и скачай готовый ДМБ Календарь в формате PNG для просмотра и в формате PDF для печати в высоком качестве! Файлы хранятся 1 день после оплаты.</p></div>
+      <div><h3>Сохрани</h3><p>Когда закончишь с созданием работы, оплати и скачай готовый ДМБ Календарь в формате PNG для просмотра и в формате PDF для печати в высоком качестве! Файлы хранятся день после оплаты.</p></div>
     </div>
   </section>
   <footer>
@@ -494,7 +494,7 @@ input[type="checkbox"] {
         </div>
         <p class="warn" id="warn" role="status"></p>
       </div>
-      <p class="hint">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере. Готовые файлы хранятся 1 день после оплаты.</p>
+      <p class="hint" id="hint-text">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере. Готовые файлы хранятся день после оплаты.</p>
     </div>
     <div class="panel empty" id="panel">
       <div class="box" id="lbox"><h3>Части шаблона (галочкой можно скрыть или выбрать вариант)</h3>
@@ -869,6 +869,7 @@ function setPhotoReady(k,f){
   
   if (SL.some(slot => slot.img)) {
       document.getElementById('hints').style.display = 'none';
+      document.getElementById('hint-text').style.display = 'none'; /* Скрываем текст подсказки */
   }
 
   if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
