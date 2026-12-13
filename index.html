@@ -761,18 +761,70 @@ const restyle=()=>LY.forEach((l,i)=>styleL(i));
 
 function buildList(){
  const b=$('llist');b.innerHTML='';
- LY.forEach((l,i)=>{
-  const r=document.createElement('div');r.className='lrow';
-  r.innerHTML='<input type="checkbox" aria-label="Показать"><span></span>';
-  const cb=r.firstChild;cb.checked=!!l.on;
-  r.querySelector('span').textContent=l.name;
-  if(l.group){const g=document.createElement('small');g.textContent=l.group;r.append(g)}
-  cb.onchange=()=>{
-   l.on=cb.checked?1:0;styleL(i);
-   if(l.on&&l.group)LY.forEach((m,j)=>{
-    if(j!==i&&m.group===l.group&&m.on){m.on=0;styleL(j);b.children[j].firstChild.checked=false}})};
-  r.onclick=e=>{if(e.target.tagName!=='INPUT')cb.click()};
-  b.append(r)})}
+ 
+ // Группируем слои: те, что с группами, и те, что без
+ const grouped = {};
+ LY.forEach((l,i) => {
+   if(l.group) {
+     if(!grouped[l.group]) grouped[l.group] = [];
+     grouped[l.group].push({l, i});
+   }
+ });
+
+ // Выводим обычные слои (без группы) - для них оставляем галочки
+ LY.forEach((l,i) => {
+   if(l.group) return; // их выведем отдельно
+   const r=document.createElement('div');r.className='lrow';
+   r.innerHTML='<input type="checkbox" aria-label="Показать"><span></span>';
+   const cb=r.firstChild;cb.checked=!!l.on;
+   r.querySelector('span').textContent=l.name;
+   cb.onchange=()=>{ l.on=cb.checked?1:0; styleL(i); };
+   r.onclick=e=>{if(e.target.tagName!=='INPUT')cb.click()};
+   b.append(r);
+ });
+
+ // Выводим сгруппированные элементы в виде кнопок-переключателей
+ Object.keys(grouped).forEach(gName => {
+   const groupBox = document.createElement('div');
+   groupBox.style.marginBottom = '12px';
+   groupBox.innerHTML = `<div style="font-size:12px;font-weight:bold;opacity:0.6;margin-bottom:6px">${gName}</div>`;
+   
+   const btnWrap = document.createElement('div');
+   btnWrap.style.display = 'flex';
+   btnWrap.style.gap = '8px';
+   btnWrap.style.flexWrap = 'wrap';
+
+   grouped[gName].forEach(({l, i}) => {
+     const btn = document.createElement('button');
+     btn.type = 'button';
+     btn.textContent = l.name;
+     btn.style.padding = '8px 16px';
+     btn.style.borderRadius = '8px';
+     btn.style.border = '1px solid var(--line)';
+     btn.style.background = l.on ? 'var(--red)' : '#fff';
+     btn.style.color = l.on ? '#fff' : 'var(--ink)';
+     btn.style.fontWeight = '600';
+     btn.style.fontSize = '13px';
+     
+     btn.onclick = () => {
+       // Включаем выбранный, выключаем остальные в этой группе
+       grouped[gName].forEach(({l: otherL, i: otherI}) => {
+         otherL.on = (otherL === l) ? 1 : 0;
+         styleL(otherI);
+         // Обновляем визуал кнопок
+         const otherBtn = btnWrap.children[grouped[gName].findIndex(x => x.l === otherL)];
+         if(otherBtn) {
+           otherBtn.style.background = otherL.on ? 'var(--red)' : '#fff';
+           otherBtn.style.color = otherL.on ? '#fff' : 'var(--ink)';
+         }
+       });
+     };
+     btnWrap.appendChild(btn);
+   });
+   groupBox.appendChild(btnWrap);
+   b.appendChild(groupBox);
+ });
+}
 
 function place(k){
  const o=SL[k];if(!o.img||!o.el)return;
