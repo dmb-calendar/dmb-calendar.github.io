@@ -90,7 +90,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 
 .card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:16px;white-space:nowrap}
 .card.v .btn{padding-left:8px;padding-right:8px;font-size:15px}
-.card .btn:hover{background:var(--gold);color:var(--ink)}
+.card .btn:hover{background:var(--deep);color:#fff}
 
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
@@ -167,7 +167,8 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 @media(prefers-reduced-motion:reduce){.discount-badge{animation:none}}
 
 /* ===== ИНДИВИДУАЛЬНЫЙ ЗАКАЗ ===== */
-.custom-order{margin:32px auto 0;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;box-shadow:0 18px 40px rgba(111,10,25,.18)}
+#shablony{--gap:clamp(36px,5vw,56px);padding-bottom:var(--gap)}
+.custom-order{margin:var(--gap,40px) auto 0;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;box-shadow:0 18px 40px rgba(111,10,25,.18)}
 .custom-txt h3{font-size:clamp(17px,2.2vw,21px);margin:0 0 4px}
 .custom-txt p{margin:0;opacity:.85;font-size:14.5px}
 .custom-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:12px;background:var(--gold);color:var(--ink);font:800 15px var(--b);text-decoration:none;transition:background .2s,transform .15s}
