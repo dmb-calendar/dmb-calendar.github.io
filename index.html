@@ -57,7 +57,22 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
-.card h3{font-size:16px;padding:0 4px}
+
+/* заголовок карточки + стикер скидки рядом */
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 4px}
+.card h3{font-size:16px;padding:0;flex:1;min-width:0}
+.card-disc{
+  flex:none;
+  padding:4px 10px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--red),var(--deep));
+  color:#fff;
+  font:800 11px var(--b);
+  letter-spacing:.3px;
+  box-shadow:0 4px 12px rgba(111,10,25,.25);
+  white-space:nowrap;
+  margin-top:1px;
+}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
 .card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:13px 18px;font-size:14px;white-space:nowrap}
 .card.v .btn{padding-left:10px;padding-right:10px;font-size:13px}
@@ -65,7 +80,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
 
-/* ===== СКИДКА 25% НА ГЛАВНОЙ ===== */
+/* ===== СКИДКА 25% В HERO (прыгающая) ===== */
 .discount-badge{
   display:inline-flex;
   align-items:center;
@@ -78,31 +93,18 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
   font:800 14px var(--b);
   letter-spacing:.3px;
   box-shadow:0 8px 24px rgba(245,196,81,.35);
-  animation:discPulse 2.4s ease-in-out infinite;
+  animation:discJump 1.8s ease-in-out infinite;
+  transform-origin:center;
+  will-change:transform;
 }
 .discount-badge svg{width:20px;height:20px;flex:none}
 .discount-badge b{font-family:var(--f);font-size:16px}
-@keyframes discPulse{
-  0%,100%{box-shadow:0 8px 24px rgba(245,196,81,.35)}
-  50%{box-shadow:0 8px 34px rgba(245,196,81,.65)}
+@keyframes discJump{
+  0%,100%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}
+  40%{transform:translateY(-10px) scale(1.04);box-shadow:0 14px 34px rgba(245,196,81,.55)}
+  60%{transform:translateY(-6px) scale(1.02);box-shadow:0 12px 30px rgba(245,196,81,.45)}
 }
 @media(prefers-reduced-motion:reduce){.discount-badge{animation:none}}
-
-.card-disc{
-  position:absolute;
-  top:14px;
-  right:14px;
-  z-index:2;
-  padding:6px 12px;
-  border-radius:999px;
-  background:linear-gradient(135deg,var(--red),var(--deep));
-  color:#fff;
-  font:800 12px var(--b);
-  letter-spacing:.4px;
-  box-shadow:0 6px 16px rgba(111,10,25,.35);
-  pointer-events:none;
-}
-.card-disc b{color:var(--gold)}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:8px;counter-reset:n}
 .steps div{border-top:3px solid var(--red);padding-top:16px}
@@ -735,7 +737,7 @@ function home(){
  $('cards').innerHTML='';
  CAL.forEach(c=>{
   const d=document.createElement('article');d.className='card'+(c.v?' v':'');
-  d.innerHTML='<div class="card-disc">−25%</div><div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><a class="btn" href="#edit-'+c.id+'"><s style="opacity:.55;font-weight:600;margin-right:6px">'+Math.round(c.price/0.75)+' ₽</s>ДМБ Календарь за '+c.price+' ₽</a>';
+  d.innerHTML='<div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div><div class="card-head"><h3>'+c.name+'</h3><span class="card-disc">−25%</span></div><p>'+c.desc+'</p><a class="btn" href="#edit-'+c.id+'">ДМБ Календарь за '+c.price+' ₽</a>';
   $('cards').append(d);d.querySelector('img').addEventListener('load',eqImg)});
  eqImg()}
 
