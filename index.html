@@ -52,11 +52,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .cards{display:flex;flex-wrap:wrap;justify-content:flex-start!important;align-items:stretch;gap:26px}
 .card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s;position:relative}
 .card.v{flex:0 1 270px}
-.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative}
-.card-img-wrap::after{content:"";position:absolute;inset:0;background:rgba(43,10,16,.0);transition:background .2s;pointer-events:none;border-radius:14px}
-.card-img-wrap:hover::after{background:rgba(43,10,16,.18)}
-.card-img-wrap::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center/44px no-repeat;opacity:.85;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transform:scale(.9);transition:transform .2s,opacity .2s;opacity:0}
-.card-img-wrap:hover::before{opacity:1;transform:scale(1)}
+.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
@@ -508,7 +504,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
         </div>
         <p class="warn" id="warn" role="status"></p>
       </div>
-      <p class="hint" id="hint-text">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено с водяным знаком, готовый файл будет в полном размере. Готовые файлы хранятся день после оплаты.</p>
+      <p class="hint" id="hint-text">Нажми «Добавить фото» или перетащи файл на холст. Шаблон зафиксирован, двигай само фото внутри него пальцем или мышью. Размер фото меняется колёсиком мыши или щипком двумя пальцами. Превью уменьшено и с водяным знаком, готовый файл будет в полном размере. Готовые файлы хранятся день после оплаты.</p>
     </div>
     <div class="panel empty" id="panel">
       <div class="box" id="lbox"><h3>Части шаблона (галочкой можно скрыть или выбрать вариант)</h3>
