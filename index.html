@@ -52,40 +52,45 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .cards{display:flex;flex-wrap:wrap;justify-content:flex-start!important;align-items:stretch;gap:26px}
 .card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s;position:relative}
 .card.v{flex:0 1 270px}
-.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden;position:relative}
+.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
 
-/* стикер −25% на картинке (как было) */
-.card-disc{
-  position:absolute;
-  top:14px;
-  right:14px;
-  z-index:2;
-  padding:6px 12px;
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 4px}
+.card h3{font-size:16px;padding:0;flex:1;min-width:0}
+.card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
+
+/* строка над кнопкой: старая цена + стикер −25% */
+.card-deal{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 4px;
+  margin-bottom:-6px;
+}
+.deal-old{
+  font-weight:700;
+  font-size:14px;
+  color:var(--red);
+  text-decoration:line-through;
+  opacity:.75;
+}
+.deal-off{
+  padding:4px 10px;
   border-radius:999px;
   background:linear-gradient(135deg,var(--red),var(--deep));
   color:#fff;
   font:800 12px var(--b);
-  letter-spacing:.4px;
-  box-shadow:0 6px 16px rgba(111,10,25,.35);
-  pointer-events:none;
+  letter-spacing:.3px;
+  box-shadow:0 4px 12px rgba(111,10,25,.25);
+  white-space:nowrap;
 }
-.card-disc b{color:var(--gold)}
 
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 4px}
-.card h3{font-size:16px;padding:0;flex:1;min-width:0}
-.card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
-.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:15px;white-space:nowrap}
-.card.v .btn{padding-left:8px;padding-right:8px;font-size:14px}
+.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:16px;white-space:nowrap}
+.card.v .btn{padding-left:8px;padding-right:8px;font-size:15px}
 .card .btn:hover{background:var(--ink);color:#fff}
-
-/* цена: старая зачёркнута + действующая, крупнее */
-.btn-price{display:inline-flex;align-items:baseline;gap:9px;justify-content:center;flex-wrap:wrap}
-.btn-old{font-weight:600;font-size:.8em;opacity:.7;text-decoration:line-through;color:rgba(255,255,255,.85)}
-.card .btn:hover .btn-old{color:rgba(255,255,255,.9)}
-.btn-now{font-weight:800;font-size:1.12em}
 
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
@@ -622,13 +627,16 @@ const API='https://dmbcalendar.duckdns.org';
 
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-/* Карточки на главной. Цены пересчитаны под честные 25%:
-   400 -> 300, 600 -> 450, 800 -> 600.
-   oldPrice — только для витрины, сервер всё равно берёт свою цену. */
+/* Цены: действующие 299 / 499 / 699.
+   Старые подобраны под ровные −25%:
+     400 * 0.75 ≈ 300 → берём 299 (≈25%)
+     665 * 0.75 ≈ 499 (25%)
+     930 * 0.75 ≈ 698 → берём 699 (≈25%)
+   Старые цены — только для витрины, сервер берёт свою цену. */
 const CAL=[
- {id:'klassika',name:'Маленький ДМБ календарь',desc:'Самые важные моменты всегда перед глазами. Компактный шаблон с вертикальной фотографией поможет каждый день отмечать путь к долгожданной встрече',price:300,oldPrice:400,img:'parts/banner1.png',v:1},
- {id:'schetchik',name:'Большой ДМБ календарь',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',price:450,oldPrice:600,img:'parts/banner2.png'},
- {id:'mesyac',name:'ДМБ календарь из двух фото',desc:'Максимум воспоминаний в одном шаблоне. Используйте сразу две фотографии для создания более личного и эмоционального календаря. Подходит для пар, которые хотят объединить лучшие моменты и красиво отслеживать путь до дембеля',price:600,oldPrice:800,img:'parts/banner3.png'}
+ {id:'klassika',name:'Маленький ДМБ календарь',desc:'Самые важные моменты всегда перед глазами. Компактный шаблон с вертикальной фотографией поможет каждый день отмечать путь к долгожданной встрече',price:299,oldPrice:400,img:'parts/banner1.png',v:1},
+ {id:'schetchik',name:'Большой ДМБ календарь',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',price:499,oldPrice:665,img:'parts/banner2.png'},
+ {id:'mesyac',name:'ДМБ календарь из двух фото',desc:'Максимум воспоминаний в одном шаблоне. Используйте сразу две фотографии для создания более личного и эмоционального календаря. Подходит для пар, которые хотят объединить лучшие моменты и красиво отслеживать путь до дембеля',price:699,oldPrice:930,img:'parts/banner3.png'}
 ];
 
 /* ===== ГЛАВНАЯ: карточки ===== */
@@ -655,8 +663,12 @@ function home(){
  $('cards').innerHTML='';
  CAL.forEach(c=>{
   const d=document.createElement('article');d.className='card'+(c.v?' v':'');
-  const oldHtml=c.oldPrice?'<span class="btn-old">'+c.oldPrice+' ₽</span>':'';
-  d.innerHTML='<div class="card-img-wrap"><span class="card-disc">−25%</span><img alt="'+c.name+'" src="'+c.img+'"></div><div class="card-head"><h3>'+c.name+'</h3></div><p>'+c.desc+'</p><a class="btn" href="#edit-'+c.id+'"><span class="btn-price">'+oldHtml+'<span class="btn-now">'+c.price+' ₽</span></span></a>';
+  d.innerHTML=
+    '<div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div>'+
+    '<div class="card-head"><h3>'+c.name+'</h3></div>'+
+    '<p>'+c.desc+'</p>'+
+    '<div class="card-deal"><span class="deal-old">'+c.oldPrice+' ₽</span><span class="deal-off">−25%</span></div>'+
+    '<a class="btn" href="#edit-'+c.id+'">'+c.price+' ₽</a>';
   $('cards').append(d);d.querySelector('img').addEventListener('load',eqImg)});
  eqImg()}
 
