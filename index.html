@@ -52,7 +52,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .cards{display:flex;flex-wrap:wrap;justify-content:flex-start!important;align-items:stretch;gap:26px}
 .card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s;position:relative}
 .card.v{flex:0 1 270px}
-.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
+.card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
@@ -61,12 +61,12 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .card h3{font-size:16px;padding:0;flex:1;min-width:0}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
 
-/* строка над кнопкой: старая цена + стикер −25% */
+/* строка над кнопкой: старая цена + стикер −25% ПО ЦЕНТРУ */
 .card-deal{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:8px;
+  justify-content:center;
+  gap:10px;
   padding:0 4px;
   margin-bottom:-6px;
 }
@@ -95,7 +95,50 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
 
-/* ===== СКИДКА 25% В HERO (прыгает раз в ~5 секунд) ===== */
+/* ===== ЛАЙТБОКС ===== */
+#lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  background:rgba(43,10,16,.86);
+  backdrop-filter:blur(5px);
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+#lightbox.show{display:flex}
+#lightbox img{
+  max-width:min(92vw,1200px);
+  max-height:88vh;
+  width:auto;
+  height:auto;
+  border-radius:16px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  background:#fff;
+}
+#lightbox .lb-close{
+  position:absolute;
+  top:16px;
+  right:16px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:0;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  font-size:20px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .15s;
+}
+#lightbox .lb-close:hover{background:rgba(255,255,255,.3)}
+@media(max-width:600px){#lightbox{padding:12px}#lightbox img{max-height:80vh}}
+
+/* ===== СКИДКА 25% В HERO (первый прыжок через 3с, потом раз в 5с) ===== */
 .discount-badge{
   display:inline-flex;
   align-items:center;
@@ -108,7 +151,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
   font:800 14px var(--b);
   letter-spacing:.3px;
   box-shadow:0 8px 24px rgba(245,196,81,.35);
-  animation:discJump 5s ease-in-out infinite;
+  animation:discJump 5s ease-in-out 3s infinite;
   transform-origin:center;
   will-change:transform;
 }
@@ -619,6 +662,12 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
   </article>
 </div>
 
+<!-- лайтбокс для просмотра картинок карточек -->
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="Закрыть">✕</button>
+  <img id="lbImg" alt="">
+</div>
+
 <!-- конвертер HEIC (фото с iPhone) в JPEG прямо в браузере -->
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
@@ -627,17 +676,32 @@ const API='https://dmbcalendar.duckdns.org';
 
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-/* Цены: действующие 299 / 499 / 699.
-   Старые подобраны под ровные −25%:
-     400 * 0.75 ≈ 300 → берём 299 (≈25%)
-     665 * 0.75 ≈ 499 (25%)
-     930 * 0.75 ≈ 698 → берём 699 (≈25%)
-   Старые цены — только для витрины, сервер берёт свою цену. */
+/* Цены: действующие 299 / 499 / 699. Старые подобраны под ровные −25%. */
 const CAL=[
  {id:'klassika',name:'Маленький ДМБ календарь',desc:'Самые важные моменты всегда перед глазами. Компактный шаблон с вертикальной фотографией поможет каждый день отмечать путь к долгожданной встрече',price:299,oldPrice:400,img:'parts/banner1.png',v:1},
  {id:'schetchik',name:'Большой ДМБ календарь',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',price:499,oldPrice:665,img:'parts/banner2.png'},
  {id:'mesyac',name:'ДМБ календарь из двух фото',desc:'Максимум воспоминаний в одном шаблоне. Используйте сразу две фотографии для создания более личного и эмоционального календаря. Подходит для пар, которые хотят объединить лучшие моменты и красиво отслеживать путь до дембеля',price:699,oldPrice:930,img:'parts/banner3.png'}
 ];
+
+/* ===== ЛАЙТБОКС ===== */
+function openLightbox(src,alt){
+ const lb=$('lightbox'),im=$('lbImg');
+ im.src=src;im.alt=alt||'';
+ lb.classList.add('show');lb.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+ const lb=$('lightbox'),im=$('lbImg');
+ lb.classList.remove('show');lb.setAttribute('aria-hidden','true');
+ im.removeAttribute('src');
+ document.body.style.overflow='';
+}
+$('lightbox').addEventListener('click',e=>{
+ if(e.target===$('lightbox')||e.target.classList.contains('lb-close'))closeLightbox();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('lightbox').classList.contains('show'))closeLightbox();
+});
 
 /* ===== ГЛАВНАЯ: карточки ===== */
 function eqImg(){
@@ -669,6 +733,8 @@ function home(){
     '<p>'+c.desc+'</p>'+
     '<div class="card-deal"><span class="deal-old">'+c.oldPrice+' ₽</span><span class="deal-off">−25%</span></div>'+
     '<a class="btn" href="#edit-'+c.id+'">'+c.price+' ₽</a>';
+  const imgWrap=d.querySelector('.card-img-wrap');
+  imgWrap.onclick=()=>openLightbox(c.img,c.name);
   $('cards').append(d);d.querySelector('img').addEventListener('load',eqImg)});
  eqImg()}
 
