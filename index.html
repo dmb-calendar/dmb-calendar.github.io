@@ -51,7 +51,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 
 /* ===== КАРТОЧКИ ШАБЛОНОВ (выровнены влево) ===== */
 .cards{display:flex;flex-wrap:wrap;justify-content:flex-start!important;align-items:stretch;gap:26px}
-.card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.card{flex:0 1 410px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s;position:relative}
 .card.v{flex:0 1 270px}
 .card-img-wrap{width:100%;height:auto;flex:0 0 auto;display:block;background:#fff;border-radius:14px;overflow:hidden}
 .card img{display:block;width:100%;height:auto;border-radius:14px;clip-path:inset(0 round 14px)}
@@ -64,6 +64,45 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .card .btn:hover{background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
+
+/* ===== СКИДКА 25% НА ГЛАВНОЙ ===== */
+.discount-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 22px;
+  padding:10px 20px 10px 14px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),#ffe08a);
+  color:var(--deep);
+  font:800 14px var(--b);
+  letter-spacing:.3px;
+  box-shadow:0 8px 24px rgba(245,196,81,.35);
+  animation:discPulse 2.4s ease-in-out infinite;
+}
+.discount-badge svg{width:20px;height:20px;flex:none}
+.discount-badge b{font-family:var(--f);font-size:16px}
+@keyframes discPulse{
+  0%,100%{box-shadow:0 8px 24px rgba(245,196,81,.35)}
+  50%{box-shadow:0 8px 34px rgba(245,196,81,.65)}
+}
+@media(prefers-reduced-motion:reduce){.discount-badge{animation:none}}
+
+.card-disc{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:2;
+  padding:6px 12px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--red),var(--deep));
+  color:#fff;
+  font:800 12px var(--b);
+  letter-spacing:.4px;
+  box-shadow:0 6px 16px rgba(111,10,25,.35);
+  pointer-events:none;
+}
+.card-disc b{color:var(--gold)}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:8px;counter-reset:n}
 .steps div{border-top:3px solid var(--red);padding-top:16px}
@@ -410,6 +449,10 @@ input[type="checkbox"] {
   </nav>
   <header class="hero">
     <div>
+      <div class="discount-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        Скидка <b>25%</b> на все календари
+      </div>
       <h1>Календарь до дембеля, который ты собираешь сам</h1>
       <p>Выбери готовый шаблон, редактируй его части как удобно тебе и получи готовую работу</p>
       <div class="hero-actions">
@@ -591,13 +634,10 @@ input[type="checkbox"] {
     <h3>6. Меры защиты данных</h3>
     <p>Мы используем шифрованное соединение (HTTPS), ограничиваем доступ к персональным данным и применяем организационные и технические меры для защиты информации от неправомерного доступа, изменения или уничтожения.</p>
 
-    <h3>7. Ваши права</h3>
-    <p>Вы вправе запросить информацию о том, какие ваши данные обрабатываются, потребовать их уточнения, блокирования или удаления, а также отозвать своё согласие на обработку. Для реализации любого из этих прав отправьте запрос на адрес: ourdembel@gmail.com.</p>
-
-    <h3>8. Файлы cookie и локальное хранилище</h3>
+    <h3>7. Файлы cookie и локальное хранилище</h3>
     <p>Сайт сохраняет идентификатор вашего заказа в локальном хранилище браузера, чтобы вы могли вернуться на страницу заказа, не оформляя его заново. Вы можете в любой момент очистить эти данные через настройки браузера.</p>
 
-    <h3>9. Изменения настоящей Политики</h3>
+    <h3>8. Изменения настоящей Политики</h3>
     <p>Оператор вправе вносить изменения в настоящую Политику. Новая редакция вступает в силу с момента её публикации на этой странице. Актуальная дата редакции всегда указывается в начале документа.</p>
   </article>
 
@@ -695,7 +735,7 @@ function home(){
  $('cards').innerHTML='';
  CAL.forEach(c=>{
   const d=document.createElement('article');d.className='card'+(c.v?' v':'');
-  d.innerHTML='<div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><a class="btn" href="#edit-'+c.id+'">ДМБ Календарь за '+c.price+' ₽</a>';
+  d.innerHTML='<div class="card-disc">−25%</div><div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><a class="btn" href="#edit-'+c.id+'"><s style="opacity:.55;font-weight:600;margin-right:6px">'+Math.round(c.price/0.75)+' ₽</s>ДМБ Календарь за '+c.price+' ₽</a>';
   $('cards').append(d);d.querySelector('img').addEventListener('load',eqImg)});
  eqImg()}
 
