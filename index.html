@@ -19,7 +19,8 @@ a{color:inherit}
 button{font:600 15px var(--b);cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,5vw);background:rgba(145,11,31,.94);backdrop-filter:blur(8px);color:#fff}
-.logo{font:800 17px var(--f);text-decoration:none;letter-spacing:.5px}
+.logo{font:800 17px var(--f);text-decoration:none;letter-spacing:.5px;display:inline-flex;align-items:center;gap:8px}
+.logo svg{flex:none}
 .logo b{color:var(--gold)}
 .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .hero{background:repeating-linear-gradient(115deg,rgba(0,0,0,.07) 0 46px,transparent 46px 120px),linear-gradient(135deg,var(--red),var(--deep));color:#fff;padding:clamp(40px,8vw,96px) max(20px,5vw);display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;overflow:hidden}
@@ -385,7 +386,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 <body>
 <div id="home">
   <nav class="nav">
-    <a class="logo" href="#">ДМБ<b>Календарь</b></a>
+    <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#C8102E"/><polygon fill="#F5C451" stroke="#6F0A19" stroke-width="1.5" points="32,14 37,27.1 51,27.8 40.1,36.6 43.8,50.2 32,42.5 20.2,50.2 23.9,36.6 13,27.8 27,27.1"/></svg>ДМБ<b>Календарь</b></a>
     <div class="nav-right">
       <div class="tg-dropdown-wrap">
         <button class="tg-btn" id="desktopTgToggle" type="button" aria-expanded="false" aria-controls="desktopTgLinks">
