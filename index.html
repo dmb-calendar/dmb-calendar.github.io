@@ -339,7 +339,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .prevbox{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(111,10,25,.12)}
 .prevbox.show{display:block}
 .prevbox img{display:none;width:100%;height:auto;border-radius:8px}
-.prevbox img.ok{display:block}
+.prevbox img.ok{display:block;cursor:zoom-in}
 .prevph{padding:60px 16px;text-align:center;font-weight:600;background:var(--paper);border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--deep)}
 .spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--red);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -354,17 +354,15 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .bigspin .spin{width:68px;height:68px;border-width:7px}
 #psub:disabled::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite;vertical-align:-3px}
 
-/* ===== КОЛЬЦО ЗАГРУЗКИ ===== */
-.ring-wrap{display:none;flex-direction:column;align-items:center;gap:16px;padding:8px 0 4px}
-.ring-wrap.show{display:flex}
-.ring{position:relative;width:148px;height:148px;flex:none}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .track{fill:none;stroke:var(--line);stroke-width:9}
-.ring .bar{fill:none;stroke:url(#ringGrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset .7s ease}
-.ring .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
-.ring .ring-num{font:800 30px var(--f);color:var(--deep);line-height:1}
-.ring .ring-sub{font:600 12px var(--b);opacity:.6}
-.ring-txt{font-size:15px;font-weight:600;text-align:center;opacity:.8;max-width:42ch;margin:0}
+/* ===== ПОЛОСКА СБОРКИ ===== */
+.prog{display:none;flex-direction:column;gap:8px}
+.prog.show{display:flex}
+.prog-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.prog-txt{font-size:15px;font-weight:600;opacity:.8}
+.prog-num{font:800 18px var(--f);color:var(--deep);flex:none}
+.prog-track{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--deep));transition:width .7s ease}
+.prog-sub{font-size:12px;font-weight:600;opacity:.6}
 .storage-note{display:none;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.55;opacity:.9;text-align:center;max-width:52ch;margin:0 auto}
 .storage-note.show{display:block}
 .storage-note b{color:var(--deep)}
@@ -532,27 +530,13 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 <div id="order">
   <div class="bar"><div class="bar-in"><h2>Ваш заказ</h2></div></div>
   <div class="ord">
-    <div class="ring-wrap show" id="ringWrap" aria-hidden="false">
-      <div class="ring">
-        <svg viewBox="0 0 160 160" aria-hidden="true">
-          <defs>
-            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#C8102E"/>
-              <stop offset="100%" stop-color="#6F0A19"/>
-            </linearGradient>
-          </defs>
-          <circle class="track" cx="80" cy="80" r="65"/>
-          <circle class="bar" id="ringBar" cx="80" cy="80" r="65"/>
-        </svg>
-        <div class="ring-center">
-          <span class="ring-num" id="ringNum">0%</span>
-          <span class="ring-sub" id="ringSub">сборка</span>
-        </div>
-      </div>
-      <p class="ring-txt" id="ringTxt">Готовим ваш календарь в размере А1…</p>
+    <div class="prevbox" id="prevbox"><div class="prevph" id="prevph"><span class="spin"></span>Готовим превью вашего календаря…</div><img id="previmg" alt="Ваш готовый календарь" title="Нажмите, чтобы открыть на весь экран"></div>
+    <div class="prog show" id="ringWrap">
+      <div class="prog-head"><span class="prog-txt" id="ringTxt">Готовим ваш календарь в размере А1…</span><b class="prog-num" id="ringNum">0%</b></div>
+      <div class="prog-track"><i id="ringBar"></i></div>
+      <span class="prog-sub" id="ringSub">сборка</span>
     </div>
     <p id="ostat"></p>
-    <div class="prevbox" id="prevbox"><div class="prevph" id="prevph"><span class="spin"></span>Собираем превью вашего календаря…</div><img id="previmg" alt="Ваш готовый календарь"></div>
     <div class="acts" id="oacts" style="display:none"><a class="btn" id="odl-png">Скачать PNG</a><a class="btn" id="odl-pdf">Скачать PDF для печати</a></div>
     <p class="storage-note" id="storageNote"></p>
   </div>
@@ -984,8 +968,13 @@ function upload(id,key,k,file,cb){
   x.onload=()=>{if(x.status<300)return res();let m='Ошибка загрузки';try{m=JSON.parse(x.responseText).error||m}catch(e){}rej(new Error(m))};
   x.onerror=()=>rej(new Error('Нет связи с сервером'));
   x.send(file)})}
+function payBlock(){
+ if(!SL.length||SL.some(o=>!o.file))return SL.length>1?'Добавьте фото в обе ячейки':'Сначала добавьте фото';
+ if(!LY.length)return 'Части шаблона не загрузились. Обновите страницу';
+ if(!LY.some(l=>l.on))return 'Включите хотя бы одну часть шаблона';
+ return ''}
 $('pay').onclick=()=>{
- if(SL.some(o=>!o.file)){$('warn').textContent=SL.length>1?'Добавьте фото в обе ячейки':'Сначала добавьте фото';return}
+ const pb=payBlock();if(pb){$('warn').textContent=pb;return}
  $('pf').reset();$('perr').textContent='';$('psub').disabled=false;$('psub').textContent='Перейти к оплате';
  $('payov').classList.add('show');setTimeout(()=>$('pem').focus(),100)};
 const closePay=()=>$('payov').classList.remove('show');
@@ -995,6 +984,7 @@ $('pf').onsubmit=async e=>{
  e.preventDefault();const err=t=>$('perr').textContent=t,em=$('pem').value.trim().toLowerCase();
  if(!/^\S+@\S+\.\S+$/.test(em))return err('Введите корректную почту');
  if(!$('pok').checked)return err('Нужно принять оферту');
+ const pb=payBlock();if(pb)return err(pb);
  err('');$('psub').disabled=true;
  try{
   const o=await api('/api/orders',{template:cal.id,email:em,
@@ -1010,10 +1000,10 @@ $('pf').onsubmit=async e=>{
 
 /* ===== страница заказа ===== */
 let poll;
-const RING_C=2*Math.PI*65;
 function ringSet(pct,txt,sub){
- const bar=$('ringBar');if(bar)bar.style.strokeDashoffset=String(RING_C*(1-clamp(pct,0,1)));
- const n=$('ringNum');if(n)n.textContent=Math.round(pct*100)+'%';
+ const p=clamp(pct,0,1);
+ const bar=$('ringBar');if(bar)bar.style.width=(p*100)+'%';
+ const n=$('ringNum');if(n)n.textContent=Math.round(p*100)+'%';
  if(sub!=null){const s=$('ringSub');if(s)s.textContent=sub}
  if(txt!=null){const t=$('ringTxt');if(t)t.textContent=txt}}
 function ringShow(show){const w=$('ringWrap');if(w)w.classList.toggle('show',!!show)}
@@ -1023,11 +1013,13 @@ function orderPage(){
  const st=$('ostat'),acts=$('oacts'),note=$('storageNote');acts.style.display='none';
  clearInterval(poll);
  $('prevbox').classList.remove('show');$('previmg').classList.remove('ok');$('previmg').removeAttribute('src');$('prevph').style.display='';
- $('prevph').innerHTML='<span class="spin"></span>Собираем превью вашего календаря…';
+ $('prevph').innerHTML='<span class="spin"></span>Готовим превью вашего календаря…';
+ $('previmg').onclick=()=>{const u=$('previmg').getAttribute('src');if(u)openLightbox(u,'Ваш календарь')};
  note.classList.remove('show');note.innerHTML='';
  ringShow(true);ringSet(0,'Готовим ваш календарь в размере А1…','сборка');
  if(!o){ringShow(false);st.textContent='Заказ не найден в этом браузере. Напишите нам на ourdembel@gmail.com, укажите почту из чека.';return}
  const base=API+'/api/orders/'+o.id,k='?key='+encodeURIComponent(o.key);
+ $('prevbox').classList.add('show');
  $('odl-png').href=base+'/file/png'+k;$('odl-pdf').href=base+'/file/pdf'+k;
  const tick=async()=>{
   try{const d=await api('/api/orders/'+o.id,null,o.key,'GET');
@@ -1039,7 +1031,7 @@ function orderPage(){
      pi.src=base+'/preview'+k}
     const n=d.done||0;
     if(d.failed){
-     ringShow(false);st.textContent='Не удалось собрать файлы. Обновите страницу, чтобы попробовать ещё раз, или напишите нам на ourdembel@gmail.com.';clearInterval(poll)}
+     ringShow(false);if(!pi.classList.contains('ok'))$('prevbox').classList.remove('show');st.textContent='Не удалось собрать файлы. Обновите страницу, чтобы попробовать ещё раз, или напишите нам на ourdembel@gmail.com.';clearInterval(poll)}
     else if(d.ready){
      ringSet(1,'Ваш календарь готов','готово');
      setTimeout(()=>ringShow(false),400);
