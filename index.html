@@ -57,16 +57,28 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .card.eq .card-img-wrap{background:transparent;overflow:visible}
 .card.eq .card-img-wrap img{width:100%;height:auto;margin:0 auto;border-radius:14px}
 
+/* заголовок + стикер −25% справа вверху блока описания */
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 4px}
 .card h3{font-size:16px;padding:0;flex:1;min-width:0}
+.card-disc{
+  flex:none;
+  padding:4px 10px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--red),var(--deep));
+  color:#fff;
+  font:800 11px var(--b);
+  letter-spacing:.3px;
+  box-shadow:0 4px 12px rgba(111,10,25,.25);
+  white-space:nowrap;
+  margin-top:1px;
+}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
 
-/* строка над кнопкой: старая цена + стикер −25% ПО ЦЕНТРУ */
+/* старая цена по центру над кнопкой */
 .card-deal{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
   padding:0 4px;
   margin-bottom:-6px;
 }
@@ -76,16 +88,6 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
   color:var(--red);
   text-decoration:line-through;
   opacity:.75;
-}
-.deal-off{
-  padding:4px 10px;
-  border-radius:999px;
-  background:linear-gradient(135deg,var(--red),var(--deep));
-  color:#fff;
-  font:800 12px var(--b);
-  letter-spacing:.3px;
-  box-shadow:0 4px 12px rgba(111,10,25,.25);
-  white-space:nowrap;
 }
 
 .card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:16px;white-space:nowrap}
@@ -729,9 +731,9 @@ function home(){
   const d=document.createElement('article');d.className='card'+(c.v?' v':'');
   d.innerHTML=
     '<div class="card-img-wrap"><img alt="'+c.name+'" src="'+c.img+'"></div>'+
-    '<div class="card-head"><h3>'+c.name+'</h3></div>'+
+    '<div class="card-head"><h3>'+c.name+'</h3><span class="card-disc">−25%</span></div>'+
     '<p>'+c.desc+'</p>'+
-    '<div class="card-deal"><span class="deal-old">'+c.oldPrice+' ₽</span><span class="deal-off">−25%</span></div>'+
+    '<div class="card-deal"><span class="deal-old">'+c.oldPrice+' ₽</span></div>'+
     '<a class="btn" href="#edit-'+c.id+'">'+c.price+' ₽</a>';
   const imgWrap=d.querySelector('.card-img-wrap');
   imgWrap.onclick=()=>openLightbox(c.img,c.name);
