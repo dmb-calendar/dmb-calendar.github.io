@@ -370,10 +370,12 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 .slot{border-radius:0}
 .slot:not(.has){border-radius:0}
 
-/* ИЗМЕНЕНО: мягкий шов в превью редактора для двойного фото — от центра в обе стороны */
-.slot[data-fade="r"] img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 12%);mask-image:linear-gradient(to left,transparent 0,#000 12%)}
-.slot[data-fade="l"] img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%);mask-image:linear-gradient(to right,transparent 0,#000 12%)}
 
+/* без белой полоски под холстом */
+.warn:empty{display:none;margin:0;min-height:0}
+/* горизонтальные шаблоны: та же высота окна, что у маленького, но шире */
+@media(min-width:861px){.ed{grid-template-columns:minmax(0,max(560px,calc((100vh - 285px) * var(--ar-num,1) + 30px)))}}
+.slot.act{z-index:auto}
 </style>
 </head>
 <body>
@@ -764,6 +766,7 @@ async function edit(id){
  view.style.cssText='';
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
  view.style.setProperty('--ar-num',String(meta.canvas.w/meta.canvas.h));
+ $('editor').style.setProperty('--ar-num',String(meta.canvas.w/meta.canvas.h));
  $('hints').style.display='';
  $('hint-text').style.display='';
  buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
@@ -783,13 +786,23 @@ function buildSlots(){
  meta.slots.forEach((s,k)=>{
   const css='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
   const d=document.createElement('div');d.className='slot';d.style.cssText=css;box.append(d);SL[k].el=d;
-  /* ИЗМЕНЕНО: data-fade для мягкого шва в превью (fr — правый край, fl — левый) */
-  if(s.fr)d.dataset.fade='r';
-  if(s.fl)d.dataset.fade='l';
   const hb=document.createElement('div');hb.className='hint-slot';hb.style.cssText=meta.slots.length===1?'left:0;top:0;width:100%;height:100%':css;
   hb.innerHTML='<button type="button">'+PLUS+'Добавить фото'+(meta.slots.length>1?' '+(k+1):'')+'</button>';
   hb.firstChild.onclick=()=>SL[k].pick&&SL[k].pick();
-  $('hints').append(hb);SL[k].hint=hb})}
+  $('hints').append(hb);SL[k].hint=hb});
+ layoutSlots()}
+
+/* Два фото: пока не добавлены оба - ровно пополам, потом заходят друг на друга и плавно смешиваются */
+function layoutSlots(){
+ if(SL.length!==2)return;
+ const c=meta.canvas,f=((meta.seam&&meta.seam.feather)||c.w*900/9933)/c.w*100;
+ const h=SL.every(o=>o.img)?f/2:0;
+ [[0,50+h],[50-h,50+h]].forEach(([x,w],k)=>{
+  const t=SL[k].el.style;t.left=x+'%';t.width=w+'%';t.top='0';t.height='100%';
+  SL[k].hint.style.cssText+=';left:'+k*50+'%;width:50%;top:0;height:100%'});
+ const p=f/(50+h)*100;
+ const m=h?'linear-gradient(to right,transparent 0,rgba(0,0,0,.16) '+p*.25+'%,rgba(0,0,0,.5) '+p*.5+'%,rgba(0,0,0,.84) '+p*.75+'%,#000 '+p+'%)':'';
+ SL[1].el.style.webkitMaskImage=SL[1].el.style.maskImage=m}
 
 function buildLayers(){
  const b=$('layers');b.innerHTML='';
@@ -872,7 +885,7 @@ function place(k){
  /* ИЗМЕНЕНО: всегда cover (min ratio), чтобы фото заполняло слот и не «висело» мелким */
  const zr=Math.min(sw/iw,sh/ih)/Math.max(sw/iw,sh/ih);
  if(!(o.z>=zr))o.z=zr;
- const sc=Math.max(sw/iw,sh/ih)/o.z;
+ const sc=Math.max(sw/iw,sh/ih)*o.z;
  const w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
  if(w<=sw&&h<=sh){o.ox=0;o.oy=0}
@@ -903,6 +916,7 @@ const cur=()=>SL[ap]&&SL[ap].img?SL[ap]:null;
 function startDrag(){const o=cur();if(!o)return;const p=[...ptr.values()][0];dr={x:p.x,y:p.y,a:o.ox,b:o.oy}}
 function startPinch(){const o=cur();if(!o){pz=null;return}const [a,b]=[...ptr.values()];pz={d:Math.hypot(b.x-a.x,b.y-a.y)||1,s:o.z};dr=null}
 view.onpointerdown=e=>{
+ if(e.target.closest('#hints'))return; /* иначе кнопка «Добавить фото 2» не нажимается */
  if(ptr.size===0){
   const sl=e.target.closest('.slot'),k=sl?SL.findIndex(o=>o.el===sl):ap;
   if(!SL[k]||!SL[k].img)return;
@@ -968,7 +982,7 @@ function setPhotoReady(k,f){
   const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
   if(HUG?im.naturalWidth<1200:need>4)w.textContent='Фото небольшое для этого макета, на печати может быть мягким. Лучше взять файл побольше.';
   if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.'
-  photoBtns();pick('p',k);place(k);refresh();restyle()};
+  photoBtns();layoutSlots();pick('p',k);SL.forEach((x,i)=>place(i));refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
  im.src=url}
 
@@ -979,8 +993,8 @@ stage.addEventListener('drop',e=>{
  e.preventDefault();view.classList.remove('drop');
  const f=e.dataTransfer&&e.dataTransfer.files[0];
  if(!f||!meta||!SL.length)return;
- let k=SL.findIndex(o=>{const r=o.el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
- if(k<0){k=SL.findIndex(o=>!o.img);if(k<0)k=ap}
+ const vr=view.getBoundingClientRect();
+ let k=SL.length===2?(e.clientX<vr.left+vr.width/2?0:1):0;
  setPhoto(k,f)});
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>e.preventDefault());
