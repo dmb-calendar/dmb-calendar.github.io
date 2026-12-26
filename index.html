@@ -795,7 +795,7 @@ function buildSlots(){
 /* Два фото: пока не добавлены оба - ровно пополам, потом заходят друг на друга и плавно смешиваются */
 function layoutSlots(){
  if(SL.length!==2)return;
- const c=meta.canvas,f=((meta.seam&&meta.seam.feather)||c.w*900/9933)/c.w*100;
+ const c=meta.canvas,f=300/9933*100;
  const h=SL.every(o=>o.img)?f/2:0;
  [[0,50+h],[50-h,50+h]].forEach(([x,w],k)=>{
   const t=SL[k].el.style;t.left=x+'%';t.width=w+'%';t.top='0';t.height='100%';
@@ -882,9 +882,8 @@ function place(k){
  if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';return}
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  if(!sw||!sh)return;
- /* ИЗМЕНЕНО: всегда cover (min ratio), чтобы фото заполняло слот и не «висело» мелким */
- const zr=Math.min(sw/iw,sh/ih)/Math.max(sw/iw,sh/ih);
- if(!(o.z>=zr))o.z=zr;
+ /* фото всегда закрывает окно целиком: меньше z=1 нельзя */
+ if(!(o.z>=1))o.z=1;
  const sc=Math.max(sw/iw,sh/ih)*o.z;
  const w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
@@ -929,14 +928,14 @@ view.onpointermove=e=>{
  if(!ptr.has(e.pointerId))return;
  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
  const o=cur();if(!o)return;
- if(ptr.size>=2&&pz){const [a,b]=[...ptr.values()],d=Math.hypot(b.x-a.x,b.y-a.y)||1;o.z=clamp(pz.s*d/pz.d,.3,6);place(ap);return}
+ if(ptr.size>=2&&pz){const [a,b]=[...ptr.values()],d=Math.hypot(b.x-a.x,b.y-a.y)||1;o.z=clamp(pz.s*d/pz.d,1,6);place(ap);return}
  if(!dr)return;
  o.ox=dr.a+(e.clientX-dr.x)/o.el.clientWidth;o.oy=dr.b+(e.clientY-dr.y)/o.el.clientHeight;place(ap)};
 const endP=e=>{ptr.delete(e.pointerId);pz=null;if(ptr.size===1)startDrag();else dr=null};
 view.onpointerup=view.onpointercancel=endP;
 view.addEventListener('wheel',e=>{
  const o=cur();if(!o)return;
- e.preventDefault();o.z=clamp(o.z*(e.deltaY<0?1.06:1/1.06),.3,6);place(ap)},{passive:false});
+ e.preventDefault();o.z=clamp(o.z*(e.deltaY<0?1.06:1/1.06),1,6);place(ap)},{passive:false});
 
 function photoBtns(){
  const b=$('photos');b.innerHTML='';
