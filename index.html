@@ -438,10 +438,19 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 /* Компактная компоновка редактора: календарь и основные кнопки остаются в одном экране. */
 .ed{padding-top:16px;padding-bottom:28px;gap:16px}
 .stage{padding:10px}
-.view{height:min(calc(100vh - 285px),72vw);width:auto;max-width:100%;margin:0 auto}
+/* ИЗМЕНЕНО: .view — размер через aspect-ratio + max-height, без фиксированной height */
+.view{width:100%;max-width:100%;aspect-ratio:var(--ar,4/5);max-height:calc(100vh - 285px);margin:0 auto}
 .tools{margin-top:10px}
-@media(max-width:860px){.ed{padding:14px 12px 28px}.view{height:min(calc(100vh - 300px),78vw)}.tools .addph,.tools .mini{padding:10px 12px;font-size:13px}}
-@media(max-width:520px){.view{height:min(calc(100vh - 320px),112vw)}.tools{gap:8px}.tools .photos{gap:8px}.tools .addph,.tools .mini{font-size:12px;padding:9px 10px}.tools svg{width:16px;height:16px}}
+@media(max-width:860px){.ed{padding:14px 12px 28px}.view{max-height:calc(100vh - 300px)}.tools .addph,.tools .mini{padding:10px 12px;font-size:13px}}
+@media(max-width:520px){.view{max-height:calc(100vh - 320px)}.tools{gap:8px}.tools .photos{gap:8px}.tools .addph,.tools .mini{font-size:12px;padding:9px 10px}.tools svg{width:16px;height:16px}}
+
+/* ИЗМЕНЕНО: рамка слота без скругления — убирает белый зазор снизу */
+.slot{border-radius:0}
+.slot:not(.has){border-radius:0}
+
+/* ИЗМЕНЕНО: мягкий шов в превью редактора для двойного фото */
+.slot[data-fade="r"] img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 12%);mask-image:linear-gradient(to left,transparent 0,#000 12%)}
+.slot[data-fade="l"] img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%);mask-image:linear-gradient(to right,transparent 0,#000 12%)}
 
 </style>
 </head>
@@ -848,6 +857,9 @@ function buildSlots(){
  meta.slots.forEach((s,k)=>{
   const css='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
   const d=document.createElement('div');d.className='slot';d.style.cssText=css;box.append(d);SL[k].el=d;
+  /* ИЗМЕНЕНО: data-fade для мягкого шва в превью */
+  if(s.fr)d.dataset.fade='r';
+  if(s.fl)d.dataset.fade='l';
   const hb=document.createElement('div');hb.className='hint-slot';hb.style.cssText=meta.slots.length===1?'left:0;top:0;width:100%;height:100%':css;
   hb.innerHTML='<button type="button">'+PLUS+'Добавить фото'+(meta.slots.length>1?' '+(k+1):'')+'</button>';
   hb.firstChild.onclick=()=>SL[k].pick&&SL[k].pick();
@@ -934,6 +946,8 @@ function place(k){
  const zr=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);if(!(o.z>=zr))o.z=zr;
  const sc=Math.min(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
+ /* ИЗМЕНЕНО: если фото меньше слота (contain) — центрируем */
+ if(w<=sw&&h<=sh){o.ox=0;o.oy=0}
  const s=o.img.style;s.width=w+'px';s.height=h+'px';s.left=(sw/2+o.ox*sw-w/2)+'px';s.top=(sh/2+o.oy*sh-h/2)+'px'}
 
 function pick(t,i){
@@ -1018,7 +1032,8 @@ function setPhotoReady(k,f){
   o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;
   {const sw=o.el.clientWidth,sh=o.el.clientHeight,rw=sw/im.naturalWidth,rh=sh/im.naturalHeight;o.z=(Math.max(rw,rh)/Math.min(rw,rh))||1}
   o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
-  if (SL.some(slot => slot.img)) {
+  /* ИЗМЕНЕНО: прячем #hints только когда заполнены ВСЕ слоты */
+  if (SL.every(slot => slot.img)) {
       document.getElementById('hints').style.display = 'none';
       document.getElementById('hint-text').style.display = 'none';
   }
