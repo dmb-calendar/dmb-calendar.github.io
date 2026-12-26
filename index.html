@@ -61,32 +61,9 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .card h3{font-size:16px;padding:0;flex:1;min-width:0}
 .card p{margin:-6px 4px 0;font-size:13.5px;line-height:1.5;opacity:.72;flex:1}
 
-/* строка над кнопкой: старая цена + стикер −25% ПО ЦЕНТРУ */
-.card-deal{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:0 4px;
-  margin-bottom:-6px;
-}
-.deal-old{
-  font-weight:700;
-  font-size:14px;
-  color:var(--red);
-  text-decoration:line-through;
-  opacity:.75;
-}
-.deal-off{
-  padding:4px 10px;
-  border-radius:999px;
-  background:linear-gradient(135deg,var(--red),var(--deep));
-  color:#fff;
-  font:800 12px var(--b);
-  letter-spacing:.3px;
-  box-shadow:0 4px 12px rgba(111,10,25,.25);
-  white-space:nowrap;
-}
+.card-deal{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 4px;margin-bottom:-6px}
+.deal-old{font-weight:700;font-size:14px;color:var(--red);text-decoration:line-through;opacity:.75}
+.deal-off{padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;font:800 12px var(--b);letter-spacing:.3px;box-shadow:0 4px 12px rgba(111,10,25,.25);white-space:nowrap}
 
 .card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:16px;white-space:nowrap}
 .card.v .btn{padding-left:8px;padding-right:8px;font-size:15px}
@@ -96,74 +73,18 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
 
 /* ===== ЛАЙТБОКС ===== */
-#lightbox{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  background:rgba(43,10,16,.86);
-  backdrop-filter:blur(5px);
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-}
+#lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(43,10,16,.86);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:24px}
 #lightbox.show{display:flex}
-#lightbox img{
-  max-width:min(92vw,1200px);
-  max-height:88vh;
-  width:auto;
-  height:auto;
-  border-radius:16px;
-  box-shadow:0 30px 80px rgba(0,0,0,.5);
-  background:#fff;
-}
-#lightbox .lb-close{
-  position:absolute;
-  top:16px;
-  right:16px;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  border:0;
-  background:rgba(255,255,255,.16);
-  color:#fff;
-  font-size:20px;
-  line-height:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  transition:background .15s;
-}
+#lightbox img{max-width:min(92vw,1200px);max-height:88vh;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#fff}
+#lightbox .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
 #lightbox .lb-close:hover{background:rgba(255,255,255,.3)}
 @media(max-width:600px){#lightbox{padding:12px}#lightbox img{max-height:80vh}}
 
-/* ===== СКИДКА 25% В HERO (первый прыжок через 3с, потом раз в 5с) ===== */
-.discount-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  margin:0 0 22px;
-  padding:10px 20px 10px 14px;
-  border-radius:999px;
-  background:linear-gradient(135deg,var(--gold),#ffe08a);
-  color:var(--deep);
-  font:800 14px var(--b);
-  letter-spacing:.3px;
-  box-shadow:0 8px 24px rgba(245,196,81,.35);
-  animation:discJump 5s ease-in-out 3s infinite;
-  transform-origin:center;
-  will-change:transform;
-}
+/* ===== СКИДКА 25% ===== */
+.discount-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:10px 20px 10px 14px;border-radius:999px;background:linear-gradient(135deg,var(--gold),#ffe08a);color:var(--deep);font:800 14px var(--b);letter-spacing:.3px;box-shadow:0 8px 24px rgba(245,196,81,.35);animation:discJump 5s ease-in-out 3s infinite;transform-origin:center;will-change:transform}
 .discount-badge svg{width:20px;height:20px;flex:none}
 .discount-badge b{font-family:var(--f);font-size:16px}
-@keyframes discJump{
-  0%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}
-  4%{transform:translateY(-10px) scale(1.05);box-shadow:0 14px 34px rgba(245,196,81,.55)}
-  7%{transform:translateY(-4px) scale(1.02);box-shadow:0 11px 28px rgba(245,196,81,.45)}
-  10%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}
-  100%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}
-}
+@keyframes discJump{0%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}4%{transform:translateY(-10px) scale(1.05);box-shadow:0 14px 34px rgba(245,196,81,.55)}7%{transform:translateY(-4px) scale(1.02);box-shadow:0 11px 28px rgba(245,196,81,.45)}10%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}100%{transform:translateY(0) scale(1);box-shadow:0 8px 24px rgba(245,196,81,.35)}}
 @media(prefers-reduced-motion:reduce){.discount-badge{animation:none}}
 
 /* ===== ИНДИВИДУАЛЬНЫЙ ЗАКАЗ ===== */
@@ -209,7 +130,7 @@ footer{background:linear-gradient(160deg,var(--deep),#3B0810);color:#fff;padding
 @media(max-width:860px){.f-inner{grid-template-columns:1fr 1fr;gap:26px}.f-inner>div:first-child{grid-column:1/-1}}
 @media(max-width:520px){.f-inner{grid-template-columns:1fr;gap:24px}.f-inner>.f-col:nth-child(2),.f-right-column{justify-self:start}.f-bottom{flex-direction:column;align-items:flex-start}}
 
-/* ===== ПЛАШКА С ЗАГОЛОВКОМ ===== */
+/* ===== ПЛАШКА ===== */
 .bar{display:block;padding:12px max(20px,5vw);border-bottom:1px solid var(--line);background:#fff;position:relative}
 .bar-in{display:flex;align-items:center;justify-content:center;width:100%;max-width:820px;margin:0 auto;position:relative;padding:0;min-height:44px}
 .bar h2{margin:0;font-size:clamp(14px,3.5vw,20px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px;z-index:1}
@@ -282,8 +203,8 @@ input[type=range]{width:100%;accent-color:var(--red)}
 
 /* ===== РЕДАКТОР: холст ===== */
 .view{position:relative;width:100%;aspect-ratio:var(--ar,4/5);background:#fff;overflow:hidden;border-radius:8px;touch-action:none;user-select:none}
-.slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab;inset:0;border-radius:inherit}
-.slot:not(.has){border:2px dashed var(--red);background:var(--paper);cursor:default}
+.slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab;inset:0;border-radius:0}
+.slot:not(.has){border:2px dashed var(--red);background:var(--paper);cursor:default;border-radius:0}
 .slot.act{z-index:1}
 .slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
 .zoomrow{margin-top:12px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
@@ -438,17 +359,18 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 /* Компактная компоновка редактора: календарь и основные кнопки остаются в одном экране. */
 .ed{padding-top:16px;padding-bottom:28px;gap:16px}
 .stage{padding:10px}
-/* ИЗМЕНЕНО: .view — размер через aspect-ratio + max-height, без фиксированной height */
-.view{width:100%;max-width:100%;aspect-ratio:var(--ar,4/5);max-height:calc(100vh - 285px);margin:0 auto}
+/* ИЗМЕНЕНО: .view — размер через aspect-ratio + width от доступной высоты.
+   Горизонтальные шаблоны (А1, два фото) занимают всю ширину, вертикальный А4 — по высоте. */
+.view{width:min(100%, calc((100vh - 285px) * var(--ar-num, 1)));max-width:100%;aspect-ratio:var(--ar,4/5);max-height:calc(100vh - 285px);margin:0 auto}
 .tools{margin-top:10px}
-@media(max-width:860px){.ed{padding:14px 12px 28px}.view{max-height:calc(100vh - 300px)}.tools .addph,.tools .mini{padding:10px 12px;font-size:13px}}
-@media(max-width:520px){.view{max-height:calc(100vh - 320px)}.tools{gap:8px}.tools .photos{gap:8px}.tools .addph,.tools .mini{font-size:12px;padding:9px 10px}.tools svg{width:16px;height:16px}}
+@media(max-width:860px){.ed{padding:14px 12px 28px}.view{width:min(100%, calc((100vh - 300px) * var(--ar-num, 1)));max-height:calc(100vh - 300px)}.tools .addph,.tools .mini{padding:10px 12px;font-size:13px}}
+@media(max-width:520px){.view{width:min(100%, calc((100vh - 320px) * var(--ar-num, 1)));max-height:calc(100vh - 320px)}.tools{gap:8px}.tools .photos{gap:8px}.tools .addph,.tools .mini{font-size:12px;padding:9px 10px}.tools svg{width:16px;height:16px}}
 
 /* ИЗМЕНЕНО: рамка слота без скругления — убирает белый зазор снизу */
 .slot{border-radius:0}
 .slot:not(.has){border-radius:0}
 
-/* ИЗМЕНЕНО: мягкий шов в превью редактора для двойного фото */
+/* ИЗМЕНЕНО: мягкий шов в превью редактора для двойного фото — от центра в обе стороны */
 .slot[data-fade="r"] img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 12%);mask-image:linear-gradient(to left,transparent 0,#000 12%)}
 .slot[data-fade="l"] img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%);mask-image:linear-gradient(to right,transparent 0,#000 12%)}
 
@@ -757,7 +679,6 @@ const API='https://dmbcalendar.duckdns.org';
 
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-/* Цены: действующие 299 / 499 / 699. Старые подобраны под ровные −25%. */
 const CAL=[
  {id:'klassika',name:'Маленький ДМБ календарь А4',desc:'Компактный шаблон с вертикальной фотографией поможет каждый день отмечать путь к долгожданной встрече',price:299,oldPrice:400,img:'parts/banner1.png',v:1},
  {id:'schetchik',name:'Большой ДМБ календарь А1',desc:'Больше пространства для вашей истории с горизонтальным фото. Увеличенный шаблон позволяет добавить больше деталей, важных дат и персональных элементов оформления. Отличный выбор для тех, кто хочет сохранить каждый этап ожидания и сделать календарь по-настоящему уникальным',price:499,oldPrice:665,img:'parts/banner2.png'},
@@ -832,14 +753,19 @@ async function edit(id){
  try{meta=await getMeta(id);if(!meta)throw 0}catch(e){alert('Нет связи с сервером');location.hash='';return}
  SL.forEach(o=>{o.url&&URL.revokeObjectURL(o.url);o.inp&&o.inp.remove()});
  HUG=false;
- if(meta.slots.length===1)meta={...meta,slots:[{x:0,y:0,w:meta.canvas.w,h:meta.canvas.h}]};
+ /* ИЗМЕНЕНО: всегда используем meta.slots как есть (для 1 слота — он и так во весь холст) */
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:l.on===0?0:1}));
  fitTemplate();
  tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
  $('warn').textContent='';$('pay').textContent='Оплатить '+meta.price+' ₽';
+ /* ИЗМЕНЕНО: ставим и --ar, и --ar-num, и сбрасываем inline-стили от прошлого шаблона */
+ view.style.cssText='';
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
+ view.style.setProperty('--ar-num',String(meta.canvas.w/meta.canvas.h));
+ $('hints').style.display='';
+ $('hint-text').style.display='';
  buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
 
 function fitTemplate(){
@@ -857,7 +783,7 @@ function buildSlots(){
  meta.slots.forEach((s,k)=>{
   const css='left:'+s.x/meta.canvas.w*100+'%;top:'+s.y/meta.canvas.h*100+'%;width:'+s.w/meta.canvas.w*100+'%;height:'+s.h/meta.canvas.h*100+'%';
   const d=document.createElement('div');d.className='slot';d.style.cssText=css;box.append(d);SL[k].el=d;
-  /* ИЗМЕНЕНО: data-fade для мягкого шва в превью */
+  /* ИЗМЕНЕНО: data-fade для мягкого шва в превью (fr — правый край, fl — левый) */
   if(s.fr)d.dataset.fade='r';
   if(s.fl)d.dataset.fade='l';
   const hb=document.createElement('div');hb.className='hint-slot';hb.style.cssText=meta.slots.length===1?'left:0;top:0;width:100%;height:100%':css;
@@ -943,10 +869,12 @@ function place(k){
  if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';return}
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  if(!sw||!sh)return;
- const zr=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);if(!(o.z>=zr))o.z=zr;
- const sc=Math.min(sw/iw,sh/ih)*o.z,w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
+ /* ИЗМЕНЕНО: всегда cover (min ratio), чтобы фото заполняло слот и не «висело» мелким */
+ const zr=Math.min(sw/iw,sh/ih)/Math.max(sw/iw,sh/ih);
+ if(!(o.z>=zr))o.z=zr;
+ const sc=Math.max(sw/iw,sh/ih)/o.z;
+ const w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
- /* ИЗМЕНЕНО: если фото меньше слота (contain) — центрируем */
  if(w<=sw&&h<=sh){o.ox=0;o.oy=0}
  const s=o.img.style;s.width=w+'px';s.height=h+'px';s.left=(sw/2+o.ox*sw-w/2)+'px';s.top=(sh/2+o.oy*sh-h/2)+'px'}
 
@@ -967,7 +895,7 @@ function refresh(){
 $('fill').onclick=()=>{
  const o=SL[ap];if(!o||!o.img)return;
  const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
- o.z=Math.max(sw/iw,sh/ih)/Math.min(sw/iw,sh/ih);o.ox=o.oy=0;place(ap)};
+ o.z=1;o.ox=o.oy=0;place(ap)};
 addEventListener('resize',()=>{SL.forEach((o,k)=>place(k));if(LY.length)restyle()});
 
 const ptr=new Map();let pz=null;
@@ -1029,8 +957,7 @@ function setPhotoReady(k,f){
  im.onload=()=>{
   if(o.url)URL.revokeObjectURL(o.url);
   if(o.img)o.img.remove();
-  o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;
-  {const sw=o.el.clientWidth,sh=o.el.clientHeight,rw=sw/im.naturalWidth,rh=sh/im.naturalHeight;o.z=(Math.max(rw,rh)/Math.min(rw,rh))||1}
+  o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;
   o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
   /* ИЗМЕНЕНО: прячем #hints только когда заполнены ВСЕ слоты */
   if (SL.every(slot => slot.img)) {
@@ -1199,14 +1126,13 @@ function route(){const h=location.hash;
   $('ltitle').textContent=t;document.title=t+' — ДМБ Календарь';window.scrollTo(0,0)}
  else{$('home').style.display='block';document.title='ДМБ Календарь — шаблоны и конструктор';eqImg();alignStore()}}
 
-/* ===== ФУТЕР: низ кнопки RuStore по низу строки «ОТЗЫВЫ» ===== */
+/* ===== ФУТЕР ===== */
 function alignStore(){
  const s=$('storeBtn'),r=$('reviewsLink');
  if(!s||!r)return;
  s.style.marginTop='';
  const rightCol=s.parentElement,midCol=r.closest('.f-col');
  if(!rightCol||!midCol||!rightCol.offsetParent)return;
- /* если колонки не в одном ряду (мобильная раскладка) — оставляем обычный отступ */
  if(Math.abs(rightCol.getBoundingClientRect().top-midCol.getBoundingClientRect().top)>2)return;
  const rc=r.getBoundingClientRect(),sr=s.getBoundingClientRect();
  const delta=rc.bottom-sr.bottom;
