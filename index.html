@@ -206,7 +206,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .slot{position:absolute;overflow:hidden;background:#F7ECEC;cursor:grab;inset:0;border-radius:0}
 .slot:not(.has){border:2px dashed var(--red);background:var(--paper);cursor:default;border-radius:0}
 .slot.act{z-index:1}
-.slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.slot img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 .slot img.dragging{transition:none!important}
 .zoomrow{margin-top:12px;display:grid;gap:5px;font-size:13.5px;font-weight:600}
 .warn{font-size:13px;color:var(--red);margin:8px 4px 0;min-height:18px}
@@ -342,7 +342,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 .myorders-wrap{width:min(720px,calc(100% - 32px));margin:26px auto 64px}
 .myorders-intro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:14px}
 .myorders-intro h3{font-size:17px;color:var(--deep);margin:0 0 7px}
-.myorders-intro p{font-size:13px;line-height:1.55;color:#77686b;margin:0}
+.myorders-intro p{font-size:13px;line-height:1.55;color:#77686b;margin:0;font-weight:700}
 .myorders-list{display:grid;gap:12px}
 .myorder-card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(111,10,25,.05)}
 .myorder-info{min-width:0;flex:1}
@@ -389,7 +389,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 .myorders-empty{font-weight:700}
 /* компьютер: компактные блоки под горизонтальным окном, чтобы влезала кнопка оплаты */
 @media(min-width:861px){#editor.wide .ed{gap:10px;padding-bottom:10px}#editor.wide .box{padding:10px 16px}#editor.wide .box h3{margin-bottom:6px}#editor.wide .acts button{padding:11px 20px}}
-/* телефон: холст на всю ширину, крупные кнопки под палец */
+/* телефон: холст на всю ширину, компактные кнопки */
 @media(max-width:700px){
 .ed{padding:8px 6px 18px;gap:10px}
 .stage{padding:5px;border-radius:12px;box-shadow:none}
@@ -403,6 +403,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 .acts button{min-height:46px;font-size:14px}
 .hint{font-size:12px;line-height:1.4;margin-top:8px}
 .view{width:min(100%, calc((100vh - 240px) * var(--ar-num,1)));max-height:calc(100vh - 240px)}
+#payov,#lightbox{backdrop-filter:none}
 }
 @media(max-width:520px){
 .view{width:min(100%, calc((100vh - 250px) * var(--ar-num,1)));max-height:calc(100vh - 250px)}
@@ -792,7 +793,7 @@ async function edit(id){
  SL=meta.slots.map(()=>({img:null,url:null,file:null,ox:0,oy:0,z:1}));
  LY=(meta.layers||[]).map(l=>({...l,dx:0,dy:0,s:1,r:0,on:l.on===0?0:1}));
  fitTemplate();
- tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;
+ tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;cached=null;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
  $('warn').textContent='';$('pay').textContent='Оплатить '+meta.price+' ₽';
  /* ИЗМЕНЕНО: ставим и --ar, и --ar-num, и сбрасываем inline-стили от прошлого шаблона */
@@ -913,7 +914,7 @@ function buildList(){
 
 function place(k){
  const o=SL[k];if(!o.img||!o.el)return;
- if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';return}
+ if(HUG){const t=o.img.style;t.width=t.height='100%';t.left=t.top='0';t.transform='';return}
  const c=cached||{sw:o.el.clientWidth,sh:o.el.clientHeight,iw:o.img.naturalWidth,ih:o.img.naturalHeight};
  const {sw,sh,iw,ih}=c;
  if(!sw||!sh)return;
@@ -923,7 +924,12 @@ function place(k){
  const w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
  if(w<=sw&&h<=sh){o.ox=0;o.oy=0}
- const s=o.img.style;s.width=w+'px';s.height=h+'px';s.left=(sw/2+o.ox*sw-w/2)+'px';s.top=(sh/2+o.oy*sh-h/2)+'px'}
+ const s=o.img.style;
+ /* размеры задаём только если реально изменились (при зуме) */
+ if(o._w!==w||o._h!==h){s.width=w+'px';s.height=h+'px';o._w=w;o._h=h}
+ /* позиция — только transform, без left/top (дешевле для композитора) */
+ s.left='0';s.top='0';
+ s.transform='translate3d('+(sw/2+o.ox*sw-w/2)+'px,'+(sh/2+o.oy*sh-h/2)+'px,0)'}
 
 function pick(t,i){
  tg={t,i};if(t==='p')ap=i;else al=i;
@@ -941,7 +947,6 @@ function refresh(){
 
 $('fill').onclick=()=>{
  const o=SL[ap];if(!o||!o.img)return;
- const sw=o.el.clientWidth,sh=o.el.clientHeight,iw=o.img.naturalWidth,ih=o.img.naturalHeight;
  o.z=1;o.ox=o.oy=0;place(ap)};
 addEventListener('resize',()=>{SL.forEach((o,k)=>place(k));if(LY.length)restyle()});
 
@@ -1015,7 +1020,7 @@ function setPhotoReady(k,f){
  im.onload=()=>{
   if(o.url)URL.revokeObjectURL(o.url);
   if(o.img)o.img.remove();
-  o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;
+  o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;o._w=0;o._h=0;
   o.el.append(im);o.el.classList.add('has');if(o.hint)o.hint.style.display='none';
   /* ИЗМЕНЕНО: прячем #hints только когда заполнены ВСЕ слоты */
   if (SL.every(slot => slot.img)) {
