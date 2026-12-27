@@ -384,6 +384,8 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 .logo,.f-brand{position:relative;display:inline-block}
 .f-brand{display:block;width:fit-content}
 .logo::after,.f-brand::after{content:"";position:absolute;left:4%;right:4%;top:calc(100% - 2px);height:.55em;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23F5C451' d='M1 17C50 1 150 1 199 17C150 8 50 8 1 17Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* горизонтальные шаблоны на компьютере: окно почти во всю высоту экрана, чтобы детали читались */
+@media(min-width:861px){#editor.wide .ed{--off:120px}#editor.wide .view{width:100%;max-height:none}}
 </style>
 </head>
 <body>
@@ -775,6 +777,7 @@ async function edit(id){
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
  view.style.setProperty('--ar-num',String(meta.canvas.w/meta.canvas.h));
  $('editor').style.setProperty('--ar-num',String(meta.canvas.w/meta.canvas.h));
+ $('editor').classList.toggle('wide',meta.canvas.w>meta.canvas.h);
  $('hints').style.display='';
  $('hint-text').style.display='';
  buildSlots();buildLayers();buildList();photoBtns();refresh();window.scrollTo(0,0)}
@@ -823,9 +826,9 @@ function buildLayers(){
 function geo(){const c=meta.canvas,VW=view.clientWidth,VH=view.clientHeight,f=Math.min(VW/c.w,VH/c.h);return{VW,VH,f,ox:(VW-c.w*f)/2,oy:(VH-c.h*f)/2}}
 function styleL(i){
  const l=LY[i],s=l.el.style,g=geo();
- s.left=(g.ox+l.x*g.f+l.dx*g.VW)+'px';s.top=(g.oy+l.y*g.f+l.dy*g.VH)+'px';
- s.width=l.w*g.f+'px';s.height=l.h*g.f+'px';
- s.transform='rotate('+l.r+'deg) scale('+l.s+')';s.display=l.on?'':'none';
+ s.left=Math.round(g.ox+l.x*g.f+l.dx*g.VW)+'px';s.top=Math.round(g.oy+l.y*g.f+l.dy*g.VH)+'px';
+ s.width=Math.round(l.w*g.f)+'px';s.height=Math.round(l.h*g.f)+'px';
+ s.transform=l.r||l.s!==1?'rotate('+l.r+'deg) scale('+l.s+')':'none';s.display=l.on?'':'none';
  l.el.classList.toggle('sel',!!tg&&tg.t==='l'&&tg.i===i)}
 const restyle=()=>LY.forEach((l,i)=>styleL(i));
 
