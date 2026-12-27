@@ -65,9 +65,10 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 .deal-old{font-weight:700;font-size:14px;color:var(--red);text-decoration:line-through;opacity:.75}
 .deal-off{padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;font:800 12px var(--b);letter-spacing:.3px;box-shadow:0 4px 12px rgba(111,10,25,.25);white-space:nowrap}
 
-.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:16px;white-space:nowrap}
+.card .btn{background:var(--red);color:#fff;margin-top:auto;flex-shrink:0;padding:12px 14px;font-size:16px;white-space:nowrap;border:1.5px solid transparent;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .18s ease,box-shadow .22s ease}
 .card.v .btn{padding-left:8px;padding-right:8px;font-size:15px}
-.card .btn:hover{background:var(--deep);color:#fff}
+.card .btn:hover{background:#7A1425;color:#fff;border-color:rgba(245,196,81,.75);transform:translateY(-2px);box-shadow:0 10px 24px rgba(111,10,25,.28)}
+.card .btn:active{transform:translateY(0);box-shadow:0 4px 12px rgba(111,10,25,.22)}
 
 @media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(111,10,25,.16)}}
 @media(max-width:700px){.card,.card.v{flex:1 1 100%}}
