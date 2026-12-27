@@ -385,15 +385,26 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 .f-brand{display:block;width:fit-content}
 .logo::after,.f-brand::after{content:"";position:absolute;left:4%;right:4%;top:calc(100% - 2px);height:.55em;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23F5C451' d='M1 17C50 1 150 1 199 17C150 8 50 8 1 17Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 /* горизонтальные шаблоны на компьютере: окно почти во всю высоту экрана, чтобы детали читались */
-@media(min-width:861px){#editor.wide .ed{--off:295px}#editor.wide .view{width:100%;max-height:none}}
+@media(min-width:861px){#editor.wide .ed{--off:430px}#editor.wide .view{width:100%;max-height:none}}
 .myorders-home{margin-top:40px;background:var(--red);border-color:var(--red);color:#fff}
 .myorders-home:hover{background:var(--deep);border-color:var(--deep);color:#fff}
-/* широкий экран, горизонтальный шаблон: части и оплата справа, всё помещается без прокрутки */
-@media(min-width:1300px){
-#editor.wide .ed:has(.panel:not(.empty)){grid-template-columns:minmax(0,calc((100vh - var(--off)) * var(--ar-num,1) + 22px)) 320px}
-#editor.wide .panel{align-content:start}
-}
 .myorders-empty{font-weight:700}
+/* компьютер: компактные блоки под горизонтальным окном, чтобы влезала кнопка оплаты */
+@media(min-width:861px){#editor.wide .ed{gap:10px;padding-bottom:10px}#editor.wide .box{padding:10px 16px}#editor.wide .box h3{margin-bottom:6px}#editor.wide .acts button{padding:11px 20px}}
+/* телефон: холст на всю ширину, крупные кнопки под палец */
+@media(max-width:700px){
+.ed{padding:10px 8px 24px;gap:12px}
+.stage{padding:6px;border-radius:14px}
+.tools{gap:8px;margin-top:8px}
+.tools .photos{width:100%;gap:8px}
+.tools .addph,.tools .mini{flex:1 1 auto;min-height:48px;font-size:14px}
+.box{padding:14px}
+.lrow{min-height:46px}
+#llist button{min-height:44px;min-width:64px}
+.acts button{min-height:52px;font-size:16px}
+}
+/* телефон боком: холст по высоте экрана */
+@media(max-height:500px){.ed{grid-template-columns:minmax(0,1fr)}#editor .view{width:min(100%,calc((100vh - 40px) * var(--ar-num,1)));max-height:calc(100vh - 40px)}}
 </style>
 </head>
 <body>
