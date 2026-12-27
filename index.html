@@ -388,6 +388,11 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 @media(min-width:861px){#editor.wide .ed{--off:295px}#editor.wide .view{width:100%;max-height:none}}
 .myorders-home{margin-top:40px;background:var(--red);border-color:var(--red);color:#fff}
 .myorders-home:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+/* широкий экран, горизонтальный шаблон: части и оплата справа, всё помещается без прокрутки */
+@media(min-width:1300px){
+#editor.wide .ed:has(.panel:not(.empty)){grid-template-columns:minmax(0,calc((100vh - var(--off)) * var(--ar-num,1) + 22px)) 320px}
+#editor.wide .panel{align-content:start}
+}
 </style>
 </head>
 <body>
