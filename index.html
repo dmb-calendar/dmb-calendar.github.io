@@ -440,9 +440,6 @@ input[type="checkbox"]{accent-color:var(--red-hover);width:18px;height:18px;curs
 .ord .acts{justify-items:center}
 .ord .acts .btn{width:320px;max-width:100%;min-width:0}
 .order-home{max-width:320px}
-/* наведение: обводка цветом прежнего фона */
-.myorder-actions a:hover,.ord .acts .btn:hover{outline:2px solid var(--paper);outline-offset:2px}
-.myorder-actions a.myorder-open:hover,.ord .acts .btn:hover{outline-color:var(--red)}
 </style>
 </head>
 <body>
@@ -1233,9 +1230,8 @@ async function myOrdersPage(){
    /* одна строка без дублирования: либо «Хранить до …», либо «файлы готовы» */
    const expRaw=o.expiresAt||(o.status==='paid'&&createdRaw?new Date(new Date(createdRaw).getTime()+864e5):null);
    const expTxt=fmtDate(expRaw);
+   parts.push(o.ready?'Файлы готовы':o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан');
    if(expTxt)parts.push('Хранить до '+expTxt);
-   else if(o.ready)parts.push('Файлы готовы');
-   else parts.push(o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан');
    status.textContent=parts.join(' · ');
    info.append(status);
 
