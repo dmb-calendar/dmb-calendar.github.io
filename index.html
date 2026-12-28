@@ -1183,7 +1183,7 @@ function orderPage(){
      if(d.preview){$('prevph').style.display='none'}
      st.textContent='Оплата прошла. Готовим файлы для печати. Не закрывайте страницу.'}}
    else{ringSet(0.05,'Ждём подтверждения оплаты…','ожидание');st.textContent='Ждём подтверждения оплаты…'}}
-  catch(x){ringShow(false);st.textContent=x.message;clearInterval(poll)}};
+  catch(x){ringShow(false);$('prevbox').classList.remove('show');st.textContent=x.message;clearInterval(poll)}};
  tick();poll=setInterval(tick,1500)}
 
 /* ===== форматирование дат для «Моих заказов» ===== */
