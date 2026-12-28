@@ -76,7 +76,7 @@ section.s{padding:clamp(48px,7vw,88px) max(20px,5vw);scroll-margin-top:72px}
 /* ===== ЛАЙТБОКС ===== */
 #lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(43,10,16,.86);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:24px}
 #lightbox.show{display:flex}
-#lightbox img{max-width:min(92vw,1200px);max-height:88vh;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#fff}
+#lightbox img{max-width:min(92vw,1200px);max-height:88vh;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:transparent}
 #lightbox .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
 #lightbox .lb-close:hover{background:rgba(255,255,255,.3)}
 @media(max-width:600px){#lightbox{padding:12px}#lightbox img{max-height:80vh}}
@@ -1148,6 +1148,7 @@ function orderPage(){
  const base=API+'/api/orders/'+o.id,k='?key='+encodeURIComponent(o.key);
  $('prevbox').classList.add('show');
  $('odl-png').href=base+'/file/png'+k;$('odl-pdf').href=base+'/file/pdf'+k;
+ const t0=Date.now();
  const tick=async()=>{
   try{const d=await api('/api/orders/'+o.id,null,o.key,'GET');
    if(d.status==='paid'){
@@ -1175,7 +1176,7 @@ function orderPage(){
      clearInterval(poll)}
     else{
      const png=!!d.png,pdf=!!d.pdf;
-     const pct=png?(pdf?0.96:0.58):0.12;
+     const pct=Math.max(png?(pdf?0.96:0.75):0.08,0.95*(1-Math.exp(-(Date.now()-t0)/20000)));
      const txt=!png?'Собираем PNG в полном размере…':(!pdf?'PNG готов. Собираем PDF для печати…':'Завершаем подготовку файлов…');
      const sub=!png?'PNG':(!pdf?'PDF':'почти готово');
      ringShow(true);ringSet(pct,txt,sub);
