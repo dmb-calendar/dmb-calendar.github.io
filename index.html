@@ -956,6 +956,8 @@ function place(k){
  if(!sw||!sh)return;
  /* фото всегда закрывает окно целиком: меньше z=1 нельзя */
  if(!(o.z>=1))o.z=1;
+ /* приближать можно только пока хватает качества для печати */
+ if(o.z>o.zmax)o.z=o.zmax;
  const sc=Math.max(sw/iw,sh/ih)*o.z;
  const w=iw*sc,h=ih*sc,mx=Math.abs(w-sw)/2/sw,my=Math.abs(h-sh)/2/sh;
  o.ox=clamp(o.ox,-mx,mx);o.oy=clamp(o.oy,-my,my);
@@ -1054,6 +1056,15 @@ function setPhotoReady(k,f){
  if(f.size>MAXPH){w.textContent='Файл больше 80 МБ';return}
  const o=SL[k],url=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{
+  /* качество печати: во сколько раз фото придётся растянуть на своё окно */
+  const a4=cal.id==='klassika',pw=a4?2480:9933,ph=pw*meta.canvas.h/meta.canvas.w;
+  const slotW=SL.length===2?pw*(.5+150/9933):pw;
+  const need=Math.max(slotW/im.naturalWidth,ph/im.naturalHeight),max=a4?3:4;
+  if(need>max){
+   URL.revokeObjectURL(url);
+   w.textContent='Фото слишком маленькое для печати ('+im.naturalWidth+'×'+im.naturalHeight+'). Нужно не меньше '+Math.ceil(slotW/max)+'×'+Math.ceil(ph/max)+'. Загрузите оригинал из галереи, а не из мессенджера.';
+   return}
+  o.zmax=Math.max(1,max/need);
   if(o.url)URL.revokeObjectURL(o.url);
   if(o.img)o.img.remove();
   o.url=url;o.file=f;o.img=im;o.ox=0;o.oy=0;o.z=1;o._w=0;o._h=0;
@@ -1064,8 +1075,7 @@ function setPhotoReady(k,f){
       document.getElementById('hint-text').style.display = 'none';
   }
   if(HUG){view.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight);o.el.style.cssText='left:0;top:0;width:100%;height:100%'}
-  const s=meta.slots[k],need=Math.max(s.w/im.naturalWidth,s.h/im.naturalHeight);
-  if(need*(cal.id==='klassika'?2480:9933)/meta.canvas.w>(cal.id==='klassika'?2:3))w.textContent='Фото маленькое: на печати будет размытым. Загрузите оригинал из галереи, а не из мессенджера.';
+  if(need>(a4?2:2.8))w.textContent='Фото небольшое: на печати будет чуть мягким. Лучше взять оригинал из галереи.';
   if(!LY.length&&!w.textContent)w.textContent='Части шаблона не пришли с сервера. Обнови страницу или проверь сервер.'
   photoBtns();layoutSlots();pick('p',k);SL.forEach((x,i)=>place(i));refresh();restyle()};
  im.onerror=()=>{URL.revokeObjectURL(url);w.textContent='Не удалось открыть изображение'};
@@ -1129,6 +1139,7 @@ $('pf').onsubmit=async e=>{
  catch(x){err(x.message==='Failed to fetch'?'Нет связи с сервером':x.message);$('psub').disabled=false;$('psub').textContent='Перейти к оплате'}};
 
 /* ===== страница заказа ===== */
+const fmtSize=n=>!n?'':' · '+(n<1048576?Math.max(1,Math.round(n/1024))+' КБ':(n/1048576).toFixed(1).replace('.',',')+' МБ');
 let poll;
 function ringSet(pct,txt,sub){
  const p=clamp(pct,0,1);
@@ -1168,6 +1179,8 @@ function orderPage(){
      setTimeout(()=>ringShow(false),400);
      st.textContent='Оплата прошла. Ваш календарь готов, можно скачивать.';
      acts.style.display='grid';
+     $('odl-png').textContent='Скачать PNG'+fmtSize(d.pngSize);
+     $('odl-pdf').textContent='Скачать PDF для печати'+fmtSize(d.pdfSize);
      const days=d.storageDays||1;
      note.innerHTML='<b>Важно:</b> файлы хранятся на сервере '+days+' '+(days===1?'день':'дня')+' после оплаты. Скачайте PNG и PDF сейчас — после этого срока они удаляются.';
      note.classList.add('show');
@@ -1243,7 +1256,7 @@ async function myOrdersPage(){
    const open=document.createElement('a');open.className='myorder-open';open.href='#order';open.textContent='Открыть заказ';
    open.onclick=()=>{try{localStorage.setItem(OK,JSON.stringify({id:o.id,key:o.key}))}catch(e){}};
    actions.append(open);
-   if(o.ready){['png','pdf'].forEach(ext=>{const a=document.createElement('a');a.className='myorder-download';a.textContent='Скачать '+ext.toUpperCase();a.href=API+'/api/orders/'+encodeURIComponent(o.id)+'/file/'+ext+'?key='+encodeURIComponent(o.key);actions.append(a)})}
+   if(o.ready){['png','pdf'].forEach(ext=>{const a=document.createElement('a');a.className='myorder-download';a.textContent='Скачать '+ext.toUpperCase()+fmtSize(o[ext+'Size']);a.href=API+'/api/orders/'+encodeURIComponent(o.id)+'/file/'+ext+'?key='+encodeURIComponent(o.key);actions.append(a)})}
    card.append(info,actions);list.append(card);
   });
  }catch(e){list.innerHTML='<div class="myorders-empty">Не удалось загрузить заказы. Попробуйте обновить страницу.</div>'}
