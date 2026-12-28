@@ -360,6 +360,12 @@ input[type="checkbox"]{accent-color:var(--red-hover);width:18px;height:18px;curs
 .myorders-empty{padding:24px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:16px;color:#806f72;font-size:14px}
 @media(max-width:620px){.myorders-wrap{margin:18px auto 42px}.myorder-card{padding:16px}.myorder-actions{justify-content:flex-start}.myorder-actions a{flex:1 1 auto}.ord{padding:18px 16px 42px}.ord .acts .btn{flex:1 1 100%;min-width:0}.prevbox img.ok{max-height:42vh}}
 
+/* ===== НОВЫЕ ПРАВКИ ДЛЯ «МОИ ЗАКАЗЫ» ===== */
+.myorders-home{width:50%;max-width:none;margin-left:0;margin-right:auto}
+@media(max-width:620px){.myorders-home{width:100%}}
+.myorder-info h3{font-weight:800!important;font-size:16px!important;letter-spacing:.1px}
+.myorder-status{font-weight:700!important;color:#3a272b!important}
+
 
 /* Компактная компоновка редактора: календарь и основные кнопки остаются в одном экране. */
 .ed{padding-top:16px;padding-bottom:28px;gap:16px}
@@ -417,16 +423,13 @@ input[type="checkbox"]{accent-color:var(--red-hover);width:18px;height:18px;curs
 @media(max-height:500px){.ed{grid-template-columns:minmax(0,1fr)}#editor .view{width:min(100%,calc((100vh - 40px) * var(--ar-num,1)));max-height:calc(100vh - 40px)}}
 
 /* ===== ДОП. ПРАВКИ ПО ЗАПРОСУ ===== */
-/* окно оплаты: поле без золотой обводки, больше воздуха до политики */
 #payov input[type=email]{background:var(--paper);border:1.5px solid var(--line);transition:border-color .18s ease,box-shadow .18s ease}
 #payov input[type=email]:focus,
 #payov input[type=email]:focus-visible{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
 #payov .pay-card form>label:first-child{margin-bottom:28px!important}
 #payov .pay-card label.ck{margin-bottom:18px}
-/* миниатюра на странице заказа: меньше фона вокруг картинки */
 .prevbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 10px 30px rgba(111,10,25,.08)}
 .prevbox img.ok{border-radius:6px}
-/* кнопки «Мои заказы» в шапке: золотая обводка при наведении, как у Telegram */
 .nav-right .orders-nav{transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
 .nav-right .orders-nav:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);box-shadow:0 0 0 1px rgba(245,196,81,.55)}
 </style>
@@ -1217,11 +1220,11 @@ async function myOrdersPage(){
    const createdRaw=o.createdAt||o.created_at||o.created||o.date||o.orderDate;
    const createdTxt=fmtDate(createdRaw);
    if(createdTxt)parts.push('от '+createdTxt);
-   /* одна строка без дублирования: либо «Хранить до …», либо «Хранить N день после оплаты» */
+   /* одна строка без дублирования: либо «Хранить до …», либо «файлы готовы» */
    const expRaw=o.expiresAt||o.expires_at||o.expires;
    const expTxt=fmtDate(expRaw);
    if(expTxt)parts.push('Хранить до '+expTxt);
-   else if(o.ready)parts.push('Хранить '+(o.storageDays||1)+' день после оплаты');
+   else if(o.ready)parts.push('Файлы готовы');
    else parts.push(o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан');
    status.textContent=parts.join(' · ');
    info.append(status);
