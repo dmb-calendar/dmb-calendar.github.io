@@ -440,6 +440,9 @@ input[type="checkbox"]{accent-color:var(--red-hover);width:18px;height:18px;curs
 .ord .acts{justify-items:center}
 .ord .acts .btn{width:320px;max-width:100%;min-width:0}
 .order-home{max-width:320px}
+/* срезаем верхние 2px миниатюры, где видна светлая полоска (на сами файлы не влияет) */
+#lightbox img{clip-path:inset(2px 0 0 0 round 16px)}
+.prevbox img.ok{clip-path:inset(2px 0 0 0 round 6px)}
 </style>
 </head>
 <body>
