@@ -1235,7 +1235,7 @@ async function myOrdersPage(){
    const expRaw=o.expiresAt||(o.status==='paid'&&createdRaw?new Date(new Date(createdRaw).getTime()+864e5):null);
    const expTxt=fmtDate(expRaw);
    parts.push(o.ready?'Файлы готовы':o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан');
-   if(expTxt)parts.push('Хранить до '+expTxt);
+   if(expTxt)parts.push('Хранится до '+expTxt);
    status.textContent=parts.join(' · ');
    info.append(status);
 
