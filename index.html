@@ -220,7 +220,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .ly.sel{outline:2px dashed var(--gold);outline-offset:2px}
 .panel.empty{display:none}
 .lrow{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14px;font-weight:600;cursor:pointer}
-.lrow.on{border-color:var(--red);background:var(--paper)}
+.lrow.on{border-color:var(--red-hover);background:var(--paper)}
 .lrow span{flex:1}
 .lrow small{font-weight:600;font-size:12px;opacity:.55}
 #llist{max-height:240px;overflow:auto}
@@ -240,7 +240,9 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .pay-card label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400}
 .pay-card label.ck input{margin-top:3px;accent-color:var(--red)}
 #perr{color:var(--red);font-weight:600;font-size:14px;min-height:20px;margin:0}
-#psub{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;font:800 16px var(--b)}
+#psub{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--deep));color:#fff;font:800 16px var(--b);transition:background .22s ease,transform .15s ease,box-shadow .22s ease,filter .22s ease}
+#psub:hover:not(:disabled){background:linear-gradient(135deg,var(--red-hover),#8f1730);transform:translateY(-2px);box-shadow:0 12px 28px var(--red-shadow)}
+#psub:active:not(:disabled){transform:translateY(0) scale(.98);box-shadow:0 5px 14px var(--red-shadow)}
 #psub:disabled{opacity:.6;cursor:wait}
 #order{display:none}
 .ord{max-width:560px;margin:0 auto;padding:36px max(20px,5vw) 64px;display:grid;gap:14px}
@@ -270,7 +272,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .ord .btn:hover{background:var(--red-hover);color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 24px var(--red-shadow)}
 .ord .btn:active{transform:translateY(0);box-shadow:0 4px 12px var(--red-shadow)}
 .ord #ostat{font-size:17px;font-weight:600;text-align:center}
-.prevbox{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px rgba(111,10,25,.12)}
+.prevbox{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 34px rgba(111,10,25,.10)}
 .prevbox.show{display:block}
 .prevbox img{display:none;width:100%;height:auto;border-radius:8px}
 .prevbox img.ok{display:block;cursor:zoom-in}
@@ -301,7 +303,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .storage-note.show{display:block}
 .storage-note b{color:var(--deep)}
 
-input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:pointer}
+input[type="checkbox"]{accent-color:var(--red-hover);width:18px;height:18px;cursor:pointer}
 
 @media (max-width: 700px){
   .bar{padding:10px 12px}
@@ -333,7 +335,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 #perr:not(:empty){padding:9px 12px;border-radius:10px;background:#fff0f1}
 @media(max-width:420px){.pay-card{padding:26px 18px 20px}.pay-card label.ck span{white-space:normal}}
 .ord{max-width:560px;padding:24px 20px 56px;gap:14px;justify-items:center}
-.prevbox{width:100%;max-width:520px;padding:8px;margin:0 auto}
+.prevbox{width:100%;max-width:520px;padding:6px;margin:0 auto}
 .prevbox img.ok{display:block;width:auto;height:auto;max-width:100%;max-height:min(48vh,520px);object-fit:contain;margin:0 auto}
 .prevph{min-height:160px;padding:28px 14px}
 .ord .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;gap:10px;margin-top:8px}
@@ -413,6 +415,18 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
 }
 /* телефон боком: холст по высоте экрана */
 @media(max-height:500px){.ed{grid-template-columns:minmax(0,1fr)}#editor .view{width:min(100%,calc((100vh - 40px) * var(--ar-num,1)));max-height:calc(100vh - 40px)}}
+
+/* ===== ДОП. ПРАВКИ ПО ЗАПРОСУ ===== */
+/* окно оплаты: поле без золотой обводки, больше воздуха до политики */
+#payov input[type=email]{background:var(--paper);border:1.5px solid var(--line);transition:border-color .18s ease,box-shadow .18s ease}
+#payov input[type=email]:focus,
+#payov input[type=email]:focus-visible{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+#payov .pay-card form>label:first-child{margin-bottom:28px!important}
+#payov .pay-card label.ck{margin-bottom:18px}
+/* миниатюра на странице заказа: меньше фона вокруг картинки */
+.prevbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 10px 30px rgba(111,10,25,.08)}
+.prevbox img.ok{border-radius:6px}
+/* кнопки выбора вариантов шаблона (групповые) в цвет ховера */
 </style>
 </head>
 <body>
@@ -566,7 +580,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;cursor:poi
     <h2>Оплата</h2>
     <p>Почта нужна только для чека. Войти или регистрироваться не надо.</p>
     <form id="pf" novalidate>
-      <label style="display:grid;gap:7px;font-weight:600;font-size:14px">Почта для чека<input type="email" id="pem" autocomplete="email" placeholder="you@mail.ru"></label>
+      <label style="display:grid;gap:7px;font-weight:600;font-size:14px">Почта для чека<input type="email" id="pem" autocomplete="email" placeholder="you@gmail.com"></label>
       <label class="ck"><input type="checkbox" id="pok"><span>Принимаю <a href="#offer" target="_blank">условия оферты</a> и <a href="#privacy" target="_blank">политику конфиденциальности</a></span></label>
       <p id="perr" role="alert"></p>
       <button type="submit" id="psub">Перейти к оплате</button>
@@ -798,7 +812,9 @@ async function edit(id){
  fitTemplate();
  tg=null;ap=0;al=0;ptr.clear();dr=null;pz=null;cached=null;
  $('etitle').textContent=cal.name;document.title=cal.name+' — ДМБ Календарь';
- $('warn').textContent='';$('pay').textContent='Оплатить '+meta.price+' ₽';
+ $('warn').textContent='';
+ /* Цена берётся с карточки (cal.price), а не с meta.price */
+ $('pay').textContent='Оплатить '+cal.price+' ₽';
  /* ИЗМЕНЕНО: ставим и --ar, и --ar-num, и сбрасываем inline-стили от прошлого шаблона */
  view.style.cssText='';
  view.style.setProperty('--ar',meta.canvas.w+'/'+meta.canvas.h);
@@ -893,7 +909,8 @@ function buildList(){
      btn.style.padding = '8px 16px';
      btn.style.borderRadius = '8px';
      btn.style.border = '1px solid var(--line)';
-     btn.style.background = l.on ? 'var(--red)' : '#fff';
+     /* активный вариант — цвет ховера кнопок */
+     btn.style.background = l.on ? 'var(--red-hover)' : '#fff';
      btn.style.color = l.on ? '#fff' : 'var(--ink)';
      btn.style.fontWeight = '600';
      btn.style.fontSize = '13px';
@@ -903,7 +920,7 @@ function buildList(){
          styleL(otherI);
          const otherBtn = btnWrap.children[grouped[gName].findIndex(x => x.l === otherL)];
          if(otherBtn) {
-           otherBtn.style.background = otherL.on ? 'var(--red)' : '#fff';
+           otherBtn.style.background = otherL.on ? 'var(--red-hover)' : '#fff';
            otherBtn.style.color = otherL.on ? '#fff' : 'var(--ink)';
          }
        });
@@ -1084,7 +1101,7 @@ $('pf').onsubmit=async e=>{
  const pb=payBlock();if(pb)return err(pb);
  err('');$('psub').disabled=true;
  try{
-  const o=await api('/api/orders',{customerKey:customerKey(),template:cal.id,email:em,
+  const o=await api('/api/orders',{customerKey:customerKey(),template:cal.id,email:em,price:cal.price,
    placements:SL.map(s=>({ox:s.ox,oy:s.oy,z:s.z})),
    layers:LY.map(l=>({dx:l.dx,dy:l.dy,s:l.s,r:l.r,on:l.on}))});
   for(let k=0;k<SL.length;k++)
@@ -1166,10 +1183,13 @@ async function myOrdersPage(){
   list.innerHTML='';
   items.forEach(o=>{
    const c=CAL.find(x=>x.id===o.template),name=c?c.name:'ДМБ календарь';
+   const price=c?c.price:o.price;
    const card=document.createElement('article');card.className='myorder-card';
    const info=document.createElement('div');info.className='myorder-info';
    const title=document.createElement('h3');title.textContent=name;info.append(title);
-   const status=document.createElement('p');status.className='myorder-status';status.textContent=o.ready?'Готов · файлы доступны':(o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан');info.append(status);
+   const status=document.createElement('p');status.className='myorder-status';
+   status.textContent=(price?price+' ₽ · ':'')+(o.ready?'Готов · файлы доступны':(o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан'));
+   info.append(status);
    const actions=document.createElement('div');actions.className='myorder-actions';
    const open=document.createElement('a');open.className='myorder-open';open.href='#order';open.textContent='Открыть заказ';
    open.onclick=()=>{try{localStorage.setItem(OK,JSON.stringify({id:o.id,key:o.key}))}catch(e){}};
