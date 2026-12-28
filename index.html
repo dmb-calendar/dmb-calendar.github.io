@@ -1174,7 +1174,7 @@ function orderPage(){
      if(d.expiresAt){
       try{const dt=new Date(d.expiresAt);
        const fmt=dt.toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-       note.innerHTML+='<br>Доступно до: <b>'+fmt+'</b>.';
+       note.innerHTML+='<br>Доступно до: <b>'+fmt.replace(/,? в |, /,' ')+'</b>.';
       }catch(e){}}
      clearInterval(poll)}
     else{
@@ -1235,7 +1235,7 @@ async function myOrdersPage(){
    const expRaw=o.expiresAt||(o.status==='paid'&&createdRaw?new Date(new Date(createdRaw).getTime()+864e5):null);
    const expTxt=fmtDate(expRaw);
    parts.push(o.ready?'Файлы готовы':o.status==='paid'?'Оплачен · файлы готовятся':'Заказ создан');
-   if(expTxt)parts.push('Хранится до '+expTxt);
+   if(expTxt)parts.push('Хранится до '+expTxt.replace(/,? в |, /,' '));
    status.textContent=parts.join(' · ');
    info.append(status);
 
